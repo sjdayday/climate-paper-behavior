@@ -1,6 +1,6 @@
 # Paper inputs for scoring: transcripts and PDFs
 
-What a scorer is given for each paper, how it is made, and where it falls short. The instrument half of a scorer prompt is the operational strip (`../paper-behavior-codebook_v0.2_operational-strip.md`); this folder is the paper half. Nothing here states the study's hypothesis.
+What a scorer is given for each paper, how it is made, and where it falls short. A scorer prompt has three parts: the instrument (the operational strip, `../paper-behavior-codebook_v0.2_operational-strip.md`), the paper (this folder) and the task wrapper (`../scorer-task-wrapper_v1.txt`). `scripts/run_scorer.py` puts them together and sends them. Nothing here states the study's hypothesis.
 
 ## What is here
 
@@ -40,7 +40,7 @@ Quotations are checked with `scripts/check_quotes.py`, which reports the page ea
 - the input modality belongs in the configuration record (candidate r28), and text-only against text-plus-PDF is a natural configuration arm (candidate r29);
 - cost rises: a PDF page is sent as an image of up to about 1,570 tokens plus its own text, so LS11 adds roughly 90K input tokens per run to a transcript of about 18K.
 
-r34 defines the paper half of the payload; candidate r32 defines the instrument half. Both are recorded in `../paper-behavior-codebook_v0.2_operational-strip.NOTES.md`.
+r34 defines the paper part of the payload, candidate r32 the instrument part and candidate r35 the task wrapper. All three are recorded in `../paper-behavior-codebook_v0.2_operational-strip.NOTES.md`.
 
 ## Why both renderings
 

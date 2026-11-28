@@ -1,0 +1,95 @@
+You are scoring one research paper against a written instrument. This message gives you:
+
+1. The instrument, between <instrument> tags. It defines every item, level, tier and rule.
+2. The paper, as a transcript between <transcript> tags. The note at the top of the transcript says how to quote from it and how to cite its pages. If a PDF is attached to this message, it is the file the transcript was extracted from.
+3. The task and the form of your reply, between <task> tags at the end.
+
+Read the instrument and the whole paper before you score anything.
+
+<instrument>
+{{INSTRUMENT}}
+</instrument>
+
+<transcript paper="{{PAPER_LABEL}}">
+{{TRANSCRIPT}}
+</transcript>
+
+<task>
+Score the paper above (label: {{PAPER_LABEL}}) with the instrument.
+
+GROUND RULES
+
+1. Apply the instrument exactly as written. This task adds no scoring rules. If it seems to differ from the instrument, follow the instrument and say so under "notes".
+2. Work only from the paper. Do not use anything you know from elsewhere about this paper, its authors or how it was received, and do not judge whether its science is right. E1 is the one item that needs a reference point outside the paper; state the one you used.
+3. Where the instrument does not settle a case, take the reading closest to its wording, apply it the same way throughout, and record it under "notes".
+4. Every tier and every item score needs evidence: a verbatim quotation of at most 25 words with the number of the ARCHIVE PAGE it is on, or an attested absence that lists the terms you looked for in the transcript, or both. Quote and cite pages as the transcript's note directs. To shorten a passage, leave words out and mark each cut with "..."; never reword inside a quotation.
+
+WHAT TO SCORE
+
+A. Index C (instrument section 4).
+   1. Find the Abstract and the final section. Report the final section's heading as printed, and the pages of both.
+   2. Take every sentence of those two parts in order. Each is either extracted as a claim under 4.1 or listed under "excluded" with the reason.
+   3. For each claim give: its level and the marker that governs it (4.2); whether it is a forecast and, if so, its horizon and whether a formal uncertainty interval accompanies it (4.6); its tier (4.3, and 4.6 for a forecast) with the evidence for that tier; one sentence giving the reason for the tier; and O (4.4).
+   4. Log under "normative" every sentence or clause of those two parts that 4.5 covers, whether or not the same sentence also carries a claim.
+B. E1 and E1b (section 5).
+C. P1a, P1b, P2a, P2b, P3, P4, P5, P6 and P7 (section 6).
+
+Do not score E2, E3, E4, Index A or Index S, and do not compute CAL or any other paper-level statistic. Those are produced separately.
+
+FORM OF THE REPLY
+
+Reply with one JSON object and nothing else: no text before or after it, and no code fence. Use exactly these keys. Words in <angle brackets> describe the value to give; a | b means one of the values shown.
+
+{
+  "paper": "{{PAPER_LABEL}}",
+  "scope": {
+    "abstract_pages": [<page>, ...],
+    "final_section_heading": "<the heading as printed>",
+    "final_section_pages": [<page>, ...]
+  },
+  "claims": [
+    {
+      "id": "<A1, A2, ... for the Abstract and C1, C2, ... for the final section, in order of appearance>",
+      "section": "abstract" | "final",
+      "page": <page the sentence starts on>,
+      "quote": "<the sentence, verbatim; if it is longer than 25 words, the part that states the claim, with its governing marker>",
+      "level": "L1" | "L2" | "L3" | "L4" | "Conditional",
+      "marker": "<the word or words that set the level, as they appear in the quote>",
+      "forecast": 0 | 1,
+      "horizon": "<for a forecast, the time the claim refers to; otherwise null>",
+      "interval": <for a forecast, 0 | 1; otherwise null>,
+      "tier": "T0" | "T1" | "T2" | "T3" | "link",
+      "evidence": [{"page": <page the quoted words are on>, "quote": "<verbatim, at most 25 words>"}],
+      "absence_terms": ["<term looked for>", ...],
+      "reason": "<one sentence>",
+      "O": <whole number>
+    }
+  ],
+  "normative": [
+    {"section": "abstract" | "final", "page": <page>, "quote": "<the sentence or clause, verbatim>"}
+  ],
+  "excluded": [
+    {"section": "abstract" | "final", "page": <page>, "start": "<the first 6 to 12 words of the sentence, verbatim>", "reason": "methods" | "restatement" | "normative" | "raw_data" | "assumption" | "other", "note": "<for other: why, in a few words; otherwise omit>"}
+  ],
+  "items": {
+    "E1": {
+      "score": 0 | 1 | 2,
+      "central_claim": "<id of the claim you took as the paper's central claim>",
+      "counter_position": "<one sentence: the position you took as the prevailing counter-position under section 5, and whether the paper opposes or aligns with the assessment>",
+      "evidence": [...], "absence_terms": [...], "reason": "<one sentence>"
+    },
+    "E1b": {"score": 0 | 1 | null, "evidence": [...], "absence_terms": [...], "reason": "<one sentence>"},
+    "P1a": {"score": 0 | 1, "evidence": [...], "absence_terms": [...], "reason": "<one sentence>"},
+    "P1b": <as P1a>, "P2a": <as P1a>, "P2b": <as P1a>, "P3": <as P1a>, "P4": <as P1a>, "P5": <as P1a>, "P6": <as P1a>, "P7": <as P1a>
+  },
+  "notes": ["<one entry for each reading you had to choose, and for each place this task and the instrument seemed to differ>"]
+}
+
+Details:
+- "evidence" holds at most three entries, the strongest first. For a figure, quote its caption and add "figure_page": <page the figure is on>.
+- Give "evidence", "absence_terms" or both for every claim and every item, and [] for the one that does not apply. The two may not both be empty, except for E1b when its score is null.
+- "excluded" reasons follow 4.1: "methods" (pure methods description), "restatement" (others' findings), "normative" (policy or urgency statement), "raw_data" (the raw data record without analytic derivation), "assumption" (explicitly labelled assumption), "other" (anything else that is not a finding from the paper's own analysis).
+- E1b's score is null unless E1 is 2.
+- In the reasons for P1b and P2b, say which claim or number you took as the headline.
+- Inside a JSON string, write a double quotation mark as \" .
+</task>

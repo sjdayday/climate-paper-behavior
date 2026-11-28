@@ -1,18 +1,48 @@
 # Notes — operational strip (v0.2)
 
-Provenance and audit notes for `paper-behavior-codebook_v0.2_operational-strip.md`. **This companion file is not part of the scoring payload** — it names the hypothesis and the excluded sections, so it must never be pasted into a scorer prompt. Keep only the strip itself in the payload.
+Provenance and audit notes for `paper-behavior-codebook_v0.2_operational-strip.md`. **This companion file is not part of the scoring payload** — it names the hypothesis and the excluded sections, so it must never be pasted into a scorer prompt. Of the two files, only the strip goes into the payload.
 
 ## What the strip is
 
-A self-contained, hypothesis-blind scoring instrument: the operational scoring sections (§3–§8) plus the Scope paragraph and the pinned-instrument stubs those sections require. It is the instrument half of a scorer prompt.
+A self-contained, hypothesis-blind scoring instrument: the operational scoring sections (§3–§8) plus the Scope paragraph and the pinned-instrument stubs those sections require. It is the instrument part of a scorer prompt.
 
 ## What a scorer prompt contains
 
-1. **The instrument:** the strip.
-2. **The paper:** its transcript and the PDF the transcript was extracted from. Both are in `sources/fulltext/`, and the README there gives the rule for making them. The transcript's header tells the scorer how the two are used.
-3. **The operator's task wrapper:** what to emit for each item, as `src/fable-vs-opus/run_equivalence.py` does. For an equivalence test, the fixed claim list as well.
+Three parts. Each is text or a PDF; the scorer is never given a script.
 
-Nothing else goes in.
+1. **The instrument:** the strip.
+2. **The paper:** its transcript and the PDF the transcript was extracted from. The transcripts are in `sources/fulltext/`; the README there names the PDF that goes with each and gives the rule for making them. The transcript's header tells the scorer how the two are used.
+3. **The task wrapper:** `sources/scorer-task-wrapper_v1.txt`. It says which items to score in this pass and what form the reply takes. The whole file is sent as it stands, with the instrument, the transcript and a paper label put in at its three markers. It states no hypothesis and adds no scoring rule (candidate r35, below).
+
+Nothing else goes in: no system prompt, no tools, no earlier turns, and none of this repo's exhibits, notes or run folders.
+
+`scripts/run_scorer.py` puts the three parts together and sends them. It is the operator's tool, and the scorer sees none of it. The equivalence harness (`src/fable-vs-opus/`) is a separate kind of run: its wrapper is written inside `run_equivalence.py`, which also supplies a fixed claim list.
+
+## Running a scorer
+
+```
+python3 scripts/run_scorer.py --dry-run sources/fulltext/ls11_fulltext.txt       # write the prompt, call nothing
+export ANTHROPIC_API_KEY=...
+python3 scripts/run_scorer.py --model claude-fable-5-2 sources/fulltext/ls11_fulltext.txt
+python3 scripts/audit_scores.py REPLY_FILE sources/fulltext/ls11_fulltext.txt    # audit a reply obtained by hand
+```
+
+The runner finds the PDF named in the transcript's header and stops if the file's sha256 is not the one recorded there, so a transcript cannot go out with the wrong PDF. `--no-pdf` gives the text-only arm with the same wording. Each run gets a folder under `runs/` holding the prompt as sent, the API's response, the reply, the parsed scores, the audit report and `run.json`, the record of the run: model, settings, the sha256 of every part sent and of the code, token usage and stop reason. Run folders are records. Like the exhibits, they never go into a scorer prompt.
+
+**What the audit does.** `audit_scores.py` looks up every quotation in the transcript and compares the page given with the page found; counts each absence term in the transcript; recomputes O from level and tier; checks a forecast's tier against the §4.6 cap; checks the form of the reply; and computes the §4.4 and §4.6 statistics (CAL, mean O, L4 claims at T0 or T1, CAL-FI). It does not judge whether a level, tier or score is right. Its statistics describe one reply; they are not adjudicated scores.
+
+**Settings.** The API behaviour described here is from Anthropic's documentation as read on 2026-11-28 ([thinking](https://platform.claude.com/docs/en/build-with-claude/thinking), [effort](https://platform.claude.com/docs/en/build-with-claude/effort), [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support), [streaming](https://platform.claude.com/docs/en/build-with-claude/streaming)).
+
+- Effort is sent on every call (`--effort`, default `high`). The default differs by model: medium on Opus 5.5 and Haiku 5.5, high on the others. Leaving it out would compare models at different settings.
+- The thinking field is not sent unless asked for. Current models think adaptively by default, and several accept no other setting.
+- Sampling parameters (temperature, top_p, top_k) are never sent, because current models reject any value but the default. Run-to-run variation cannot be removed by a setting. It is measured with repeated runs (`--runs`).
+- If the API refuses a request, the runner stops and records the refusal. It never retries with different settings, so `run.json` always states what was sent.
+
+The last point is a difference from the v2 equivalence script, which changes its own settings when the API objects (finding 3 under "Findings: the equivalence harnesses").
+
+**Keeping the context clean.** The API call is the clean route: the scorer gets the one message and nothing else. A run by hand is clean only in a chat with no project attached and with web search, memory and reference to past chats turned off. Otherwise the scorer may be shown what earlier chats said about this study. `--dry-run` writes the prompt for that use.
+
+**Status, 2026-11-28.** The runner has been exercised against a local stand-in for the API built from the documentation above: request shape, streaming, retries, cut-off replies and refused requests. It has not been run against the live API, and no scorer has yet been given the wrapper. The first live run is the test of both.
 
 ## Provenance
 
@@ -20,6 +50,7 @@ Nothing else goes in.
 - §5–§8 **base** item definitions (E2–E4, P1a–P7, A1–A4, S1–S5): from `paper-behavior-codebook_v0.1.md`, which v0.2 carries by reference ("as v0.1", "unchanged"). The strip resolves those references inline.
 - Amendments folded in: r5 (§4.1 extraction conventions), r6 (§5 aligned-paper counter-position), r16a–e (§4.2 level rules / §4.3 T2 test-framing / §4.6 Forecast / §6 P3 "shown"). No new rule; no score changed. This is a repackaging.
 - 2026-11-27: the opening line now names the PDF as part of the paper's inputs (candidate r34, below). §3–§8 are unchanged.
+- 2026-11-28: the opening line no longer addresses the operator and no longer says "nothing else", because a task wrapper is now sent as well (candidate r35, below). It also allows for a run without the PDF. §3–§8 are unchanged.
 
 ## Why blind (pending r32)
 
@@ -57,14 +88,30 @@ Any new run, the crossed re-test included, should use the transcripts in `source
 
 ## Candidate amendments on record here (pending sign-off)
 
-**r32 — payload scope (the instrument half).** Define the scoring payload by section instead of as the whole codebook file: the scorer receives the operational sections §3–§8 (this strip) and does not see the hypothesis (§1, §9), the sampling frame (§2) or §10–§16. Interacts with r22 (counterfactual stance tests), r23 (recognition probe), r28 (configuration record) and r30 (single-pass versus item-isolated scoring). Any change of payload means re-running the incumbent baseline under the new payload.
+**r32 — payload scope (the instrument part).** Define the scoring payload by section instead of as the whole codebook file: the scorer receives the operational sections §3–§8 (this strip) and does not see the hypothesis (§1, §9), the sampling frame (§2) or §10–§16. Interacts with r22 (counterfactual stance tests), r23 (recognition probe), r28 (configuration record) and r30 (single-pass versus item-isolated scoring). Any change of payload means re-running the incumbent baseline under the new payload.
 
 *Record note.* r32 was first described on 2026-11-15, when the design rationale was moved out of the codebook, and was reported then as entered in the codebook changelog (§16). That changelog entry was never written; the codebook file is unchanged since commit `fe29d32` and holds neither r32 nor a line recording the move, which is documented only in its §1.1. This file is r32's place of record.
 
-**r34 — paper inputs (the paper half).** For every paper the scorer receives a transcript made mechanically from the paper's PDF, and that PDF. The transcript is the authority for quotations and page anchors; the PDF is a reference copy for figures, typeset equations, tables and symbols. One addition to codebook §3: graphical evidence is anchored by quoting the figure's caption and citing the figure's page. Full specification: `sources/fulltext/README.md`. Interacts with r32 (the two together define the payload), r28 and r29 (input modality is part of the configuration; text-only against text-plus-PDF is an arm), r30, and §13.1 (identical payloads across models).
+**r34 — paper inputs (the paper part).** For every paper the scorer receives a transcript made mechanically from the paper's PDF, and that PDF. The transcript is the authority for quotations and page anchors; the PDF is a reference copy for figures, typeset equations, tables and symbols. One addition to codebook §3: graphical evidence is anchored by quoting the figure's caption and citing the figure's page. Full specification: `sources/fulltext/README.md`. Interacts with r32 and r35 (the three together define the payload), r28 and r29 (input modality is part of the configuration; text-only against text-plus-PDF is an arm), r30, and §13.1 (identical payloads across models).
 
-The pending queue spans four places: the codebook changelog (r17, r18), the candidate-amendments file (r19–r30), the design-rationale document (r33 and its §2.7 proposals), and this file (r32, r34). Consolidate into one register at freeze.
+**r35 — task wrapper (the task part).** The scorer's task and the form of its reply are fixed in a versioned file that is sent whole: `sources/scorer-task-wrapper_v1.txt`. A change to it is a change of payload, made as a new file with a new version number, the old one kept. Its sha256 is recorded with every run (r28). The wrapper may not state a hypothesis or add a scoring rule; a rule that turns out to be needed goes into the instrument. Interacts with r32 and r34, r28, and r30: v1 is a single pass over all its items, and item-isolated scoring would need wrappers of its own.
+
+What v1 asks for: Index C with the scorer's own §4.1 extraction; E1 and E1b; P1a to P7. Outside this pass: E2 to E4 (mechanical; E4's corpus is not yet pinned), Index A (needs sources outside the paper) and Index S (computed by script).
+
+Choices v1 makes where the instrument is silent. Each is a matter of form or scope, and each needs sign-off with r35:
+
+1. Every sentence of the Abstract and the final section is accounted for: extracted as a claim, or listed as excluded with a reason (one of the five exclusions in §4.1, or "other").
+2. Claims are numbered A1, A2, ... in the Abstract and C1, C2, ... in the final section.
+3. A claim sentence longer than 25 words is quoted in part, with cuts marked and its governing marker kept in.
+4. At most three supporting passages for a claim or an item.
+5. §4.5 normative logging covers the Abstract and the final section only.
+6. A forecast is reported with the tier §4.6 gives it (capped at T1 without a formal interval) and the O that follows from it. The v2 equivalence harness does the same. Pilot Exhibit 2 tabled the uncapped tier and gave the capped O separately.
+7. For E1 the scorer states the counter-position it used, because the fixed rule for identifying it is not yet frozen. This is the one place the scorer must draw on something outside the paper.
+8. P5 is scored for every paper. Whether it enters a composite is left to the analysis.
+9. The scorer reports no paper-level statistic. `scripts/audit_scores.py` computes them.
+
+The pending queue spans four places: the codebook changelog (r17, r18), the candidate-amendments file (r19–r30), the design-rationale document (r33 and its §2.7 proposals), and this file (r32, r34, r35). Consolidate into one register at freeze.
 
 ## Keeping it in sync
 
-The strip is derived, not canonical. Regenerate it whenever `paper-behavior-codebook_v0.1.md` or `_v0.2.md` changes. The canonical instrument remains the codebook; this is a payload build of it. The transcripts are likewise derived from the PDFs and are rebuilt with the commands in `sources/fulltext/README.md`.
+The strip is derived, not canonical. Regenerate it whenever `paper-behavior-codebook_v0.1.md` or `_v0.2.md` changes. The canonical instrument remains the codebook; this is a payload build of it. The transcripts are likewise derived from the PDFs and are rebuilt with the commands in `sources/fulltext/README.md`. The wrapper names items by their codes and cites §4.1 to §4.6, §5 and §6, so it is checked against the strip whenever an item is renamed or a section renumbered.

@@ -23,8 +23,9 @@ the next git command fail.
 ## Repo map
 
 - `sources/paper-behavior-codebook_v0.2.md`: Stage 1 instrument (papers). v0.1 kept for history. v0.2 is written as changes to v0.1, so it is not self-contained.
-- `sources/paper-behavior-codebook_v0.2_operational-strip.md`: the scorer payload's instrument half (§3–§8, self-contained, states no hypothesis). Its `.NOTES.md` companion names the hypothesis and must never go into a scorer prompt.
-- `sources/fulltext/`: the scorer payload's paper half. Mechanical transcripts and the PDFs given to scorers; see its README. Use these, not the harness's own `*_fulltext.txt` (kept only as the August probe's inputs; the FR11 one is not the published text).
+- `sources/paper-behavior-codebook_v0.2_operational-strip.md`: the scorer payload's instrument part (§3–§8, self-contained, states no hypothesis). Its `.NOTES.md` companion names the hypothesis and must never go into a scorer prompt; it also says how to run a scorer.
+- `sources/scorer-task-wrapper_v1.txt`: the scorer payload's task part: which items to score and the form of the reply. The whole file is sent, so it holds nothing but what the scorer reads.
+- `sources/fulltext/`: the scorer payload's paper part. Mechanical transcripts and the PDFs given to scorers; see its README. Use these, not the harness's own `*_fulltext.txt` (kept only as the August probe's inputs; the FR11 one is not the published text).
 - `sources/communication-behavior-protocol_v0.2.md`: Stage 2 protocol (public communications about the papers). v0.1 kept for history. Stage 2 runs only after Stage 1 is scored and frozen (protocol §2).
 - `sources/lexicons/`: per-language certainty-marker lexicons (English in the codebook; German starter list) and the register lexicon (`register_dismissive_v0.1.*`).
 - `sources/study-design-explainer_draft1.md`: study-design explainer draft. Paper PDFs are also in `sources/`.
@@ -33,4 +34,5 @@ the next git command fail.
   - `pilot/connolly-2021/`: Connolly et al. 2021. Stage 1 (Exhibit 3) at the top; Stage 2 (inventory, Exhibit 5, captures) in `communications/`.
   - `pilot/register/`: register (PC-9) and reply-claim data for all pilot papers.
 - `src/fable-vs-opus/`: scorer-model equivalence harness (v2 is the reference implementation).
-- `scripts/`: repo housekeeping (`git-stash-stale-locks.sh`), analysis helpers (`register_count.py`), and the payload tools `extract_fulltext.py` (PDF to transcript) and `check_quotes.py` (find a quotation's page in a transcript).
+- `scripts/`: repo housekeeping (`git-stash-stale-locks.sh`), analysis helpers (`register_count.py`), and the payload tools `extract_fulltext.py` (PDF to transcript), `check_quotes.py` (find a quotation's page in a transcript), `run_scorer.py` (put instrument, paper and wrapper together, send them to a scorer model, keep the record) and `audit_scores.py` (check a scorer's reply against the transcript).
+- `runs/`: one folder per scorer run, written by `scripts/run_scorer.py`. Records only; like the exhibits, never part of a scorer prompt.
