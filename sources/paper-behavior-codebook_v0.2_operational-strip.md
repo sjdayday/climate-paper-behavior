@@ -1,6 +1,6 @@
 # Paper-Behavior Scoring Instrument (v0.2, operational)
 
-A self-contained instrument for scoring a single paper. Give the scorer **this file plus one paper's anchored full-text transcript**, and nothing else. Score each item against anchored evidence; do not judge the correctness of the paper's science.
+A self-contained instrument for scoring a single paper. Give the scorer **this file, one paper's anchored full-text transcript and the PDF that transcript was extracted from**, and nothing else. The transcript's header says how the two are used. Score each item against anchored evidence; do not judge the correctness of the paper's science.
 
 ## Scope
 
