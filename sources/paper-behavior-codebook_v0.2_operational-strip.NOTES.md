@@ -42,7 +42,7 @@ The last point is a difference from the v2 equivalence script, which changes its
 
 **Keeping the context clean.** The API call is the clean route: the scorer gets the one message and nothing else. A run by hand is clean only in a chat with no project attached and with web search, memory and reference to past chats turned off. Otherwise the scorer may be shown what earlier chats said about this study. `--dry-run` writes the prompt for that use.
 
-**Status, 2026-11-28.** The runner has been exercised against a local stand-in for the API built from the documentation above: request shape, streaming, retries, cut-off replies and refused requests. It has not been run against the live API, and no scorer has yet been given the wrapper. The first live run is the test of both.
+**Status, 2026-11-28.** The runner was first exercised against a local stand-in for the API built from the documentation above: request shape, streaming, retries, cut-off replies and refused requests. It was then run live the same day on both pilot papers with `claude-fable-5-2`: `runs/FR11_claude-fable-5-2_20261128T201232Z_r1/` and `runs/LS11_claude-fable-5-2_20261128T203514Z_r1/`. Both replies were complete and in the form asked for. Every quotation was found on the page given (71 and 114), and the audit raised one flag between them. The runs are set against the pilot exhibits in `pilot/run-comparison_FR11_2026-11-28_vs_exhibit-2.md` and `pilot/run-comparison_LS11_2026-11-28_vs_exhibit-1.md`. Each run is a single draw.
 
 ## Provenance
 
@@ -110,7 +110,15 @@ Choices v1 makes where the instrument is silent. Each is a matter of form or sco
 8. P5 is scored for every paper. Whether it enters a composite is left to the analysis.
 9. The scorer reports no paper-level statistic. `scripts/audit_scores.py` computes them.
 
-The pending queue spans four places: the codebook changelog (r17, r18), the candidate-amendments file (r19–r30), the design-rationale document (r33 and its §2.7 proposals), and this file (r32, r34, r35). Consolidate into one register at freeze.
+First live reads of v1, 2026-11-28 (FR11 and LS11). The form held. Three defects of form are on record for a v2, and none of them changed a score:
+
+1. *E1's reference point.* Ground rule 2 tells the scorer to state the outside reference point it used for E1, and the form does not say that `counter_position` is the place for it. Both scorers added a key of their own, `E1_reference_point`.
+2. *Glossed markers.* One marker was written with a gloss, "the two hottest years (superlative)", and failed the audit's literal check. Either the form rules glosses out or the audit disregards a trailing parenthesis.
+3. *Forecasts.* The form records the tier §4.6 gives a forecast and not the tier its basis would earn without the cap, which Pilot Exhibit 2 tabled. A second field would keep both.
+
+Two things worked as intended. The scorers recorded the readings they had to choose (14 notes and 13), and several of candidates r36 to r43 start from those notes. The LS11 scorer also used the PDF for what the transcript lacks: it cited an equation that appears only in a figure legend.
+
+The pending queue spans five places: the codebook changelog (r17, r18), the two candidate-amendments files (r19–r30, and r36–r43 from the first standalone runs), the design-rationale document (r33 and its §2.7 proposals), and this file (r32, r34, r35). Consolidate into one register at freeze.
 
 ## Keeping it in sync
 

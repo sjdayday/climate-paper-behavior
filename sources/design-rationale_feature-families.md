@@ -77,7 +77,7 @@ Common limitation of the climate precedents [13–15, 22]: the unit is the asses
 
 **(ii)** Record LIWC certainty/tentativeness [37] and the Loughran–McDonald strong/weak-modal lists [36] as robustness lexicons for S1/S2, sensitivity analysis only, never primary. **(iii)** Note [35]-style contextual certainty models as the available non-Hyland, non-LLM triangulation should an r22-adjacent validity check want one.
 
-*Registration note.* r33 lives in this document rather than the codebook changelog, which keeps the codebook unchanged since commit `fe29d32`. The pending queue spans four places: the codebook changelog (r17, r18), the candidate-amendments file (r19–r30), this document (r33 and the §2.7 proposals), and the operational-strip notes, `paper-behavior-codebook_v0.2_operational-strip.NOTES.md` (r32, r34). Consolidate into one register at freeze.
+*Registration note.* r33 lives in this document rather than the codebook changelog, which keeps the codebook unchanged since commit `fe29d32`. The pending queue spans five places: the codebook changelog (r17, r18), the two candidate-amendments files (r19–r30; r36–r43), this document (r33 and the §2.7 proposals), and the operational-strip notes, `paper-behavior-codebook_v0.2_operational-strip.NOTES.md` (r32, r34, r35). Consolidate into one register at freeze. *(Sentence brought up to date 2026-11-28.)*
 
 ## 3. Bibliography
 
