@@ -64,14 +64,14 @@ The transcript stays the authority because quotations have to be checkable by ma
 
 ## The older transcripts in the equivalence harness
 
-`src/fable-vs-opus/equivalence-harness-v2/ls11_fulltext.txt` and `fr11_fulltext.txt` are left untouched. They are pinned by that folder's `MANIFEST.sha256` and are what the August probe was run on. They should not be used for new runs.
+`src/fable-vs-opus/equivalence-harness/` (v1, the August probe) and `equivalence-harness-v2/` (the crossed re-test, not yet run) each hold an `ls11_fulltext.txt` and an `fr11_fulltext.txt`. The two folders' copies are identical. They are left untouched: the v1 copies are what the August probe's Opus runs were given, and the v2 copies are pinned by that folder's `MANIFEST.sha256`. They should not be used for new runs.
 
 - **LS11 harness copy.** A faithful extraction (93% of its sentences match this folder's transcript word for word; the rest differ only in how superscripts and page breaks fall). It omits the references (pages 21–28) and page 47, so E2–E4 cannot be scored from it, and it has 13 control characters inside words, which defeat exact-match quote checking.
 - **FR11 harness copy.** Not the published text. Its abstract and conclusions are verbatim, but only 28% of its sentences (20 of 72) occur in the published article. Its section headings differ from the article's, it cites a paper the article does not cite (Easterling and Wehner 2009), it describes a collinearity check the article does not report (a condition number), and two sections are replaced by bracketed summaries. It has 2,273 words against the article's roughly 5,000.
 
 What follows from the FR11 finding:
 
-- The August probe still compared two models on identical inputs, so its agreement figures stand as a comparison. Its FR11 item scores are scores of that reconstruction, not of the published article.
+- The August probe's Opus runs scored the harness copy. What the other side of that comparison read is not established. The Fable baseline is Pilot Exhibit 2, which gives its source as the published article as fetched in its session and whose page anchors agree with the published pages; yet every paper quotation in it also occurs in the harness copy. The fourteen FR11 claims are verbatim in the harness copy, so the comparison of levels does not depend on the answer. The comparison of FR11 tiers and of its E and P items does. LS11 is not in doubt in this way: its harness copy is a faithful extraction. *(Corrected 2026-11-28. As first written, this said the probe compared two models on identical inputs. That was an assumption the repo does not establish. Only the crossed re-test, which has not been run, puts both models through one payload.)*
 - The original pilot exhibit for FR11 (`pilot/pilot-exhibit-2_FR11.md`) is not affected: its quotations and page anchors agree with the published article.
 - The tier-basis edition of that exhibit drew nine supporting phrases from the harness copy. They were replaced from this folder's transcript on 2026-11-27 (see its erratum).
 - The crossed re-test should be run on this folder's transcripts. That changes the harness payload and its manifest, so it is a decision to take with r32 and r34, not one made here.
