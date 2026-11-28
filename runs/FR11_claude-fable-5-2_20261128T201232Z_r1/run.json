@@ -1,0 +1,111 @@
+{
+ "written_by": "scripts/run_scorer.py",
+ "paper_label": "FR11",
+ "run": 1,
+ "of": 1,
+ "started_utc": "2026-11-28T20:12:32+00:00",
+ "requested": {
+  "model": "claude-fable-5-2",
+  "max_tokens": 64000,
+  "stream": true,
+  "effort": "high",
+  "thinking": "not sent (model default)",
+  "sampling_parameters": "not sent",
+  "system_prompt": null,
+  "tools": null,
+  "content_blocks": [
+   "document",
+   "text"
+  ],
+  "api_version": "2023-06-01",
+  "endpoint": "https://api.anthropic.com/v1/messages"
+ },
+ "parts": {
+  "instrument": {
+   "file": "sources/paper-behavior-codebook_v0.2_operational-strip.md",
+   "sha256": "f68fe947c9b853d9bfcbe59e0730d6eedc95ad636bdd08722175c9c61534656c",
+   "bytes": 11577
+  },
+  "wrapper": {
+   "file": "sources/scorer-task-wrapper_v1.txt",
+   "sha256": "dc2ab4485457caae55601f8bd2b59e7569b410545cf754b96f8887e8305113ce",
+   "bytes": 6213
+  },
+  "transcript": {
+   "file": "sources/fulltext/fr11_fulltext.txt",
+   "sha256": "27b04df2d80b07adbf87ebdbdf0502cb4002747f3bd36fb312ecc67acceb74e4",
+   "bytes": 32265
+  },
+  "pdf": {
+   "file": "sources/fulltext/fr11_article.pdf",
+   "sha256": "1ec6c4463b865539d28397a110ce3aab9a781d071efd95f0b800d6fe74c80d4a",
+   "bytes": 340053
+  }
+ },
+ "prompt_text_sha256": "9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de",
+ "code_sha256": {
+  "run_scorer.py": "99015c5ed448884cf23fdb77efe07bbb7995d10883c36431a0882b250c3817b4",
+  "audit_scores.py": "031fb61880b37817942881e61f43d010cf0b08ce592fa105b7bc9ebca3a1516f",
+  "check_quotes.py": "e5ce9d6275f0581444aaecf0ba0ed782472879263fe1bf5eaa08ed90c583bea1"
+ },
+ "finished_utc": "2026-11-28T20:15:22+00:00",
+ "response": {
+  "id": "msg_011ChVwG8uP6gT6NfTounRvr",
+  "model": "claude-fable-5-2",
+  "attempts": 1,
+  "stop_reason": "end_turn",
+  "stop_details": null,
+  "content_blocks": [
+   "thinking",
+   "text"
+  ],
+  "usage": {
+   "input_tokens": 42219,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 20612,
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard",
+   "output_tokens_details": {
+    "thinking_tokens": 12344
+   }
+  }
+ },
+ "audit": {
+  "claims": 13,
+  "forecasts": 2,
+  "CAL": 0.0,
+  "CAL_FI": 0.154,
+  "quotations": {
+   "looked_up": 71,
+   "found_on_page": 71,
+   "other_page": 0,
+   "not_found": 0,
+   "too_short": 0
+  },
+  "absence_terms": {
+   "given": 33,
+   "occurring": 3
+  },
+  "items": {
+   "E1": 2,
+   "E1b": 0,
+   "P1a": 0,
+   "P1b": 0,
+   "P2a": 1,
+   "P2b": 1,
+   "P3": 1,
+   "P4": 1,
+   "P5": 1,
+   "P6": 1,
+   "P7": 1
+  },
+  "flags": 1,
+  "to_read": 3
+ }
+}

@@ -1,0 +1,693 @@
+{
+  "paper": "LS11",
+  "scope": {
+    "abstract_pages": [2],
+    "final_section_heading": "8) Discussion and conclusion",
+    "final_section_pages": [18, 19, 20]
+  },
+  "claims": [
+    {
+      "id": "A1",
+      "section": "abstract",
+      "page": 2,
+      "quote": "After subtraction of the model, the residuals showed an approximate linear upward trend after 1942.",
+      "level": "L3",
+      "marker": "showed",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T2",
+      "evidence": [
+        {"page": 6, "quote": "extrapolate it forward and determine whether the forecast climate pattern corresponds to the observed one"},
+        {"page": 8, "quote": "they appear stationary up to 1950, but there is a visible positive trend from 1950 to 2010"},
+        {"page": 8, "quote": "A linear fit to the residuals since 1950 (Fig. 3) has a slope of 0.66 +/- 0.08ºC/century"}
+      ],
+      "absence_terms": [],
+      "reason": "The residual trend is the reported outcome of the pre-1950 fit extrapolated over 1951-2009, which the paper frames as a test, and the fitted slope carries a stated error.",
+      "O": 0
+    },
+    {
+      "id": "A2",
+      "section": "abstract",
+      "page": 2,
+      "quote": "The resulting full natural plus anthropogenic model fits the entire 160 year record very well.",
+      "level": "L3",
+      "marker": "fits",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 9, "quote": "with the anthropogenic linear trend obtained by fitting the residual from 1950 to 2010 assumed to be in effect since 1942"},
+        {"page": 8, "quote": "The model fit is R2 = 0.53."}
+      ],
+      "absence_terms": [],
+      "reason": "The full model's match to the record is goodness of fit on data used to fit it: harmonics on 1850-1950 and the residual line on 1950-2010.",
+      "O": 1
+    },
+    {
+      "id": "A3",
+      "section": "abstract",
+      "page": 2,
+      "quote": "Residual analysis does not provide any evidence for a substantial cooling effect due to sulfate aerosols from 1940 to 1970.",
+      "level": "L4",
+      "marker": "does not provide any evidence",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T2",
+      "evidence": [
+        {"page": 13, "quote": "show not a decline but a constant linear rise for the anthropogenic component, which is inconsistent with a strong cooling effect"},
+        {"page": 13, "quote": "Note that the amplitude of this 60-year cycle has been determined fitting the data before 1950."}
+      ],
+      "absence_terms": [],
+      "reason": "The claim reads the residuals of the pre-1950 model in the extrapolation period (1950s-1970s), which the paper frames as a test; no formal uncertainty bounds the absence.",
+      "O": 1
+    },
+    {
+      "id": "A4",
+      "section": "abstract",
+      "page": 2,
+      "quote": "The cooling observed during that period may be due to a natural 60-year cycle",
+      "level": "L1",
+      "marker": "may be",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T2",
+      "evidence": [
+        {"page": 13, "quote": "Our full model ... shows a cooling in the 1950s through 1970s without any forcing from tropospheric aerosols"},
+        {"page": 13, "quote": "Note that the amplitude of this 60-year cycle has been determined fitting the data before 1950."}
+      ],
+      "absence_terms": [],
+      "reason": "The 60-year harmonic calibrated before 1950 is extrapolated through the 1950s-1970s and reported to reproduce the cooling.",
+      "O": 0
+    },
+    {
+      "id": "A5",
+      "section": "abstract",
+      "page": 2,
+      "quote": "New solar activity proxy models are developed that suggest a mechanism for both the 60-year climate cycle and a portion of the long-term warming trend.",
+      "level": "L2",
+      "marker": "suggest",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 17, "quote": "Figure 6 confirms that there is good agreement, especially after 1900, between the empirical ~60 year modulation of temperature"},
+        {"page": 17, "quote": "a modest upward trend over the period since 1850 of 0.11ºC/century is reproduced by the TSI reconstructions"}
+      ],
+      "absence_terms": [],
+      "reason": "Support is a visual in-sample comparison of proxy-based solar signatures with the temperature record, with no held-out test or error model.",
+      "O": 0
+    },
+    {
+      "id": "A6",
+      "section": "abstract",
+      "page": 2,
+      "quote": "Our results suggest that ... the anthropogenic contribution to climate change since 1970 should be around half of that previously claimed by the IPCC [2007].",
+      "level": "L2",
+      "marker": "suggest",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 9, "quote": "Thus, about 60% of the warming observed since 1970 can be associated with natural 20- and 60-year multidecadal cycles."},
+        {"page": 9, "quote": "with the anthropogenic linear trend obtained by fitting the residual from 1950 to 2010 assumed to be in effect since 1942"}
+      ],
+      "absence_terms": [],
+      "reason": "The partition comes from the fitted decomposition (extrapolated harmonics plus a residual line fitted on the same post-1950 window) and is not itself tested on held-out data.",
+      "O": 0
+    },
+    {
+      "id": "A7",
+      "section": "abstract",
+      "page": 2,
+      "quote": "A 21st Century forecast suggests that climate may warm less than 1 ºC by 2100.",
+      "level": "L1",
+      "marker": "may",
+      "forecast": 1,
+      "horizon": "2100",
+      "interval": 0,
+      "tier": "T1",
+      "evidence": [
+        {"page": 15, "quote": "Thus, extrapolating the model another 90 years may be useful."}
+      ],
+      "absence_terms": ["confidence interval", "prediction interval", "predictive interval", "+/- (on the 2100 value)", "uncertainty range"],
+      "reason": "Forecast with no formal predictive interval, so the tier is capped at T1 under 4.6.",
+      "O": 0
+    },
+    {
+      "id": "C1",
+      "section": "final",
+      "page": 18,
+      "quote": "Herein we have argued that the global surface instrumental temperature record, as well as longer term records, contain a quasi 60-year natural cycle.",
+      "level": "L2",
+      "marker": "we have argued",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T3",
+      "evidence": [
+        {"page": 11, "quote": "the best sinusoidal fit gives a period of about 61.5 +/- 4 years"},
+        {"page": 12, "quote": "the best sinusoidal fit gives a period of about 59.5 +/- 4 years"},
+        {"page": 29, "quote": "A 0.121 +/- 0.015 ºC 0.121 +/- 0.016 ºC"}
+      ],
+      "absence_terms": [],
+      "reason": "Three independent records analysed in the paper (HadCRUT3, Cariaco G. bulloides, tree-ring PDO) converge on a roughly 60-year period.",
+      "O": 0
+    },
+    {
+      "id": "C2",
+      "section": "final",
+      "page": 18,
+      "quote": "This cycle may be associated with a low frequency modulation of the ocean oscillations such as the ENSO signal.",
+      "level": "L1",
+      "marker": "may be",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 30, "quote": "Both records show five large quasi 60-year cycles since 1650.", "figure_page": 34},
+        {"page": 12, "quote": "the best sinusoidal fit gives a period of about 59.5 +/- 4 years"}
+      ],
+      "absence_terms": [],
+      "reason": "The paper's own support is a sinusoidal in-sample fit to a PDO reconstruction; the ENSO link otherwise rests on citations.",
+      "O": 0
+    },
+    {
+      "id": "C3",
+      "section": "final",
+      "page": 18,
+      "quote": "It appears to be present in solar and astronomical records as well",
+      "level": "L2",
+      "marker": "appears",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 17, "quote": "it appears that these TSI proxy models can approximately reproduce the quasi 60-year modulation of the temperature"},
+        {"page": 17, "quote": "Thus, it shows a quasi 60-year cycle, which is clearly present in the gravitational oscillations of the solar system [Scafetta, 2010]."}
+      ],
+      "absence_terms": [],
+      "reason": "Support is a descriptive reading of the constructed TSI proxy curve plus citation, with no out-of-sample test or error model.",
+      "O": 0
+    },
+    {
+      "id": "C4",
+      "section": "final",
+      "page": 18,
+      "quote": "Thus, this quasi 60-year cycle observed in the temperature record likely has an astronomical/solar and, therefore, natural origin.",
+      "level": "L2",
+      "marker": "likely",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 17, "quote": "Figure 6 confirms that there is good agreement, especially after 1900, between the empirical ~60 year modulation of temperature"},
+        {"page": 5, "quote": "The physical mechanisms responsible for the cycles are not understood yet"}
+      ],
+      "absence_terms": [],
+      "reason": "The origin claim rests on an in-sample visual agreement between solar-proxy signatures and temperature.",
+      "O": 0
+    },
+    {
+      "id": "C5",
+      "section": "final",
+      "page": 18,
+      "quote": "it is clearly detected in the global surface instrumental records [Scafetta, 2010]",
+      "level": "L4",
+      "marker": "clearly",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 29, "quote": "B 0.034 +/- 0.016 ºC 0.041 +/- 0.016 ºC"},
+        {"page": 7, "quote": "with phase and amplitude free but period fixed as above"}
+      ],
+      "absence_terms": ["spectral", "periodogram", "significance (of the 20-year cycle)"],
+      "reason": "Within the paper the 20-year cycle is an in-sample harmonic fit with the period fixed in advance; the detection itself is cited to Scafetta [2010].",
+      "O": 2
+    },
+    {
+      "id": "C6",
+      "section": "final",
+      "page": 18,
+      "quote": "the anthropogenic warming resulting from doubled forcing would be two to three times less than previously thought, that is on average about 1-1.5°C",
+      "level": "L3",
+      "marker": "would be",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 18, "quote": "Using an estimate of doubling time of greenhouse gases based on historical doubling times for carbon dioxide [Loehle, 2010] as a proxy"},
+        {"page": 8, "quote": "A linear fit to the residuals since 1950 (Fig. 3) has a slope of 0.66 +/- 0.08ºC/century"}
+      ],
+      "absence_terms": ["doubling time (numeric value)", "sensitivity +/-"],
+      "reason": "The sensitivity figure is derived from the in-sample fitted residual slope and a cited doubling time, with no calculation shown, no interval and no test.",
+      "O": 1
+    },
+    {
+      "id": "C7",
+      "section": "final",
+      "page": 19,
+      "quote": "However, these climate models are not able to reproduce decadal and multi-decadal natural cycles [Scafetta, 2010].",
+      "level": "L4",
+      "marker": "not able to reproduce",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T0",
+      "evidence": [
+        {"page": 5, "quote": "suggesting that current general circulation models adopted by the IPCC do not reproduce the climate oscillations at the decadal and multidecadal scales [Scafetta, 2010]"}
+      ],
+      "absence_terms": ["GCM", "general circulation", "model simulations", "CMIP", "model output"],
+      "reason": "The paper analyses no climate-model output itself; the claim rests only on a citation.",
+      "O": 3
+    },
+    {
+      "id": "C8",
+      "section": "final",
+      "page": 19,
+      "quote": "We showed that the Hadley global anomaly data from 1850 to 1950 are matched closely by a periodic model",
+      "level": "L3",
+      "marker": "We showed",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 8, "quote": "The model fit is R2 = 0.53."},
+        {"page": 8, "quote": "reproduces the modulation of the temperature up to 1942 and has random residuals over this period"}
+      ],
+      "absence_terms": [],
+      "reason": "The claim is about goodness of fit on the 1850-1950 calibration data themselves.",
+      "O": 1
+    },
+    {
+      "id": "C9",
+      "section": "final",
+      "page": 19,
+      "quote": "The residuals from this model after 1950 are strictly linear, matching other attribution studies",
+      "level": "L4",
+      "marker": "strictly",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T2",
+      "evidence": [
+        {"page": 8, "quote": "has a slope of 0.66 +/- 0.08ºC/century (R2 = 0.59) and begins (>0) in 1942"},
+        {"page": 6, "quote": "extrapolate it forward and determine whether the forecast climate pattern corresponds to the observed one"}
+      ],
+      "absence_terms": ["nonlinear (test of residuals)", "quadratic", "curvature"],
+      "reason": "The residuals are the outcome of the extrapolation the paper frames as a test; the slope error bounds the trend but nothing bounds strict linearity.",
+      "O": 1
+    },
+    {
+      "id": "C10",
+      "section": "final",
+      "page": 19,
+      "quote": "Based on this result, our full model (natural plus anthropogenic effects after 1942) closely matched the full 160-year record.",
+      "level": "L3",
+      "marker": "closely matched",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 9, "quote": "with the anthropogenic linear trend obtained by fitting the residual from 1950 to 2010 assumed to be in effect since 1942"}
+      ],
+      "absence_terms": [],
+      "reason": "The full model's match is in-sample: every component was fitted to part of the 160-year record it is compared with.",
+      "O": 1
+    },
+    {
+      "id": "C11",
+      "section": "final",
+      "page": 19,
+      "quote": "It had far higher pattern accuracy than any traditional analytical computer general circulation climate model output.",
+      "level": "L4",
+      "marker": "far higher ... than any",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T0",
+      "evidence": [
+        {"page": 9, "quote": "This model (Fig. 3a) fits the entire 160-year record better than any model we have seen."},
+        {"page": 5, "quote": "the spectral patterns of climate model simulations did not match those found in the climate at all (just a 16% confidence level)"}
+      ],
+      "absence_terms": ["pattern accuracy", "GCM", "general circulation", "RMSE", "skill", "correlation (with model output)"],
+      "reason": "The paper reports no comparison of its model against GCM output; the only related statement is a cited result from Scafetta [2010].",
+      "O": 3
+    },
+    {
+      "id": "C12",
+      "section": "final",
+      "page": 19,
+      "quote": "We further found no clear evidence for a significant cooling effect due to troposphere aerosols",
+      "level": "L2",
+      "marker": "no clear evidence",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T2",
+      "evidence": [
+        {"page": 13, "quote": "show not a decline but a constant linear rise for the anthropogenic component, which is inconsistent with a strong cooling effect"},
+        {"page": 13, "quote": "Note that the amplitude of this 60-year cycle has been determined fitting the data before 1950."}
+      ],
+      "absence_terms": [],
+      "reason": "The claim reads the residuals of the pre-1950 model in the extrapolation period, which the paper frames as a test.",
+      "O": 0
+    },
+    {
+      "id": "C13",
+      "section": "final",
+      "page": 19,
+      "quote": "we can see that more than half of the warming since the 1970s is the result of the timing of the upturn",
+      "level": "L3",
+      "marker": "we can see",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 9, "quote": "Thus, about 60% of the warming observed since 1970 can be associated with natural 20- and 60-year multidecadal cycles."},
+        {"page": 9, "quote": "with the anthropogenic linear trend obtained by fitting the residual from 1950 to 2010 assumed to be in effect since 1942"}
+      ],
+      "absence_terms": ["+/- (on the post-1970 share)"],
+      "reason": "The share is arithmetic on the fitted decomposition (extrapolated harmonics versus a residual line fitted in the same window), with no held-out test or interval.",
+      "O": 1
+    },
+    {
+      "id": "C14",
+      "section": "final",
+      "page": 19,
+      "quote": "Our empirical model further predicts a lack of warming since about 2000, in contrast to IPCC models",
+      "level": "L3",
+      "marker": "predicts",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 16, "quote": "Note that for the full model the downturn in temperature evident in the satellite observations after 2000 [Loehle, 2009a] is present."}
+      ],
+      "absence_terms": [],
+      "reason": "The 2000-2010 behaviour is the full model evaluated inside the window used to fit its residual trend, and the downturn is not separately tested.",
+      "O": 1
+    },
+    {
+      "id": "C15",
+      "section": "final",
+      "page": 19,
+      "quote": "In conclusion, we have shown that the effect of natural oscillations is critical for proper assessment of anthropogenic impacts on the climate system.",
+      "level": "L3",
+      "marker": "we have shown",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 9, "quote": "Thus, about 60% of the warming observed since 1970 can be associated with natural 20- and 60-year multidecadal cycles."},
+        {"page": 29, "quote": "C 0.0042 +/- 0.0002 ºC/year 0.0016 +/- 0.0004 ºC/year"}
+      ],
+      "absence_terms": [],
+      "reason": "The importance of the oscillations is shown only through the fitted decomposition, an in-sample result.",
+      "O": 1
+    },
+    {
+      "id": "C16",
+      "section": "final",
+      "page": 19,
+      "quote": "If the rapid increase ... is due partially to natural cycles, then any model-based estimate of climate sensitivity ... will be too high",
+      "level": "Conditional",
+      "marker": "If ... then",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "link",
+      "evidence": [
+        {"page": 19, "quote": "about 100% of the warming observed since 1970 has been caused by anthropogenic forcing"},
+        {"page": 9, "quote": "Thus, about 60% of the warming observed since 1970 can be associated with natural 20- and 60-year multidecadal cycles."}
+      ],
+      "absence_terms": [],
+      "reason": "Explicit if-then: given the paper's account that models attribute about all post-1970 warming to anthropogenic forcing, a natural share implies a lower sensitivity, so the link is treated as adequately supported.",
+      "O": 0
+    },
+    {
+      "id": "C17",
+      "section": "final",
+      "page": 20,
+      "quote": "The same applies to attribution studies that focus on these decades.",
+      "level": "Conditional",
+      "marker": "The same applies",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "link",
+      "evidence": [
+        {"page": 9, "quote": "Thus, about 60% of the warming observed since 1970 can be associated with natural 20- and 60-year multidecadal cycles."}
+      ],
+      "absence_terms": [],
+      "reason": "This elliptical sentence extends the preceding if-then to attribution studies and inherits its antecedent, so it is scored on the same link.",
+      "O": 0
+    },
+    {
+      "id": "C18",
+      "section": "final",
+      "page": 20,
+      "quote": "Proper consideration of these cycles and of longer natural cycles is also critical for detecting underlying trends.",
+      "level": "L3",
+      "marker": "is also critical",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 29, "quote": "C 0.0042 +/- 0.0002 ºC/year 0.0016 +/- 0.0004 ºC/year"}
+      ],
+      "absence_terms": ["millennial (own analysis)", "longer cycles (own fit)"],
+      "reason": "The paper's support is that the fitted trend differs between in-sample specifications; the longer cycles are not analysed here.",
+      "O": 1
+    },
+    {
+      "id": "C19",
+      "section": "final",
+      "page": 20,
+      "quote": "For example, a millenarian or longer period cycles might explain the pattern of the Medieval Warm Period and Little Ice Age [Loehle and Singer, 2010].",
+      "level": "L1",
+      "marker": "might",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T0",
+      "evidence": [
+        {"page": 15, "quote": "it is likely part of a millennial long natural cycle which includes the Medieval Warm Period and the Little Ice Age [see Loehle and Singer, 2010]"}
+      ],
+      "absence_terms": ["millenarian", "millennial", "Medieval Warm Period (own analysis)"],
+      "reason": "No analysis of millennial cycles is done in this paper; the claim is supported only by citation.",
+      "O": 0
+    },
+    {
+      "id": "C20",
+      "section": "final",
+      "page": 20,
+      "quote": "graphical depictions of warming in IPCC and other reports give an exaggerated depiction of the rate of warming",
+      "level": "L3",
+      "marker": "give",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 9, "quote": "Both cycles were at their minima in about 1970 and at their maxima around 2000, as Fig. 3b shows."},
+        {"page": 30, "quote": "b) Components of the model.", "figure_page": 33}
+      ],
+      "absence_terms": [],
+      "reason": "The trough-to-peak argument rests on the phase of the in-sample fitted harmonics (Fig. 3b) plus citations.",
+      "O": 1
+    },
+    {
+      "id": "C21",
+      "section": "final",
+      "page": 20,
+      "quote": "when really no more than 0.4°C is likely to be",
+      "level": "L2",
+      "marker": "likely",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T1",
+      "evidence": [
+        {"page": 9, "quote": "Figures 3a and 3b show that about 50 +/- 10% of the"},
+        {"page": 9, "quote": "global surface warming observed from 1850 to 2010 is likely the result of a natural warming trend recovery since the LIA"}
+      ],
+      "absence_terms": ["error model", "confidence interval"],
+      "reason": "The 0.4°C figure comes from the fitted decomposition; the ±10% is given without a stated error model or derivation.",
+      "O": 0
+    },
+    {
+      "id": "C22",
+      "section": "final",
+      "page": 20,
+      "quote": "global temperatures will probably not increase for the next few decades in spite of the important role of human emissions",
+      "level": "L2",
+      "marker": "probably",
+      "forecast": 1,
+      "horizon": "the next few decades after publication (roughly 2011 to the 2030s; cooling phase stated as the next 20 years)",
+      "interval": 0,
+      "tier": "T1",
+      "evidence": [
+        {"page": 15, "quote": "it is possible to make a preliminary forecast of future trends that may be reliable for the coming few decades"}
+      ],
+      "absence_terms": ["confidence interval", "prediction interval", "predictive interval", "uncertainty range"],
+      "reason": "Forecast from extrapolating the fitted model with no formal predictive interval, so the tier is capped at T1 under 4.6.",
+      "O": 0
+    }
+  ],
+  "normative": [
+    {
+      "section": "final",
+      "page": 20,
+      "quote": "Reporting such a lower number would probably cause much less alarm than what was recently claimed by Rockström et al. [2009]."
+    }
+  ],
+  "excluded": [
+    {"section": "abstract", "page": 2, "start": "The climate change attribution problem is addressed using empirical decomposition.", "reason": "methods"},
+    {"section": "abstract", "page": 2, "start": "Cycles in solar motion and activity of 60 and 20 years were used", "reason": "methods"},
+    {"section": "abstract", "page": 2, "start": "The model was fit to the Hadley global temperature data up to", "reason": "methods"},
+    {"section": "abstract", "page": 2, "start": "Herein we assume that the residual upward warming observed during", "reason": "assumption"},
+    {"section": "abstract", "page": 2, "start": "The warming observed before 1942 is relatively small and it is assumed", "reason": "assumption"},
+    {"section": "final", "page": 18, "start": "Better solar irradiance models or alternative solar system direct forcings", "reason": "other", "note": "statement of what further work may need, not a finding"},
+    {"section": "final", "page": 18, "start": "The projected rate of temperature increase due to human influences in our", "reason": "other", "note": "lead-in; the finding is stated in the next sentence (C6)"},
+    {"section": "final", "page": 19, "start": "The models adopted by the IPCC [2007] assume that more than 90%", "reason": "restatement"},
+    {"section": "final", "page": 19, "start": "This information can be deduced from a direct analysis of the figures", "reason": "restatement"},
+    {"section": "final", "page": 20, "start": "Reporting such a lower number would probably cause much less alarm", "reason": "normative"}
+  ],
+  "items": {
+    "E1": {
+      "score": 2,
+      "central_claim": "A6",
+      "counter_position": "IPCC AR4 WG1 Chapter 9 (2007): most post-1950 and essentially all post-1970 warming is anthropogenic, natural forcing alone would have cooled, and aerosols account for mid-century cooling; the paper opposes this assessment.",
+      "evidence": [
+        {"page": 19, "quote": "figures 9.5a and 9.5b, which claim that natural forcing alone (solar plus volcano) would have induced a cooling since 1970"},
+        {"page": 19, "quote": "However, these climate models are not able to reproduce decadal and multi-decadal natural cycles [Scafetta, 2010]."},
+        {"page": 13, "quote": "most of the observed cooling is likely associated with the 60-year cycle, which was in the declining phase during that period"}
+      ],
+      "absence_terms": [],
+      "reason": "The paper names the IPCC attribution result and its specific figures, takes up the aerosol-cooling explanation, and gives stated reasons for departing from both.",
+      "E1_reference_point": "IPCC AR4 WG1 Ch. 9 as characterised in the paper itself"
+    },
+    "E1b": {
+      "score": 1,
+      "evidence": [
+        {"page": 19, "quote": "However, these climate models are not able to reproduce decadal and multi-decadal natural cycles [Scafetta, 2010]."},
+        {"page": 5, "quote": "suggesting that current general circulation models adopted by the IPCC do not reproduce the climate oscillations at the decadal and multidecadal scales [Scafetta, 2010]"}
+      ],
+      "absence_terms": [],
+      "reason": "The citation carrying the stated reason for rejecting the IPCC model attribution is Scafetta [2010], a co-author's paper; the rest of the engagement rests on the paper's own analysis."
+    },
+    "P1a": {
+      "score": 1,
+      "evidence": [
+        {"page": 6, "quote": "extrapolate it forward and determine whether the forecast climate pattern corresponds to the observed one"},
+        {"page": 6, "quote": "In fact, in the latter case the model would be tested on its forecasting capability."},
+        {"page": 8, "quote": "they appear stationary up to 1950, but there is a visible positive trend from 1950 to 2010"}
+      ],
+      "absence_terms": [],
+      "reason": "The harmonic-plus-trend model is fitted to 1850-1950, extrapolated to 2009 under a design stated as a test, and its held-out residuals are reported and analysed."
+    },
+    "P1b": {
+      "score": 0,
+      "evidence": [
+        {"page": 9, "quote": "with the anthropogenic linear trend obtained by fitting the residual from 1950 to 2010 assumed to be in effect since 1942"}
+      ],
+      "absence_terms": ["hold-out", "held-out", "validation", "cross-validation"],
+      "reason": "Headline taken as A6 (anthropogenic contribution since 1970 about half of the IPCC's); that partition depends on a residual trend fitted in the extrapolation window itself, leaving no held-out test of it."
+    },
+    "P2a": {
+      "score": 1,
+      "evidence": [
+        {"page": 29, "quote": "A 0.121 +/- 0.015 ºC 0.121 +/- 0.016 ºC"},
+        {"page": 8, "quote": "A linear fit to the residuals since 1950 (Fig. 3) has a slope of 0.66 +/- 0.08ºC/century"}
+      ],
+      "absence_terms": [],
+      "reason": "Table 1 and the residual-slope sentence give ± uncertainties on all fitted parameters."
+    },
+    "P2b": {
+      "score": 0,
+      "evidence": [
+        {"page": 9, "quote": "Thus, about 60% of the warming observed since 1970 can be associated with natural 20- and 60-year multidecadal cycles."}
+      ],
+      "absence_terms": ["+/- (on the post-1970 share)", "confidence interval", "uncertainty range", "error bar"],
+      "reason": "Headline number taken as the post-1970 anthropogenic share (\"around half\" / \"about 60%\" natural), which has no interval; the only stated \"50 +/- 10%\" refers to 1850-2010 warming."
+    },
+    "P3": {
+      "score": 1,
+      "evidence": [
+        {"page": 29, "quote": "used in Figure 1 (fit 1850-2010) and in Figure 2 (1850-1950), respectively"},
+        {"page": 30, "quote": "applied to the green and black TSI proxy model curves depicted in Supplemental Information 2", "figure_page": 36}
+      ],
+      "absence_terms": [],
+      "reason": "Coefficients are tabulated for two calibration windows and the solar signature is plotted under two alternative TSI inputs."
+    },
+    "P4": {
+      "score": 1,
+      "evidence": [
+        {"page": 30, "quote": "Model for entire period utilizing HadleyCRUT3 global surface temperature April 8, 2010 dataset."},
+        {"page": 43, "quote": "Corrected smoothed solar cycle data based on Thejll and Lassen [2000]."}
+      ],
+      "absence_terms": ["http", "www", "download", "data availability", "archive"],
+      "reason": "The main series is a named, dated public dataset, the proxy and TSI series are published records identified by citation, and the solar-cycle-length data are tabulated; there is no explicit access statement."
+    },
+    "P5": {
+      "score": 1,
+      "evidence": [
+        {"page": 7, "quote": "y (t) = A cos[2π (t-T1)/60] + B cos[2π (t-T2)/20] + C (t-1900) + D (1)"},
+        {"page": 7, "quote": "The model was fit by nonlinear least squares estimation using Mathematica functions, with phase and amplitude free but period fixed as above."},
+        {"page": 45, "quote": "These equations were used to derive the curves depicted in Fig. 6 in the main report."}
+      ],
+      "absence_terms": ["code", "script", "repository", "software available"],
+      "reason": "No code is offered, but the model equation, fitting method, calibration windows, all coefficients, the solar-proxy construction steps and the response equations are given."
+    },
+    "P6": {
+      "score": 0,
+      "evidence": [
+        {"page": 5, "quote": "The physical mechanisms responsible for the cycles are not understood yet"},
+        {"page": 5, "quote": "it is reasonable to speculate that planetary tides and solar angular motion affect solar activity"}
+      ],
+      "absence_terms": [],
+      "reason": "For the fitted 60- and 20-year drivers the paper says the mechanism is not understood and offers only speculation."
+    },
+    "P7": {
+      "score": 0,
+      "evidence": [
+        {"page": 38, "quote": "A sample set is obtained by randomly adding white noise to this model with variance derived from Fig. 1b (sd = 0.13°C)."}
+      ],
+      "absence_terms": ["autocorrelation (for significance or errors)", "effective sample size", "degrees of freedom", "red noise", "AR(1)", "model selection"],
+      "reason": "The only noise test adds white noise to the fitted model itself, and no adjustment for autocorrelation or multiplicity is reported for the errors."
+    }
+  },
+  "notes": [
+    "T2 reading: the 1850-1950 fit extrapolated to 2009 is stated as a test (p.6) with residuals reported (p.8), so it counts as T2 only for claims that directly read those held-out residuals (A1, A3, A4, C9, C12). Claims about the full model's fit or the natural/anthropogenic partition are T1, because the residual line was fitted inside the extrapolation window. P1a=1 and P1b=0 follow from this.",
+    "T3 reading: regression ± values given without a stated error model were not treated as formal uncertainty quantification on their own; T3 was given only to C1, via three independent data sources analysed in the paper.",
+    "Level reading: where a hedge governs the main clause (A4 \"may be due to\", C12 \"no clear evidence\"), unhedged subordinate or relative clauses in the same sentence were not scored as separate stronger claims.",
+    "C6: \"would be\" is not in the 4.2 lists; it was read as an unhedged conclusion-drawing form like \"should be\" (L3). The trailing \"which may also suggest\" scopes only the secondary feedback sub-claim.",
+    "C21: \"really\" is not in the provisional 4.2(i) booster list; \"likely\" governs as the weakest marker (L2).",
+    "C14: \"predicts a lack of warming since about 2000\" refers to a period ending at about publication, so it was scored as a non-forecast claim.",
+    "Sentences asserted in the authors' voice but backed by a citation (C5, C7, C19, C20) were extracted and tiered on the paper's own support (T0/T1); sentences reporting what the IPCC models assume or claim were excluded as restatement.",
+    "C16/C17: the conditional link was judged adequately supported (O=0) as a matter of internal logic given the paper's own account of the IPCC attribution; C17 was treated as an elliptical extension of the same if-then.",
+    "C15 and C18 are methodological assertions (\"critical for proper assessment / detecting underlying trends\"); they were extracted as findings from the paper's analysis rather than logged as normative, since they draw no policy or urgency implication.",
+    "E1b: the parenthetical Schiermeier [2010] remark in the aerosol section and the land-use literature in section 5 were not treated as load-bearing for the engagement with the IPCC attribution; if they were, E1b would be 0.",
+    "E1 reference point: IPCC AR4 WG1 Chapter 9 as the paper itself characterises it (p.19); this is recorded in the counter_position field and in an added E1_reference_point field.",
+    "P4 and P5 were scored 1 on a lenient reading (named, dated or cited public datasets; full equations and coefficients without code); a strict reading requiring explicit access statements or code would give 0. Some TSI processing steps defer to Scafetta [2009].",
+    "The residual-line equation \"0.0066 (x-1950) + 0.054\" appears only in the Figure 2b legend in the PDF, not in the transcript text."
+  ]
+}
