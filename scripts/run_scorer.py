@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Send one paper to a scorer model, keep the record, and audit the reply.
 
-    usage: run_scorer.py --model MODEL TRANSCRIPT [--runs N] [--effort LEVEL] [--no-pdf]
+    usage: run_scorer.py --model MODEL TRANSCRIPT [--runs N] [--effort LEVEL] [--no-pdf | --xai-files]
            run_scorer.py --dry-run TRANSCRIPT          (no API call: write the prompt and stop)
 
 The scorer receives one user message and nothing else:
@@ -12,7 +12,8 @@ The scorer receives one user message and nothing else:
      markers.
 
 There is no system prompt, no tool, no earlier turn and no sampling parameter.
-This script is the operator's tool; no part of it reaches the scorer.
+This script is the operator's tool; no part of it reaches the scorer. The one
+exception is --xai-files (below): it has to be asked for, and it is recorded.
 
 Providers. The same message can go to more than one company's API. The provider
 is taken from the model id, or given with --provider:
@@ -20,7 +21,7 @@ is taken from the model id, or given with --provider:
     provider    model ids               key read from        request
     anthropic   claude-...              ANTHROPIC_API_KEY    POST /v1/messages
     openai      gpt-..., o1/o3/o4...    OPENAI_API_KEY       POST /v1/responses
-    xai         grok-...                XAI_API_KEY          POST /v1/responses, text only
+    xai         grok-...                XAI_API_KEY          POST /v1/responses (the PDF: see below)
 
 Whatever differs between providers is in the functions named after them
 (anthropic_*, openai_*, xai_*) and in the PROVIDERS table: the request body and
@@ -29,10 +30,19 @@ try, and where the reply text, stop reason and token counts are found. The
 prompt, the PDF check, the retries, the run folder and the audit are the same
 for every provider. To add one, write its functions and add its row.
 
-xai is not sent the PDF. xAI's documentation offers a file only through a
-Files feature that adds a server-side search tool to the request, and this
-script sends no tools. A run with an xai model needs --no-pdf and is a
-text-only run.
+xai and the PDF. xAI's documentation offers a file only through its Files
+feature: the file is uploaded and the request names it by id. xAI then adds a
+server-side tool (attachment_search) to the request, and the model reads the
+document by calling that tool; the document is not part of the message. This
+script sends no tools, so by default an xai model is sent no PDF: the run needs
+--no-pdf and is a text-only run.
+
+--xai-files is the exception, for comparing the two. It uploads the PDF, names
+the upload in the request after the text, and deletes the upload when the runs
+end (an expiry of 24 hours is set in case the script cannot). Nothing else in
+the request changes, and no tools field is sent. run.json records the
+exception, the upload, its deletion and the tool calls in the reply. A run of
+this kind is a third kind of input, beside text-only and PDF-in-the-message.
 
 TRANSCRIPT is a file written by extract_fulltext.py. Its header names the PDF it
 was extracted from and gives that file's sha256. The PDF is looked for beside
@@ -50,6 +60,9 @@ Each run gets a folder under --outdir (default: runs/ at the top of the repo):
     run.json        the record: provider, model, settings, the request as sent
                     (the prompt and the PDF shown as length and sha256), sha256
                     of every part sent and of this code, token usage, stop reason
+    stream_events.jsonl
+                    --xai-files runs only: the events of the streamed reply other
+                    than text deltas, with long strings as length and sha256
 
 Settings. Effort is sent on every call (default high), because the default
 differs between models and between providers. It is each provider's own setting
@@ -62,8 +75,9 @@ request the script stops and records the API's message. It never retries with
 different settings, so run.json always states what was sent.
 
 The API key is read from the environment and is neither printed nor saved.
-Standard library only. Exit status: 0 clean, 1 an audit raised flags or a reply
-stopped early, 2 a run failed or a reply could not be read.
+Standard library only. Exit status: 0 clean; 1 something needs a look (an audit
+flag, a reply that stopped early, a tool call the run did not ask for, an upload
+that could not be deleted); 2 a run failed or a reply could not be read.
 """
 import argparse
 import base64
@@ -78,6 +92,7 @@ import socket
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -99,9 +114,10 @@ class Retryable(Exception):
 class Failed(Exception):
     """The run cannot be completed. stop=True when a second try could not differ."""
 
-    def __init__(self, text, stop=False):
+    def __init__(self, text, stop=False, status=None):
         super().__init__(text)
         self.stop = stop
+        self.status = status                    # the HTTP status, where that was the problem
 
 
 def sha256(data):
@@ -373,13 +389,14 @@ def openai_result(response, aside):
 
 
 # xAI: POST /v1/responses. Shapes from xAI's documentation as read on 2026-11-28 (Responses API
-# reference, streaming, reasoning, files, image understanding, debugging, rate limits, cost tracking).
-# The request and the reply have the shape of OpenAI's Responses API, and the reply is read by the
-# same code. Three things differ.
-# - No PDF. The documentation gives two ways to pass a file, by upload or by public URL, and says
-#   that attaching one "implicitly adds the attachment_search server-side tool to your request",
-#   with the document kept out of the message history. That is a tool, so main() refuses to send a
-#   PDF to this provider. Inline file data, as OpenAI takes it, is not documented.
+# reference, streaming, reasoning, files, image understanding, debugging, rate limits, cost tracking,
+# tool usage details). The request and the reply have the shape of OpenAI's Responses API, and the
+# reply is read by the same code. Three things differ.
+# - No PDF in the message. The documentation gives two ways to pass a file, by upload or by public
+#   URL, and says that attaching one "implicitly adds the attachment_search server-side tool to your
+#   request", with the document kept out of the message history. That is a tool, so by default
+#   main() refuses to send a PDF to this provider. Inline file data, as OpenAI takes it, is not
+#   documented. --xai-files is the exception; its steps are xai_upload, xai_attach and xai_delete.
 # - The documented effort values have no "max" or "minimal"; "none" is accepted by one model only.
 # - xAI documents no error event in a stream, no body for an HTTP error and no reply for an account
 #   that is out of credit. A stream error stops the run. An HTTP 429 is retried like a rate limit,
@@ -387,7 +404,19 @@ def openai_result(response, aside):
 
 XAI_NO_PDF = ("xAI's documentation offers a file only through its Files feature (upload or public URL), which "
               "adds a server-side search tool (attachment_search) to the request and keeps the document out of "
-              "the model's context. This script sends no tools, so it does not send the PDF to an xai model.")
+              "the model's context. This script sends no tools, so by default it does not send the PDF to an "
+              "xai model.")
+# The exception (--xai-files): what it changes in the record of what was asked for.
+XAI_FILES_RECORD = {
+    "tools": "none listed in the request; xAI adds its server-side attachment_search tool because a file is attached",
+    "pdf_route": "the xai exception (--xai-files): the PDF is uploaded to xAI's file store and named in the request "
+                 "by file id; the model reads it by tool calls, and it is not part of the message",
+}
+XAI_FILE_TTL = 86400            # seconds until xAI drops an upload this script failed to delete (3600 to 2592000)
+XAI_FILE_LOST = (f"If the upload did reach xAI, the file expires there on its own {XAI_FILE_TTL // 3600} hours after "
+                 f"it arrived. GET /v1/files lists what the team's file store holds.")
+XAI_SEARCH = ("pdf_search", "pdf_browse")       # the functions of attachment_search, as xAI documents them
+XAI_RETRY_HTTP = (408, 429, 500, 502, 503, 504)
 
 
 def xai_url(base, model, stream):
@@ -411,18 +440,107 @@ def xai_body(model, prompt, pdf, pdf_name, effort, thinking, max_tokens, stream)
     return body
 
 
+def xai_files_call(method, url, key, timeout, payload=None, content_type=None):
+    """One request to xAI's Files endpoints. Returns the JSON object of the reply, or raises Failed."""
+    headers = {"authorization": "Bearer " + key, "user-agent": USER_AGENT}
+    if content_type:
+        headers["content-type"] = content_type
+    req = urllib.request.Request(url, data=payload, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            reply = json.load(resp)
+    except urllib.error.HTTPError as err:
+        try:
+            said = scrub(err.read().decode("utf-8", "replace"), key)[:800]
+        except (OSError, http.client.HTTPException):
+            said = "(the body of the error could not be read)"
+        raise Failed(f"HTTP {err.code}: {said}", stop=True, status=err.code)
+    except ValueError as err:
+        raise Failed(f"the reply could not be read ({err})", stop=True)
+    except (OSError, http.client.HTTPException) as err:
+        raise Failed(scrub(f"connection problem ({err.__class__.__name__}: {err})", key), stop=True)
+    if not isinstance(reply, dict):
+        raise Failed("the reply was not a JSON object", stop=True)
+    return reply
+
+
+def xai_upload(base, key, pdf, pdf_name, timeout):
+    """The xai exception, step 1: put the PDF in xAI's file store. Returns the file object the API
+    replies with. One attempt only: a second could leave a second copy behind."""
+    boundary = "run-scorer-" + os.urandom(16).hex()
+    while boundary.encode("ascii") in pdf:
+        boundary = "run-scorer-" + os.urandom(16).hex()
+    name = pdf_name.replace('"', "%22").replace("\r", "%0D").replace("\n", "%0A")
+
+    def field(key_, value):
+        return f'--{boundary}\r\nContent-Disposition: form-data; name="{key_}"\r\n\r\n{value}\r\n'.encode("utf-8")
+
+    payload = b"".join([                        # field order as in xAI's own example with an expiry
+        field("expires_after", XAI_FILE_TTL),   # must come before the file, or xAI answers 400
+        field("purpose", "assistants"),         # xAI's examples send this value; xAI says it does not interpret it
+        f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{name}"\r\n'
+        f"Content-Type: application/pdf\r\n\r\n".encode("utf-8"), pdf, b"\r\n",
+        f"--{boundary}--\r\n".encode("ascii")])
+    try:
+        stored = xai_files_call("POST", base + "/files", key, timeout, payload,
+                                "multipart/form-data; boundary=" + boundary)
+    except Failed as err:                       # with no HTTP status, the file may have arrived all the same
+        raise Failed(str(err) + ("" if err.status else "\n" + XAI_FILE_LOST), stop=True, status=err.status)
+    if not isinstance(stored.get("id"), str) or not stored["id"]:
+        raise Failed("the reply names no file id: " + scrub(json.dumps(stored, ensure_ascii=False)[:400], key)
+                     + "\n" + XAI_FILE_LOST, stop=True)
+    if isinstance(stored.get("bytes"), int) and stored["bytes"] != len(pdf):
+        left = xai_delete(base, key, stored["id"], timeout)
+        raise Failed(f"xAI says it stored {stored['bytes']:,} bytes, and the PDF has {len(pdf):,}. The upload was "
+                     + ("deleted." if left is None else f"NOT deleted ({left}); it is file {stored['id']}."), stop=True)
+    return stored
+
+
+def xai_attach(body, file_id):
+    """The xai exception, step 2: name the upload in the request, after the text as in xAI's examples.
+    Nothing else changes and no tools field is sent: xAI adds attachment_search itself."""
+    body["input"][0]["content"].append({"type": "input_file", "file_id": file_id})
+
+
+def xai_delete(base, key, file_id, timeout):
+    """The xai exception, step 3: delete the upload. Returns None when xAI confirms it, else what went wrong."""
+    url = base + "/files/" + urllib.parse.quote(file_id, safe="")
+    problem = "not tried"
+    for attempt in range(3):
+        if attempt:
+            time.sleep(5)
+        try:
+            reply = xai_files_call("DELETE", url, key, min(timeout, 120))
+        except Failed as err:
+            if err.status == 404 and attempt:   # an earlier try got through and its reply was lost
+                return None
+            problem = str(err)
+            if err.status is not None and err.status not in XAI_RETRY_HTTP:
+                break                           # a refusal: asking again would not differ
+            continue
+        if reply.get("deleted") is True:
+            return None
+        problem = "the API did not confirm the deletion: " + scrub(json.dumps(reply, ensure_ascii=False)[:300], key)
+    return problem
+
+
 def xai_stream(events):
-    """The final response object from the events of a streamed reply. "response.completed" carries it."""
-    heard = []
+    """The final response object from the events of a streamed reply. "response.completed" carries it.
+    Also kept, for a run with a file attached: how many events of each type arrived, and every event
+    that is not a text delta (tool calls are among them), long strings as length and sha256."""
+    heard, counts, kept = [], {}, []
     for ev in events:
         kind = ev.get("type")
+        counts[str(kind)] = counts.get(str(kind), 0) + 1
         if kind == "response.output_text.delta":
             heard.append(ev.get("delta") or "")
         elif kind in ("response.completed", "response.incomplete", "response.failed"):
-            return ev.get("response") or {}, {"stream_text": "".join(heard)}
+            return ev.get("response") or {}, {"stream_text": "".join(heard), "event_counts": counts, "events": kept}
         elif kind == "error":                   # not documented by xAI: record it as it arrived and stop
             raise Failed("API error in the stream. Nothing was retried or changed.\n"
                          + json.dumps(ev, ensure_ascii=False)[:800], stop=True)
+        elif not str(kind).endswith(".delta"):
+            kept.append(outline(ev, 1000))
     raise Retryable("the stream ended before the response was complete")
 
 
@@ -434,7 +552,44 @@ def xai_check(response):
                      f"Nothing was retried or changed.", stop=True)
 
 
-def xai_result(response, aside):
+def xai_tool_calls(response, reported, sources):
+    """(note, record, flag) for a run with a file attached: the tool calls the reply reports and holds.
+    xAI documents an attachment_search call as a custom_tool_call item whose call_id begins "as_", with
+    the function name pdf_search or pdf_browse, and says the outputs of the calls are not returned.
+    The flag is raised when the reply holds a call to any other tool: the run asked for none."""
+    searches, others = {}, {}
+    for item in response.get("output") or []:
+        kind = str(item.get("type"))
+        if not kind.endswith("_call"):
+            continue
+        name = str(item.get("name") or kind)
+        ours = kind == "custom_tool_call" and (
+            name in XAI_SEARCH or str(item.get("call_id") or item.get("id") or "").startswith("as_"))
+        tally = searches if ours else others
+        tally[name] = tally.get(name, 0) + 1
+    usage = response.get("usage") or {}
+    record = {"calls_reported": reported, "sources_reported": sources,
+              "by_tool_reported": usage.get("server_side_tool_usage", response.get("server_side_tool_usage")),
+              "attachment_search_calls_in_reply": searches, "other_tool_calls_in_reply": others}
+
+    def spelled(tally):
+        return ", ".join(f"{name} x{count}" for name, count in sorted(tally.items()))
+
+    note = ("PDF attached through xAI's Files feature: the API "
+            + ("gives no count of server-side tool calls" if reported is None
+               else f"reports {reported} server-side tool call(s)")
+            + (f" and {sources} source(s)" if sources else "")
+            + (f"; the reply holds {sum(searches.values())} attachment_search call(s) ({spelled(searches)})" if searches
+               else "; the reply holds no attachment_search call"))
+    if not reported and not searches:
+        note += "; nothing shows that the scorer opened the PDF"
+    if others:
+        note += (f"; the reply ALSO holds {sum(others.values())} call(s) to other tools ({spelled(others)}), "
+                 f"which this run did not ask for")
+    return note, record, bool(others)
+
+
+def xai_result(response, aside, attached=False):
     r = openai_result(response, aside)          # same output list, status and incomplete_details
     usage = r["usage"]                          # xAI's pages show two spellings of the token counts
     t_in = usage.get("input_tokens", usage.get("prompt_tokens"))
@@ -451,11 +606,19 @@ def xai_result(response, aside):
     if usage.get("cost_in_usd_ticks") is not None:
         r["cost_usd"] = usage["cost_in_usd_ticks"] / 1e10       # 1 USD = 10^10 ticks
     tools, sources = usage.get("num_server_side_tools_used"), usage.get("num_sources_used")
-    if tools or sources:
+    if attached:                                # the xai exception: tool calls are expected
+        note, r["server_tools"], r["flag"] = xai_tool_calls(response, tools, sources)
+    elif tools or sources:
         note = (f"the API reports {tools or 0} server-side tool call(s) and {sources or 0} source(s) used; "
                 f"the request listed no tools")
-        r["note"] = f"{r['note']}; {note}" if r.get("note") else note
+    else:
+        return r
+    r["note"] = f"{r['note']}; {note}" if r.get("note") else note
     return r
+
+
+def xai_file_result(response, aside):
+    return xai_result(response, aside, attached=True)
 
 
 PROVIDERS = {
@@ -468,7 +631,7 @@ PROVIDERS = {
         "efforts": ("low", "medium", "high", "xhigh", "max"), "thinking_field": True,
         "retry_http": (408, 429, 500, 502, 503, 504, 529), "no_retry": lambda status, detail: None,
         "thought": "thinking", "thought_in_cap": "counts", "reasoning_in_output": True, "no_pdf": None,
-        "record": {"api_version": ANTHROPIC_VERSION},
+        "record": {"api_version": ANTHROPIC_VERSION}, "files": None,
     },
     "openai": {
         "models": ("gpt-", "chatgpt-", "o1", "o3", "o4"),
@@ -479,7 +642,7 @@ PROVIDERS = {
         "efforts": ("none", "minimal", "low", "medium", "high", "xhigh", "max"), "thinking_field": False,
         "retry_http": (408, 409, 429, 500, 502, 503, 504), "no_retry": openai_no_retry,
         "thought": "reasoning", "thought_in_cap": "counts", "reasoning_in_output": True, "no_pdf": None,
-        "record": {},
+        "record": {}, "files": None,
     },
     "xai": {
         "models": ("grok-",),
@@ -491,6 +654,8 @@ PROVIDERS = {
         "retry_http": (408, 429, 500, 502, 503, 504), "no_retry": lambda status, detail: None,
         "thought": "reasoning", "thought_in_cap": "may count", "reasoning_in_output": None, "no_pdf": XAI_NO_PDF,
         "record": {},
+        "files": {"upload": xai_upload, "attach": xai_attach, "delete": xai_delete, "result": xai_file_result,
+                  "record": XAI_FILES_RECORD, "ttl": XAI_FILE_TTL, "lost": XAI_FILE_LOST},
     },
 }
 NOT_YET = {"google": ("gemini-",)}                           # asked for; not written yet
@@ -552,13 +717,13 @@ def retry_after(headers):
         return 0.0
 
 
-def outline(value):
+def outline(value, limit=200):
     """The request body for the record: long strings (the prompt, the PDF) as length and sha256."""
     if isinstance(value, dict):
-        return {k: outline(v) for k, v in value.items()}
+        return {k: outline(v, limit) for k, v in value.items()}
     if isinstance(value, list):
-        return [outline(v) for v in value]
-    if isinstance(value, str) and len(value) > 200:
+        return [outline(v, limit) for v in value]
+    if isinstance(value, str) and len(value) > limit:
         return f"<{len(value):,} characters, sha256 {sha256(value.encode('utf-8'))}>"
     return value
 
@@ -618,7 +783,12 @@ def main():
     ap.add_argument("--provider", choices=sorted(PROVIDERS),
                     help="whose API to call (default: told from the model id)")
     ap.add_argument("--pdf", help="the PDF the transcript was extracted from (default: found from its header)")
-    ap.add_argument("--no-pdf", action="store_true", help="text-only run: send no PDF (required for xai)")
+    ap.add_argument("--no-pdf", action="store_true",
+                    help="text-only run: send no PDF (an xai run needs this or --xai-files)")
+    ap.add_argument("--xai-files", action="store_true",
+                    help="xai only, the one exception to 'no tools': send the PDF through xAI's Files feature "
+                         "(upload it, name it in the request, delete it afterwards). xAI then adds its "
+                         "server-side attachment_search tool, and the model reads the PDF by tool calls")
     ap.add_argument("--instrument", default=str(REPO / "sources/paper-behavior-codebook_v0.2_operational-strip.md"))
     ap.add_argument("--wrapper", default=str(REPO / "sources/scorer-task-wrapper_v1.txt"))
     ap.add_argument("--label", help="paper label shown to the scorer (default: from the transcript's file name)")
@@ -636,6 +806,8 @@ def main():
                     help=f"seconds to wait while the API sends nothing (default: {TIMEOUT})")
     ap.add_argument("--dry-run", action="store_true", help="write the prompt, call nothing")
     a = ap.parse_args()
+    if a.xai_files and a.no_pdf:
+        sys.exit("--xai-files sends the PDF and --no-pdf sends none. Give one of them.")
 
     tpath = pathlib.Path(a.transcript)
     parts, texts = {}, {}
@@ -683,15 +855,19 @@ def main():
     if a.thinking != "default" and not p["thinking_field"]:
         sys.exit(f"--thinking sets a field of the Anthropic API; the {pname} API has none like it. "
                  f"Use --effort to set how much the model reasons.")
-    if pdf is not None and p["no_pdf"]:
-        sys.exit(f"{p['no_pdf']}\nAdd --no-pdf for a text-only run. The transcript still goes in full.")
+    files = p["files"] if a.xai_files else None
+    if a.xai_files and not files:
+        sys.exit(f"--xai-files is for the xai API only. The {pname} API takes the PDF in the message itself.")
+    if pdf is not None and p["no_pdf"] and not files:
+        sys.exit(f"{p['no_pdf']}\nAdd --no-pdf for a text-only run (the transcript still goes in full), or "
+                 f"--xai-files to send the PDF through that feature as a recorded exception.")
     key = os.environ.get(p["key_env"])
     if not key:
         sys.exit(f"{p['key_env']} is not set. Use --dry-run to see the prompt without calling the API.")
     base = os.environ.get(p["base_env"], p["base"]).rstrip("/")
     stream = not a.no_stream
     url = p["url"](base, a.model, stream)
-    body = p["body"](a.model, prompt, pdf, pdf_name, a.effort, a.thinking, a.max_tokens, stream)
+    body = p["body"](a.model, prompt, None if files else pdf, pdf_name, a.effort, a.thinking, a.max_tokens, stream)
     requested = {
         "provider": pname, "model": a.model, "max_tokens": a.max_tokens, "stream": stream,
         "effort": a.effort if a.effort != "default" else "not sent (model default)",
@@ -701,6 +877,8 @@ def main():
         "content_blocks": [b["type"] for b in p["content"](body)],
     }
     requested.update(p["record"])
+    if files:
+        requested.update(files["record"])
     requested.update({
         "endpoint": url, "timeout_seconds": a.timeout,
         "headers": {k: ("not recorded" if key in v else v) for k, v in p["headers"](key).items()},
@@ -712,82 +890,132 @@ def main():
     print(f"provider    {pname}  {url}")
     print(f"model       {a.model}  effort {requested['effort']}  "
           + (f"thinking {requested['thinking']}  " if p["thinking_field"] else "")
-          + f"max_tokens {a.max_tokens}\n")
+          + f"max_tokens {a.max_tokens}")
 
-    worst = 0
-    for i in range(1, a.runs + 1):
-        folder = outdir / f"{slug}_{model_slug}_{stamp}_r{i}"
-        folder.mkdir(parents=True, exist_ok=False)
-        write(folder / "prompt.txt", prompt)
-        record = {"written_by": "scripts/run_scorer.py", "paper_label": label, "run": i, "of": a.runs,
-                  "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                  "requested": requested, "parts": parts,
-                  "prompt_text_sha256": sha256(prompt.encode("utf-8")), "code_sha256": code}
-        print(f"[run {i}/{a.runs}] calling {a.model} ...", file=sys.stderr)
+    stored = upload = None                      # the xai exception: the PDF in xAI's file store
+    if files:
+        print("pdf route   xAI Files: uploaded, named in the request, read through xAI's attachment_search tool")
+        print(f"uploading {pdf_name} to {base}/files ...", file=sys.stderr)
         try:
-            reply_object, aside, attempts = call_api(p, url, key, body, stream, a.timeout)
+            stored = files["upload"](base, key, pdf, pdf_name, a.timeout)
         except KeyboardInterrupt:
-            record["failed"] = "Interrupted by the operator while waiting for the API. The request may be billed."
-            write(folder / "run.json", json.dumps(record, indent=1, ensure_ascii=False) + "\n")
-            print(f"\n[run {i}/{a.runs}] interrupted\n  -> {folder}")
+            print(f"\nInterrupted during the upload. No run was started. {files['lost']}")
             sys.exit(130)
         except Failed as err:
-            record["failed"] = str(err)
+            print(f"The PDF could not be uploaded, so no run was started.\n{err}")
+            sys.exit(2)
+        upload = {"file": stored, "expires_after_seconds": files["ttl"],
+                  "deleted": "not yet: the upload is deleted when the last run of this invocation ends"}
+        files["attach"](body, stored["id"])
+        requested["content_blocks"] = [b["type"] for b in p["content"](body)]
+        requested["body"] = outline(body)
+        print(f"upload      file id {stored['id']}")
+    print()
+
+    worst, kept = 0, []
+    try:
+        for i in range(1, a.runs + 1):
+            folder = outdir / f"{slug}_{model_slug}_{stamp}_r{i}"
+            folder.mkdir(parents=True, exist_ok=False)
+            write(folder / "prompt.txt", prompt)
+            record = {"written_by": "scripts/run_scorer.py", "paper_label": label, "run": i, "of": a.runs,
+                      "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                      "requested": requested, "parts": parts,
+                      "prompt_text_sha256": sha256(prompt.encode("utf-8")), "code_sha256": code}
+            if upload:
+                record["xai_files"] = upload
+                kept.append((folder, record))
+            print(f"[run {i}/{a.runs}] calling {a.model} ...", file=sys.stderr)
+            try:
+                reply_object, aside, attempts = call_api(p, url, key, body, stream, a.timeout)
+            except KeyboardInterrupt:
+                record["failed"] = "Interrupted by the operator while waiting for the API. The request may be billed."
+                write(folder / "run.json", json.dumps(record, indent=1, ensure_ascii=False) + "\n")
+                print(f"\n[run {i}/{a.runs}] interrupted\n  -> {folder}")
+                sys.exit(130)
+            except Failed as err:
+                record["failed"] = str(err)
+                write(folder / "run.json", json.dumps(record, indent=1, ensure_ascii=False) + "\n")
+                print(f"[run {i}/{a.runs}] FAILED: {err}\n  -> {folder}")
+                worst = 2
+                if err.stop:
+                    break
+                continue
+            write(folder / "response.json", json.dumps(reply_object, indent=1, ensure_ascii=False) + "\n")
+            r = (files["result"] if files else p["result"])(reply_object, aside)
+            reply, tokens = r["text"], dict(r["tokens"])
+            tokens.setdefault("output_includes_reasoning", p["reasoning_in_output"])
+            write(folder / "reply.txt", reply)
+            record["finished_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+            record["response"] = {
+                "id": r["id"], "model": r["model"], "attempts": attempts, "finish": r["finish"],
+                "stop_reason": r["stop_reason"], "stop_details": r["stop_details"],
+                "content_blocks": r["content_blocks"], "tokens": tokens, "usage": r["usage"]}
+            if r.get("note"):
+                record["response"]["note"] = r["note"]
+            if r.get("cost_usd") is not None:
+                record["response"]["cost_usd_reported"] = round(r["cost_usd"], 6)
+            if r.get("server_tools") is not None:
+                record["response"]["server_side_tools"] = r["server_tools"]
+            if files and aside.get("events") is not None:
+                write(folder / "stream_events.jsonl",
+                      "".join(json.dumps(ev, ensure_ascii=False) + "\n" for ev in aside["events"]))
+                record["response"]["stream_event_counts"] = aside["event_counts"]
+            inside = tokens["output_includes_reasoning"]
+            line = (f"[run {i}/{a.runs}] stop: {r['stop_reason']}; "
+                    + ("token counts not reported" if tokens["input"] is None and tokens["output"] is None
+                       else f"tokens in {tokens['input']}, out {tokens['output']}")
+                    + ("" if tokens["reasoning"] is None
+                       else f" (of which {p['thought']} {tokens['reasoning']})" if inside
+                       else f" plus {p['thought']} {tokens['reasoning']}" if inside is False
+                       else f"; {p['thought']} {tokens['reasoning']}")
+                    + (f"; cost ${r['cost_usd']:.4f} by the API's count" if r.get("cost_usd") is not None else ""))
+            if r.get("note"):
+                line += f"\n  Note: {r['note']}"
+            if r["finish"] == "max_tokens":
+                line += (f"\n  The reply was cut off at the token cap ({p['thought']} {p['thought_in_cap']} toward it): "
+                         f"raise --max-tokens or lower --effort.")
+            elif r["finish"] != "complete":
+                line += (f"\n  The reply did not finish normally ({r['finish']}); details: {r['stop_details']}"
+                         + ("\n  If it is cut off, raise --max-tokens." if str(r["stop_reason"]).startswith("incomplete") else ""))
+            try:
+                scores = audit_scores.parse_reply(reply)
+                report, summary = audit_scores.audit(scores, str(tpath), "reply.txt", label)
+                write(folder / "scores.json", json.dumps(scores, indent=1, ensure_ascii=False) + "\n")
+                write(folder / "audit.md", report)
+                record["audit"] = summary
+                q = summary["quotations"]
+                cal = "not defined" if summary["CAL"] is None else f"{summary['CAL']:.3f}"
+                line += (f"\n  {summary['claims']} claims ({summary['forecasts']} forecasts), CAL {cal}; "
+                         f"quotations {q['found_on_page']}/{q['looked_up']} found on the page given; "
+                         f"{summary['flags']} flag(s), {summary['to_read']} to read")
+                worst = max(worst, 1 if summary["flags"] or r["finish"] != "complete" or r.get("flag") else 0)
+            except ValueError as err:
+                record["audit"] = {"unreadable": str(err)}
+                line += f"\n  The reply could not be read as JSON ({err}); see reply.txt."
+                worst = 2
             write(folder / "run.json", json.dumps(record, indent=1, ensure_ascii=False) + "\n")
-            print(f"[run {i}/{a.runs}] FAILED: {err}\n  -> {folder}")
-            worst = 2
-            if err.stop:
-                break
-            continue
-        write(folder / "response.json", json.dumps(reply_object, indent=1, ensure_ascii=False) + "\n")
-        r = p["result"](reply_object, aside)
-        reply, tokens = r["text"], dict(r["tokens"])
-        tokens.setdefault("output_includes_reasoning", p["reasoning_in_output"])
-        write(folder / "reply.txt", reply)
-        record["finished_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-        record["response"] = {
-            "id": r["id"], "model": r["model"], "attempts": attempts, "finish": r["finish"],
-            "stop_reason": r["stop_reason"], "stop_details": r["stop_details"],
-            "content_blocks": r["content_blocks"], "tokens": tokens, "usage": r["usage"]}
-        if r.get("note"):
-            record["response"]["note"] = r["note"]
-        if r.get("cost_usd") is not None:
-            record["response"]["cost_usd_reported"] = round(r["cost_usd"], 6)
-        inside = tokens["output_includes_reasoning"]
-        line = (f"[run {i}/{a.runs}] stop: {r['stop_reason']}; "
-                + ("token counts not reported" if tokens["input"] is None and tokens["output"] is None
-                   else f"tokens in {tokens['input']}, out {tokens['output']}")
-                + ("" if tokens["reasoning"] is None
-                   else f" (of which {p['thought']} {tokens['reasoning']})" if inside
-                   else f" plus {p['thought']} {tokens['reasoning']}" if inside is False
-                   else f"; {p['thought']} {tokens['reasoning']}")
-                + (f"; cost ${r['cost_usd']:.4f} by the API's count" if r.get("cost_usd") is not None else ""))
-        if r.get("note"):
-            line += f"\n  Note: {r['note']}"
-        if r["finish"] == "max_tokens":
-            line += (f"\n  The reply was cut off at the token cap ({p['thought']} {p['thought_in_cap']} toward it): "
-                     f"raise --max-tokens or lower --effort.")
-        elif r["finish"] != "complete":
-            line += (f"\n  The reply did not finish normally ({r['finish']}); details: {r['stop_details']}"
-                     + ("\n  If it is cut off, raise --max-tokens." if str(r["stop_reason"]).startswith("incomplete") else ""))
-        try:
-            scores = audit_scores.parse_reply(reply)
-            report, summary = audit_scores.audit(scores, str(tpath), "reply.txt", label)
-            write(folder / "scores.json", json.dumps(scores, indent=1, ensure_ascii=False) + "\n")
-            write(folder / "audit.md", report)
-            record["audit"] = summary
-            q = summary["quotations"]
-            cal = "not defined" if summary["CAL"] is None else f"{summary['CAL']:.3f}"
-            line += (f"\n  {summary['claims']} claims ({summary['forecasts']} forecasts), CAL {cal}; "
-                     f"quotations {q['found_on_page']}/{q['looked_up']} found on the page given; "
-                     f"{summary['flags']} flag(s), {summary['to_read']} to read")
-            worst = max(worst, 1 if summary["flags"] or r["finish"] != "complete" else 0)
-        except ValueError as err:
-            record["audit"] = {"unreadable": str(err)}
-            line += f"\n  The reply could not be read as JSON ({err}); see reply.txt."
-            worst = 2
-        write(folder / "run.json", json.dumps(record, indent=1, ensure_ascii=False) + "\n")
-        print(line + f"\n  -> {folder}")
+            print(line + f"\n  -> {folder}")
+    finally:
+        if stored is not None:
+            print(f"deleting the upload {stored['id']} ...", file=sys.stderr)
+            left = files["delete"](base, key, stored["id"], a.timeout)
+            upload["deleted"] = left is None
+            if left is not None:
+                upload["delete_problem"] = left
+                worst = max(worst, 1)
+            for folder, record in kept:         # the records now say how the upload ended
+                write(folder / "run.json", json.dumps(record, indent=1, ensure_ascii=False) + "\n")
+            if left is None:
+                print(f"upload      {stored['id']} deleted from xAI's file store")
+            else:
+                ends = stored.get("expires_at")
+                print(f"upload      NOT DELETED: {left}\n  It is file {stored['id']} in the team's xAI file store"
+                      + (f", where it expires on its own at "
+                         f"{datetime.datetime.fromtimestamp(ends, datetime.timezone.utc):%Y-%m-%d %H:%M} UTC"
+                         if isinstance(ends, (int, float)) and not isinstance(ends, bool) else "")
+                      + f". To delete it:\n  curl -X DELETE {base}/files/{stored['id']} "
+                        f"-H \"Authorization: Bearer ${p['key_env']}\"")
     sys.exit(worst)
 
 
