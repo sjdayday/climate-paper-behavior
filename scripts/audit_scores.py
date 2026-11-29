@@ -7,6 +7,12 @@ REPLY is a scorer's reply in the form set by sources/scorer-task-wrapper_v1.txt:
 one JSON object (a code fence or stray text around it is ignored). TRANSCRIPT is
 the transcript the scorer was given, as written by extract_fulltext.py.
 
+One defect of form is mended so that the rest of the reply can be checked: a
+comma left before a closing brace or bracket is dropped. The report says that
+this was done and where, and counts it as a flag. Nothing else is mended, and
+the reply file is never changed. A reply that is not valid JSON for any other
+reason cannot be audited.
+
 Nothing here re-scores the paper or judges whether a level, tier or score is
 right. The script checks what can be checked by machine and sets the rest out
 for a reader:
@@ -24,7 +30,8 @@ not match, an O that does not follow from level and tier, a missing key). "To
 read" lists things only a reader can settle (an absence term that does occur
 somewhere in the paper, a quotation too short to look up).
 
-Exit status: 0 no flags, 1 flags raised, 2 the reply could not be read as JSON.
+Exit status: 0 no flags, 1 flags raised (a dropped comma is one), 2 the reply
+could not be read as JSON.
 """
 import argparse
 import hashlib
@@ -46,15 +53,70 @@ SCORES_ALLOWED = {"E1": (0, 1, 2), "E1b": (0, 1, None)}
 EXCLUDED_REASONS = ("methods", "restatement", "normative", "raw_data", "assumption", "other")
 MAX_WORDS = 25
 ELLIPSIS = r"…|\.\.\."
+FENCE = re.compile(r"```(?:json)?")
+CLOSER = re.compile(r"[ \t\n\r]*([}\]])")       # JSON's white space, then a closing brace or bracket
+
+
+def stray_commas(body):
+    """[(position, the closing character it stands before)] for every comma that is outside a string
+    and has nothing but white space between it and a closing brace or bracket."""
+    found, in_string, escaped = [], False, False
+    for i, ch in enumerate(body):
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+        elif ch == '"':
+            in_string = True
+        elif ch == ",":
+            m = CLOSER.match(body, i + 1)
+            if m:
+                found.append((i, m.group(1)))
+    return found
 
 
 def parse_reply(text):
-    """The JSON object in a reply. Raises ValueError if there is none."""
-    text = re.sub(r"```(?:json)?", "", text)
-    start, end = text.find("{"), text.rfind("}")
+    """(the JSON object in a reply, repairs). Raises ValueError if no object can be read.
+
+    One defect of form is mended so that the rest of the reply can be checked: a comma left before a
+    closing brace or bracket is dropped. repairs lists each comma dropped, with its line and column in
+    the reply as given; it is empty for a reply that was valid. Nothing else is mended: if the reply is
+    still not valid JSON, the error raised is the one the reply gave as it stood.
+    """
+    kept, at = [], 0                    # where each character left after taking out code fences sits in the reply
+    for m in FENCE.finditer(text):
+        kept.extend(range(at, m.start()))
+        at = m.end()
+    kept.extend(range(at, len(text)))
+    plain = "".join(text[i] for i in kept)
+    start, end = plain.find("{"), plain.rfind("}")
     if start < 0 or end <= start:
         raise ValueError("no JSON object in the reply")
-    return json.loads(text[start:end + 1])
+    body = plain[start:end + 1]
+    try:
+        return json.loads(body), []
+    except ValueError as err:
+        strays = stray_commas(body)
+        if not strays:
+            raise
+        drop = {i for i, _ in strays}
+        try:
+            scores = json.loads("".join(ch for i, ch in enumerate(body) if i not in drop))
+        except ValueError:
+            raise err from None         # something else is wrong too: report the reply as it stood
+        repairs = []
+        for i, closer in strays:
+            pos = kept[start + i]
+            repairs.append({"dropped": "comma", "before": closer, "line": text.count("\n", 0, pos) + 1,
+                            "column": pos - text.rfind("\n", 0, pos)})
+        return scores, repairs
+
+
+def places(repairs):
+    return "; ".join(f"line {r['line']}, column {r['column']}" for r in repairs)
 
 
 def as_int(x):
@@ -210,10 +272,11 @@ class Audit:
         return text
 
 
-def audit(scores, transcript_path, reply_name="reply", label=None):
+def audit(scores, transcript_path, reply_name="reply", label=None, repairs=None):
     """Return (report in Markdown, summary dict) for a parsed reply.
 
     label, if given, is the paper label the scorer was sent; the reply must carry it.
+    repairs is what parse_reply had to drop to read the reply; each entry is reported as a flag.
     """
     pages = cq.load_pages(transcript_path)
     if not pages:
@@ -222,6 +285,10 @@ def audit(scores, transcript_path, reply_name="reply", label=None):
     flags = a.flags
     if not isinstance(scores, dict):
         raise ValueError("the reply's JSON is not an object")
+    repairs = list(repairs or [])
+    for r in repairs:
+        flags.append(f"reply: not valid JSON as returned: the comma before the closing \"{r['before']}\" at "
+                     f"line {r['line']}, column {r['column']} was dropped so that the reply could be read")
     for key in ("paper", "scope", "claims", "normative", "excluded", "items", "notes"):
         if key not in scores:
             flags.append(f"reply: key \"{key}\" is missing")
@@ -410,15 +477,24 @@ def audit(scores, transcript_path, reply_name="reply", label=None):
     q = a.quotes
     n_q = sum(q.values())
     sha = hashlib.sha256(open(transcript_path, "rb").read()).hexdigest()
+    own = hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()
     notes = scores.get("notes") if isinstance(scores.get("notes"), list) else []
+    mended = []
+    if repairs:
+        one = len(repairs) == 1
+        mended = [f"**The reply was not valid JSON as returned.** {'One comma' if one else f'{len(repairs)} commas'} "
+                  f"left before a closing brace or bracket {'was' if one else 'were'} dropped so that it could be "
+                  f"read ({places(repairs)}). Nothing else was changed, and the reply file is as the scorer "
+                  f"returned it.", ""]
     out = [
         f"# Audit of a scorer reply: {scores.get('paper', '(no label)')}",
         "",
         f"Reply: `{reply_name}`. Transcript: `{os.path.basename(transcript_path)}` (sha256 `{sha[:16]}…`).",
         "",
-        "Written by `scripts/audit_scores.py`. It checks the reply's quotations, page numbers, "
-        "arithmetic and form against the transcript. It does not judge whether a level, tier or "
-        "score is right, and the statistics below are this one reply's, not adjudicated scores.",
+    ] + mended + [
+        f"Written by `scripts/audit_scores.py` (sha256 `{own[:16]}…`). It checks the reply's quotations, "
+        "page numbers, arithmetic and form against the transcript. It does not judge whether a level, tier "
+        "or score is right, and the statistics below are this one reply's, not adjudicated scores.",
         "",
         "## Result of the checks",
         "",
@@ -454,7 +530,7 @@ def audit(scores, transcript_path, reply_name="reply", label=None):
                        "not_found": q["missing"], "too_short": q["short"]},
         "absence_terms": {"given": a.terms["given"], "occurring": a.terms["occurring"]},
         "items": {k: items[k].get("score") for k in ITEMS if isinstance(items.get(k), dict)},
-        "flags": len(flags), "to_read": len(a.to_read),
+        "repairs": repairs, "flags": len(flags), "to_read": len(a.to_read),
     }
     return "\n".join(out) + "\n", summary
 
@@ -466,12 +542,15 @@ def main():
     ap.add_argument("-o", "--out", help="write the report here (default: print it)")
     args = ap.parse_args()
     try:
-        scores = parse_reply(open(args.reply, encoding="utf-8").read())
+        scores, repairs = parse_reply(open(args.reply, encoding="utf-8").read())
     except ValueError as err:
         print(f"The reply could not be read as JSON: {err}", file=sys.stderr)
         sys.exit(2)
+    if repairs:
+        print(f"The reply was not valid JSON as returned: {len(repairs)} stray comma(s) dropped to read it "
+              f"({places(repairs)}). The reply file is unchanged.", file=sys.stderr)
     try:
-        report, summary = audit(scores, args.transcript, os.path.basename(args.reply))
+        report, summary = audit(scores, args.transcript, os.path.basename(args.reply), repairs=repairs)
     except ValueError as err:
         print(f"Cannot audit: {err}", file=sys.stderr)
         sys.exit(2)

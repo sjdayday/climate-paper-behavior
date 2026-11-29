@@ -54,7 +54,9 @@ Each run gets a folder under --outdir (default: runs/ at the top of the repo):
     prompt.txt      the text block exactly as sent
     response.json   the API's reply object, as returned
     reply.txt       the text of the reply
-    scores.json     the reply parsed as JSON (absent if it could not be parsed)
+    scores.json     the reply parsed as JSON (absent if it could not be parsed; if a
+                    comma left before a closing brace or bracket had to be dropped
+                    to parse it, audit.md and run.json say where)
     audit.md        audit_scores.py's report: quotations and pages checked
                     against the transcript, O recomputed, Index C statistics
     run.json        the record: provider, model, settings, the request as sent
@@ -979,8 +981,8 @@ def main():
                 line += (f"\n  The reply did not finish normally ({r['finish']}); details: {r['stop_details']}"
                          + ("\n  If it is cut off, raise --max-tokens." if str(r["stop_reason"]).startswith("incomplete") else ""))
             try:
-                scores = audit_scores.parse_reply(reply)
-                report, summary = audit_scores.audit(scores, str(tpath), "reply.txt", label)
+                scores, repairs = audit_scores.parse_reply(reply)
+                report, summary = audit_scores.audit(scores, str(tpath), "reply.txt", label, repairs)
                 write(folder / "scores.json", json.dumps(scores, indent=1, ensure_ascii=False) + "\n")
                 write(folder / "audit.md", report)
                 record["audit"] = summary
@@ -989,6 +991,9 @@ def main():
                 line += (f"\n  {summary['claims']} claims ({summary['forecasts']} forecasts), CAL {cal}; "
                          f"quotations {q['found_on_page']}/{q['looked_up']} found on the page given; "
                          f"{summary['flags']} flag(s), {summary['to_read']} to read")
+                if repairs:
+                    line += (f"\n  The reply was not valid JSON as returned: {len(repairs)} stray comma(s) dropped to "
+                             f"read it ({audit_scores.places(repairs)}). reply.txt is unchanged.")
                 worst = max(worst, 1 if summary["flags"] or r["finish"] != "complete" or r.get("flag") else 0)
             except ValueError as err:
                 record["audit"] = {"unreadable": str(err)}
