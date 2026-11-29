@@ -20,13 +20,19 @@ is taken from the model id, or given with --provider:
     provider    model ids               key read from        request
     anthropic   claude-...              ANTHROPIC_API_KEY    POST /v1/messages
     openai      gpt-..., o1/o3/o4...    OPENAI_API_KEY       POST /v1/responses
+    xai         grok-...                XAI_API_KEY          POST /v1/responses, text only
 
 Whatever differs between providers is in the functions named after them
-(anthropic_*, openai_*) and in the PROVIDERS table: the request body and
+(anthropic_*, openai_*, xai_*) and in the PROVIDERS table: the request body and
 headers, how a streamed reply is put together, which errors are worth a second
 try, and where the reply text, stop reason and token counts are found. The
 prompt, the PDF check, the retries, the run folder and the audit are the same
 for every provider. To add one, write its functions and add its row.
+
+xai is not sent the PDF. xAI's documentation offers a file only through a
+Files feature that adds a server-side search tool to the request, and this
+script sends no tools. A run with an xai model needs --no-pdf and is a
+text-only run.
 
 TRANSCRIPT is a file written by extract_fulltext.py. Its header names the PDF it
 was extracted from and gives that file's sha256. The PDF is looked for beside
@@ -47,8 +53,8 @@ Each run gets a folder under --outdir (default: runs/ at the top of the repo):
 
 Settings. Effort is sent on every call (default high), because the default
 differs between models and between providers. It is each provider's own setting
-(Anthropic output_config.effort, OpenAI reasoning.effort): the same word is not
-a promise of the same amount of reasoning at two providers. The thinking field
+(Anthropic output_config.effort, OpenAI and xAI reasoning.effort): the same word
+is not a promise of the same amount of reasoning at two providers. The thinking field
 is Anthropic's alone and is not sent unless --thinking is given: current models
 think adaptively by default and several reject any other setting. Sampling
 parameters are never sent: current models reject them. If the API refuses a
@@ -81,6 +87,7 @@ sys.path.insert(0, str(HERE))
 import audit_scores  # noqa: E402
 
 TIMEOUT = 900                                   # seconds without any data from the API (--timeout)
+USER_AGENT = "climate-paper-behavior-run-scorer/1"
 ATTEMPTS = 4
 MARKERS = ("{{INSTRUMENT}}", "{{TRANSCRIPT}}", "{{PAPER_LABEL}}")
 
@@ -267,7 +274,7 @@ def openai_url(base, model, stream):
 def openai_headers(key):
     # A named user-agent as a precaution: some API front ends turn away Python's default one.
     return {"content-type": "application/json", "authorization": "Bearer " + key,
-            "user-agent": "climate-paper-behavior-run-scorer/1"}
+            "user-agent": USER_AGENT}
 
 
 def openai_body(model, prompt, pdf, pdf_name, effort, thinking, max_tokens, stream):
@@ -365,6 +372,92 @@ def openai_result(response, aside):
                        "reasoning": (usage.get("output_tokens_details") or {}).get("reasoning_tokens")}}
 
 
+# xAI: POST /v1/responses. Shapes from xAI's documentation as read on 2026-11-28 (Responses API
+# reference, streaming, reasoning, files, image understanding, debugging, rate limits, cost tracking).
+# The request and the reply have the shape of OpenAI's Responses API, and the reply is read by the
+# same code. Three things differ.
+# - No PDF. The documentation gives two ways to pass a file, by upload or by public URL, and says
+#   that attaching one "implicitly adds the attachment_search server-side tool to your request",
+#   with the document kept out of the message history. That is a tool, so main() refuses to send a
+#   PDF to this provider. Inline file data, as OpenAI takes it, is not documented.
+# - The documented effort values have no "max" or "minimal"; "none" is accepted by one model only.
+# - xAI documents no error event in a stream, no body for an HTTP error and no reply for an account
+#   that is out of credit. A stream error stops the run. An HTTP 429 is retried like a rate limit,
+#   because the two cases cannot be told apart.
+
+XAI_NO_PDF = ("xAI's documentation offers a file only through its Files feature (upload or public URL), which "
+              "adds a server-side search tool (attachment_search) to the request and keeps the document out of "
+              "the model's context. This script sends no tools, so it does not send the PDF to an xai model.")
+
+
+def xai_url(base, model, stream):
+    return base + "/responses"
+
+
+def xai_headers(key):
+    return {"content-type": "application/json", "authorization": "Bearer " + key, "user-agent": USER_AGENT}
+
+
+def xai_body(model, prompt, pdf, pdf_name, effort, thinking, max_tokens, stream):
+    if pdf is not None:                         # main() stops before this; kept so the body can never carry a file
+        raise Failed(XAI_NO_PDF, stop=True)
+    body = {"model": model, "max_output_tokens": max_tokens,
+            "input": [{"role": "user", "content": [{"type": "input_text", "text": prompt}]}],
+            "store": False}
+    if effort != "default":
+        body["reasoning"] = {"effort": effort}
+    if stream:
+        body["stream"] = True
+    return body
+
+
+def xai_stream(events):
+    """The final response object from the events of a streamed reply. "response.completed" carries it."""
+    heard = []
+    for ev in events:
+        kind = ev.get("type")
+        if kind == "response.output_text.delta":
+            heard.append(ev.get("delta") or "")
+        elif kind in ("response.completed", "response.incomplete", "response.failed"):
+            return ev.get("response") or {}, {"stream_text": "".join(heard)}
+        elif kind == "error":                   # not documented by xAI: record it as it arrived and stop
+            raise Failed("API error in the stream. Nothing was retried or changed.\n"
+                         + json.dumps(ev, ensure_ascii=False)[:800], stop=True)
+    raise Retryable("the stream ended before the response was complete")
+
+
+def xai_check(response):
+    status = response.get("status")
+    if status not in ("completed", "incomplete"):
+        detail = json.dumps(response.get("error"), ensure_ascii=False)[:600] if response.get("error") else "no error given"
+        raise Failed(f"The API returned a response with status {status!r} ({detail}). "
+                     f"Nothing was retried or changed.", stop=True)
+
+
+def xai_result(response, aside):
+    r = openai_result(response, aside)          # same output list, status and incomplete_details
+    usage = r["usage"]                          # xAI's pages show two spellings of the token counts
+    t_in = usage.get("input_tokens", usage.get("prompt_tokens"))
+    t_out = usage.get("output_tokens", usage.get("completion_tokens"))
+    reasoning = ((usage.get("output_tokens_details") or usage.get("completion_tokens_details") or {})
+                 .get("reasoning_tokens"))
+    total, inside = usage.get("total_tokens"), None     # xAI does not say whether output includes reasoning
+    if None not in (t_in, t_out, reasoning, total) and reasoning > 0:
+        if total == t_in + t_out and reasoning <= t_out:
+            inside = True
+        elif total == t_in + t_out + reasoning:
+            inside = False
+    r["tokens"] = {"input": t_in, "output": t_out, "reasoning": reasoning, "output_includes_reasoning": inside}
+    if usage.get("cost_in_usd_ticks") is not None:
+        r["cost_usd"] = usage["cost_in_usd_ticks"] / 1e10       # 1 USD = 10^10 ticks
+    tools, sources = usage.get("num_server_side_tools_used"), usage.get("num_sources_used")
+    if tools or sources:
+        note = (f"the API reports {tools or 0} server-side tool call(s) and {sources or 0} source(s) used; "
+                f"the request listed no tools")
+        r["note"] = f"{r['note']}; {note}" if r.get("note") else note
+    return r
+
+
 PROVIDERS = {
     "anthropic": {
         "models": ("claude-",),
@@ -374,7 +467,8 @@ PROVIDERS = {
         "content": lambda body: body["messages"][0]["content"],
         "efforts": ("low", "medium", "high", "xhigh", "max"), "thinking_field": True,
         "retry_http": (408, 429, 500, 502, 503, 504, 529), "no_retry": lambda status, detail: None,
-        "thought": "thinking", "record": {"api_version": ANTHROPIC_VERSION},
+        "thought": "thinking", "thought_in_cap": "counts", "reasoning_in_output": True, "no_pdf": None,
+        "record": {"api_version": ANTHROPIC_VERSION},
     },
     "openai": {
         "models": ("gpt-", "chatgpt-", "o1", "o3", "o4"),
@@ -384,10 +478,22 @@ PROVIDERS = {
         "content": lambda body: body["input"][0]["content"],
         "efforts": ("none", "minimal", "low", "medium", "high", "xhigh", "max"), "thinking_field": False,
         "retry_http": (408, 409, 429, 500, 502, 503, 504), "no_retry": openai_no_retry,
-        "thought": "reasoning", "record": {},
+        "thought": "reasoning", "thought_in_cap": "counts", "reasoning_in_output": True, "no_pdf": None,
+        "record": {},
+    },
+    "xai": {
+        "models": ("grok-",),
+        "key_env": "XAI_API_KEY", "base_env": "XAI_BASE_URL", "base": "https://api.x.ai/v1",
+        "url": xai_url, "headers": xai_headers, "body": xai_body,
+        "stream": xai_stream, "check": xai_check, "result": xai_result,
+        "content": lambda body: body["input"][0]["content"],
+        "efforts": ("none", "low", "medium", "high", "xhigh"), "thinking_field": False,
+        "retry_http": (408, 429, 500, 502, 503, 504), "no_retry": lambda status, detail: None,
+        "thought": "reasoning", "thought_in_cap": "may count", "reasoning_in_output": None, "no_pdf": XAI_NO_PDF,
+        "record": {},
     },
 }
-NOT_YET = {"xai": ("grok-",), "google": ("gemini-",)}       # asked for; not written yet
+NOT_YET = {"google": ("gemini-",)}                           # asked for; not written yet
 
 
 def provider_for(model, given):
@@ -435,7 +541,7 @@ def sse_events(resp):
 
 def scrub(text, key):
     """An API's error message with anything key-like taken out (some echo part of the key)."""
-    return re.sub(r"\bsk-[A-Za-z0-9_*.\-]{6,}", "sk-[removed]", text.replace(key, "[key removed]"))
+    return re.sub(r"\b(sk|xai)-[A-Za-z0-9_*.\-]{6,}", r"\1-[removed]", text.replace(key, "[key removed]"))
 
 
 def retry_after(headers):
@@ -462,7 +568,7 @@ def call_api(p, url, key, body, stream, timeout):
     payload = json.dumps(body).encode("utf-8")
     for attempt in range(1, ATTEMPTS + 1):
         req = urllib.request.Request(url, data=payload, method="POST", headers=p["headers"](key))
-        wait = 15 * attempt
+        wait, said = 15 * attempt, ""           # said: what the API said, when the problem was an HTTP error
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 reply, aside = p["stream"](sse_events(resp)) if stream else (json.load(resp), {})
@@ -476,7 +582,7 @@ def call_api(p, url, key, body, stream, timeout):
             if err.code not in p["retry_http"] or why_not:
                 raise Failed(f"API error {err.code}. {why_not or 'Nothing was retried or changed.'}\n{detail[:800]}",
                              stop=True)
-            why = f"HTTP {err.code}"
+            why, said = f"HTTP {err.code}", detail[:800]
             wait = max(wait, retry_after(err.headers))
         except Retryable as err:
             why = str(err)
@@ -491,7 +597,8 @@ def call_api(p, url, key, body, stream, timeout):
         except (OSError, http.client.HTTPException) as err:      # refused or reset connections, cut-off streams
             why = f"connection problem ({err.__class__.__name__}: {err})"
         if attempt == ATTEMPTS:
-            raise Failed(f"gave up after {ATTEMPTS} attempts; last problem: {scrub(why, key)}")
+            raise Failed(f"gave up after {ATTEMPTS} attempts; last problem: {scrub(why, key)}"
+                         + (f"\n{said}" if said else ""))
         print(f"  {scrub(why, key)}; trying again in {wait:g}s", file=sys.stderr)
         time.sleep(wait)
 
@@ -507,17 +614,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  epilog="See the top of this file for what is sent and what is kept.")
     ap.add_argument("transcript", help="transcript written by extract_fulltext.py")
-    ap.add_argument("--model", help="API model id, e.g. claude-fable-5-2 or gpt-6.2-astra (no default)")
+    ap.add_argument("--model", help="API model id, e.g. claude-fable-5-2, gpt-6.2-astra or grok-4.7 (no default)")
     ap.add_argument("--provider", choices=sorted(PROVIDERS),
                     help="whose API to call (default: told from the model id)")
     ap.add_argument("--pdf", help="the PDF the transcript was extracted from (default: found from its header)")
-    ap.add_argument("--no-pdf", action="store_true", help="text-only run: send no PDF")
+    ap.add_argument("--no-pdf", action="store_true", help="text-only run: send no PDF (required for xai)")
     ap.add_argument("--instrument", default=str(REPO / "sources/paper-behavior-codebook_v0.2_operational-strip.md"))
     ap.add_argument("--wrapper", default=str(REPO / "sources/scorer-task-wrapper_v1.txt"))
     ap.add_argument("--label", help="paper label shown to the scorer (default: from the transcript's file name)")
     ap.add_argument("--effort", default="high", choices=efforts + ["default"],
-                    help="the provider's effort setting (Anthropic output_config.effort, OpenAI "
-                         "reasoning.effort); 'default' sends none (default: high)")
+                    help="the provider's effort setting (Anthropic output_config.effort, OpenAI and "
+                         "xAI reasoning.effort); 'default' sends none (default: high)")
     ap.add_argument("--thinking", default="default", choices=["default", "adaptive", "disabled"],
                     help="Anthropic only: thinking.type; 'default' sends no thinking field (default)")
     ap.add_argument("--max-tokens", type=int, default=64000,
@@ -576,6 +683,8 @@ def main():
     if a.thinking != "default" and not p["thinking_field"]:
         sys.exit(f"--thinking sets a field of the Anthropic API; the {pname} API has none like it. "
                  f"Use --effort to set how much the model reasons.")
+    if pdf is not None and p["no_pdf"]:
+        sys.exit(f"{p['no_pdf']}\nAdd --no-pdf for a text-only run. The transcript still goes in full.")
     key = os.environ.get(p["key_env"])
     if not key:
         sys.exit(f"{p['key_env']} is not set. Use --dry-run to see the prompt without calling the API.")
@@ -632,7 +741,8 @@ def main():
             continue
         write(folder / "response.json", json.dumps(reply_object, indent=1, ensure_ascii=False) + "\n")
         r = p["result"](reply_object, aside)
-        reply, tokens = r["text"], r["tokens"]
+        reply, tokens = r["text"], dict(r["tokens"])
+        tokens.setdefault("output_includes_reasoning", p["reasoning_in_output"])
         write(folder / "reply.txt", reply)
         record["finished_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
         record["response"] = {
@@ -641,15 +751,25 @@ def main():
             "content_blocks": r["content_blocks"], "tokens": tokens, "usage": r["usage"]}
         if r.get("note"):
             record["response"]["note"] = r["note"]
+        if r.get("cost_usd") is not None:
+            record["response"]["cost_usd_reported"] = round(r["cost_usd"], 6)
+        inside = tokens["output_includes_reasoning"]
         line = (f"[run {i}/{a.runs}] stop: {r['stop_reason']}; "
                 + ("token counts not reported" if tokens["input"] is None and tokens["output"] is None
                    else f"tokens in {tokens['input']}, out {tokens['output']}")
-                + (f" (of which {p['thought']} {tokens['reasoning']})" if tokens["reasoning"] is not None else ""))
+                + ("" if tokens["reasoning"] is None
+                   else f" (of which {p['thought']} {tokens['reasoning']})" if inside
+                   else f" plus {p['thought']} {tokens['reasoning']}" if inside is False
+                   else f"; {p['thought']} {tokens['reasoning']}")
+                + (f"; cost ${r['cost_usd']:.4f} by the API's count" if r.get("cost_usd") is not None else ""))
+        if r.get("note"):
+            line += f"\n  Note: {r['note']}"
         if r["finish"] == "max_tokens":
-            line += (f"\n  The reply was cut off at the token cap ({p['thought']} counts toward it): "
+            line += (f"\n  The reply was cut off at the token cap ({p['thought']} {p['thought_in_cap']} toward it): "
                      f"raise --max-tokens or lower --effort.")
         elif r["finish"] != "complete":
-            line += f"\n  The reply did not finish normally ({r['finish']}); details: {r['stop_details']}"
+            line += (f"\n  The reply did not finish normally ({r['finish']}); details: {r['stop_details']}"
+                     + ("\n  If it is cut off, raise --max-tokens." if str(r["stop_reason"]).startswith("incomplete") else ""))
         try:
             scores = audit_scores.parse_reply(reply)
             report, summary = audit_scores.audit(scores, str(tpath), "reply.txt", label)
