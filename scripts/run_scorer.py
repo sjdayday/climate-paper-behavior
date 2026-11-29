@@ -14,6 +14,20 @@ The scorer receives one user message and nothing else:
 There is no system prompt, no tool, no earlier turn and no sampling parameter.
 This script is the operator's tool; no part of it reaches the scorer.
 
+Providers. The same message can go to more than one company's API. The provider
+is taken from the model id, or given with --provider:
+
+    provider    model ids               key read from        request
+    anthropic   claude-...              ANTHROPIC_API_KEY    POST /v1/messages
+    openai      gpt-..., o1/o3/o4...    OPENAI_API_KEY       POST /v1/responses
+
+Whatever differs between providers is in the functions named after them
+(anthropic_*, openai_*) and in the PROVIDERS table: the request body and
+headers, how a streamed reply is put together, which errors are worth a second
+try, and where the reply text, stop reason and token counts are found. The
+prompt, the PDF check, the retries, the run folder and the audit are the same
+for every provider. To add one, write its functions and add its row.
+
 TRANSCRIPT is a file written by extract_fulltext.py. Its header names the PDF it
 was extracted from and gives that file's sha256. The PDF is looked for beside
 the transcript and in the folder above it (or is given with --pdf), and the run
@@ -22,24 +36,28 @@ stops if its sha256 differs from the header's.
 Each run gets a folder under --outdir (default: runs/ at the top of the repo):
 
     prompt.txt      the text block exactly as sent
-    response.json   the API's message, as returned
+    response.json   the API's reply object, as returned
     reply.txt       the text of the reply
     scores.json     the reply parsed as JSON (absent if it could not be parsed)
     audit.md        audit_scores.py's report: quotations and pages checked
                     against the transcript, O recomputed, Index C statistics
-    run.json        the record: model, settings, sha256 of every part sent and of
-                    this code, token usage, stop reason
+    run.json        the record: provider, model, settings, the request as sent
+                    (the prompt and the PDF shown as length and sha256), sha256
+                    of every part sent and of this code, token usage, stop reason
 
 Settings. Effort is sent on every call (default high), because the default
-differs between models. The thinking field is not sent unless --thinking is
-given: current models think adaptively by default and several reject any other
-setting. Sampling parameters are never sent: current models reject them. If the
-API refuses a request the script stops and records the API's message. It never
-retries with different settings, so run.json always states what was sent.
+differs between models and between providers. It is each provider's own setting
+(Anthropic output_config.effort, OpenAI reasoning.effort): the same word is not
+a promise of the same amount of reasoning at two providers. The thinking field
+is Anthropic's alone and is not sent unless --thinking is given: current models
+think adaptively by default and several reject any other setting. Sampling
+parameters are never sent: current models reject them. If the API refuses a
+request the script stops and records the API's message. It never retries with
+different settings, so run.json always states what was sent.
 
-The API key is read from ANTHROPIC_API_KEY and is neither printed nor saved.
-Standard library only. Exit status: 0 clean, 1 an audit raised flags, 2 a run
-failed or a reply could not be read.
+The API key is read from the environment and is neither printed nor saved.
+Standard library only. Exit status: 0 clean, 1 an audit raised flags or a reply
+stopped early, 2 a run failed or a reply could not be read.
 """
 import argparse
 import base64
@@ -50,6 +68,7 @@ import json
 import os
 import pathlib
 import re
+import socket
 import sys
 import time
 import urllib.error
@@ -61,10 +80,7 @@ sys.dont_write_bytecode = True                  # leave no __pycache__ in script
 sys.path.insert(0, str(HERE))
 import audit_scores  # noqa: E402
 
-API_VERSION = "2023-06-01"
-TIMEOUT = 900                                   # seconds without any data from the API
-RETRY_HTTP = (408, 429, 500, 502, 503, 504, 529)
-RETRY_STREAM = ("overloaded_error", "api_error", "rate_limit_error", "timeout_error")
+TIMEOUT = 900                                   # seconds without any data from the API (--timeout)
 ATTEMPTS = 4
 MARKERS = ("{{INSTRUMENT}}", "{{TRANSCRIPT}}", "{{PAPER_LABEL}}")
 
@@ -134,7 +150,38 @@ def build_prompt(wrapper, instrument, transcript, label):
     return re.sub("|".join(map(re.escape, MARKERS)), lambda m: parts[m.group(0)], wrapper)
 
 
-def build_body(model, prompt, pdf, effort, thinking, max_tokens, stream):
+# ----------------------------------------------------------------------------------------------
+# Providers. Each one supplies the same six functions:
+#
+#   NAME_url(base, model, stream)       where the request goes
+#   NAME_headers(key)                   request headers
+#   NAME_body(model, prompt, pdf, pdf_name, effort, thinking, max_tokens, stream)
+#                                       the request body: one user message, nothing else
+#   NAME_stream(events)                 (reply object, aside) from the JSON events of a streamed
+#                                       reply; raises Retryable or Failed for an error event
+#   NAME_check(reply)                   raises Retryable or Failed when a reply that arrived
+#                                       with HTTP 200 says it failed
+#   NAME_result(reply, aside)           the reply in the one form main() reads: id, model, text,
+#                                       finish (complete | max_tokens | refusal | other), the
+#                                       provider's own stop reason and details, token counts
+# ----------------------------------------------------------------------------------------------
+
+# Anthropic: POST /v1/messages. Shapes from Anthropic's documentation as read on 2026-11-28
+# (Messages API, PDF support, streaming, thinking, effort).
+
+ANTHROPIC_VERSION = "2023-06-01"
+ANTHROPIC_RETRY_STREAM = ("overloaded_error", "api_error", "rate_limit_error", "timeout_error")
+
+
+def anthropic_url(base, model, stream):
+    return base + "/v1/messages"
+
+
+def anthropic_headers(key):
+    return {"content-type": "application/json", "x-api-key": key, "anthropic-version": ANTHROPIC_VERSION}
+
+
+def anthropic_body(model, prompt, pdf, pdf_name, effort, thinking, max_tokens, stream):
     content = []
     if pdf is not None:
         content.append({"type": "document",
@@ -152,36 +199,224 @@ def build_body(model, prompt, pdf, effort, thinking, max_tokens, stream):
     return body
 
 
-def read_stream(resp):
-    """Assemble the message from a server-sent-event stream."""
-    state = {"message": None, "blocks": {}, "done": False}
-
-    def handle(lines):
-        try:
-            ev = json.loads("\n".join(lines))
-        except ValueError:
-            return                              # not an event this script knows; ignore it
+def anthropic_stream(events):
+    """Put the message together from the events of a streamed reply."""
+    message, blocks, done = None, {}, False
+    for ev in events:
         kind = ev.get("type")
         if kind == "message_start":
-            state["message"] = ev["message"]
+            message = ev["message"]
         elif kind == "content_block_start":
-            state["blocks"][ev["index"]] = dict(ev["content_block"])
+            blocks[ev["index"]] = dict(ev["content_block"])
         elif kind == "content_block_delta":
-            block, delta = state["blocks"][ev["index"]], ev["delta"]
+            block, delta = blocks[ev["index"]], ev["delta"]
             for key in ("text", "thinking", "signature", "partial_json"):
                 if key in delta:
                     block[key] = block.get(key, "") + delta[key]
         elif kind == "message_delta":
-            state["message"].update(ev.get("delta", {}))
-            state["message"].setdefault("usage", {}).update(ev.get("usage", {}))   # cumulative counts
+            message.update(ev.get("delta", {}))
+            message.setdefault("usage", {}).update(ev.get("usage", {}))   # cumulative counts
         elif kind == "message_stop":
-            state["done"] = True
+            done = True
         elif kind == "error":
             err = ev.get("error", {})
             text = f"{err.get('type')}: {err.get('message')}"
-            if err.get("type") in RETRY_STREAM:
+            if err.get("type") in ANTHROPIC_RETRY_STREAM:
                 raise Retryable(text)
             raise Failed(f"API error in the stream. Nothing was retried or changed.\n{text}", stop=True)
+    if message is None or not done:
+        raise Retryable("the stream ended before the message was complete")
+    message["content"] = [blocks[i] for i in sorted(blocks)]
+    return message, {}
+
+
+def anthropic_check(message):
+    pass                                        # this API reports failure by HTTP status or in the stream
+
+
+def anthropic_result(message, aside):
+    usage = message.get("usage") or {}
+    stop = message.get("stop_reason")
+    blocks = message.get("content") or []
+    return {"id": message.get("id"), "model": message.get("model"),
+            "text": "\n".join(b.get("text", "") for b in blocks if b.get("type") == "text"),
+            "finish": {"end_turn": "complete", "max_tokens": "max_tokens", "refusal": "refusal"}.get(stop, "other"),
+            "stop_reason": stop, "stop_details": message.get("stop_details"),
+            "content_blocks": [b.get("type") for b in blocks], "usage": usage,
+            "tokens": {"input": usage.get("input_tokens"), "output": usage.get("output_tokens"),
+                       "reasoning": (usage.get("output_tokens_details") or {}).get("thinking_tokens")}}
+
+
+# OpenAI: POST /v1/responses (the Responses API). Shapes from OpenAI's documentation as read on
+# 2026-11-28 (file inputs, reasoning, streaming events, error codes, create-a-response reference).
+# Not sent: instructions (that is a system prompt), tools, temperature, top_p, a reasoning summary
+# request, a text format. "store": false asks OpenAI not to keep the response for later retrieval.
+
+OPENAI_RETRY = ("server_error", "server_is_overloaded", "rate_limit_exceeded", "slow_down")
+# Out of credit or at a spending limit: a second try cannot help. The first five are in the
+# error-code documentation; the last two are older codes kept because not retrying is the safe side.
+OPENAI_NO_CREDIT = ("insufficient_quota", "credit_balance_exhausted", "organization_spend_limit_exceeded",
+                    "project_spend_limit_exceeded", "organization_usage_limit_exceeded",
+                    "billing_hard_limit_reached", "billing_not_active")
+
+
+def openai_url(base, model, stream):
+    return base + "/responses"
+
+
+def openai_headers(key):
+    # A named user-agent as a precaution: some API front ends turn away Python's default one.
+    return {"content-type": "application/json", "authorization": "Bearer " + key,
+            "user-agent": "climate-paper-behavior-run-scorer/1"}
+
+
+def openai_body(model, prompt, pdf, pdf_name, effort, thinking, max_tokens, stream):
+    content = []
+    if pdf is not None:
+        content.append({"type": "input_file", "filename": pdf_name,
+                        "file_data": "data:application/pdf;base64," + base64.b64encode(pdf).decode("ascii")})
+    content.append({"type": "input_text", "text": prompt})
+    body = {"model": model, "max_output_tokens": max_tokens,
+            "input": [{"role": "user", "content": content}],
+            "store": False}
+    if effort != "default":
+        body["reasoning"] = {"effort": effort}
+    if stream:
+        body["stream"] = True
+    return body
+
+
+def openai_problem(code, kind, message):
+    """The exception for an error this API reports inside a reply or a stream."""
+    text = f"{code or kind}: {message}"
+    if code in OPENAI_NO_CREDIT or kind in OPENAI_NO_CREDIT:
+        return Failed("The account is out of credit or at a spending limit, so nothing was retried.\n" + text,
+                      stop=True)
+    if code in OPENAI_RETRY:
+        return Retryable(text)
+    return Failed(f"API error in the reply. Nothing was retried or changed.\n{text}", stop=True)
+
+
+def openai_no_retry(status, detail):
+    """Why an HTTP error whose status is normally retried should not be: no credit left."""
+    try:
+        err = json.loads(detail).get("error") or {}
+    except (ValueError, AttributeError):
+        return None
+    if err.get("code") in OPENAI_NO_CREDIT or err.get("type") in OPENAI_NO_CREDIT:
+        return "The account is out of credit or at a spending limit, so nothing was retried."
+    return None
+
+
+def openai_stream(events):
+    """The final response object from the events of a streamed reply."""
+    heard = []
+    for ev in events:
+        kind = ev.get("type")
+        if kind == "response.output_text.delta":
+            heard.append(ev.get("delta") or "")
+        elif kind in ("response.completed", "response.incomplete", "response.failed"):
+            return ev.get("response") or {}, {"stream_text": "".join(heard)}
+        elif kind == "error":                   # documented with code and message at the top level
+            err = ev.get("error") if isinstance(ev.get("error"), dict) else ev
+            raise openai_problem(err.get("code"), None if err is ev else err.get("type"), err.get("message"))
+    raise Retryable("the stream ended before the response was complete")
+
+
+def openai_check(response):
+    status = response.get("status")
+    if status == "failed":
+        err = response.get("error") or {}
+        raise openai_problem(err.get("code"), err.get("type"), err.get("message"))
+    if status not in ("completed", "incomplete"):
+        raise Failed(f"The API returned a response with status {status!r}, which an ordinary request "
+                     f"should not produce. Nothing was retried or changed.", stop=True)
+
+
+def openai_result(response, aside):
+    texts, refusals, kinds = [], [], []
+    for item in response.get("output") or []:
+        parts = (item.get("content") or []) if item.get("type") == "message" else []
+        kinds.append(f"message[{', '.join(str(part.get('type')) for part in parts)}]" if parts
+                     else item.get("type"))
+        for part in parts:
+            if part.get("type") == "output_text":
+                texts.append(part.get("text") or "")
+            elif part.get("type") == "refusal":
+                refusals.append(part.get("refusal") or "")
+    text, note = "".join(texts), None
+    if not text and aside.get("stream_text"):
+        text = aside["stream_text"]
+        note = "reply text taken from the stream's text deltas: the final response object held none"
+    status = response.get("status")
+    details = response.get("incomplete_details")
+    reason = (details or {}).get("reason")
+    if status == "completed":
+        finish = "refusal" if refusals and not text else "complete"
+    else:
+        finish = "max_tokens" if reason == "max_output_tokens" else "other"
+    if refusals:
+        details = dict(details or {}, refusal=refusals)
+    usage = response.get("usage") or {}
+    return {"id": response.get("id"), "model": response.get("model"), "text": text, "note": note,
+            "finish": finish, "stop_reason": status if not reason else f"{status}: {reason}",
+            "stop_details": details, "content_blocks": kinds, "usage": usage,
+            "tokens": {"input": usage.get("input_tokens"), "output": usage.get("output_tokens"),
+                       "reasoning": (usage.get("output_tokens_details") or {}).get("reasoning_tokens")}}
+
+
+PROVIDERS = {
+    "anthropic": {
+        "models": ("claude-",),
+        "key_env": "ANTHROPIC_API_KEY", "base_env": "ANTHROPIC_BASE_URL", "base": "https://api.anthropic.com",
+        "url": anthropic_url, "headers": anthropic_headers, "body": anthropic_body,
+        "stream": anthropic_stream, "check": anthropic_check, "result": anthropic_result,
+        "content": lambda body: body["messages"][0]["content"],
+        "efforts": ("low", "medium", "high", "xhigh", "max"), "thinking_field": True,
+        "retry_http": (408, 429, 500, 502, 503, 504, 529), "no_retry": lambda status, detail: None,
+        "thought": "thinking", "record": {"api_version": ANTHROPIC_VERSION},
+    },
+    "openai": {
+        "models": ("gpt-", "chatgpt-", "o1", "o3", "o4"),
+        "key_env": "OPENAI_API_KEY", "base_env": "OPENAI_BASE_URL", "base": "https://api.openai.com/v1",
+        "url": openai_url, "headers": openai_headers, "body": openai_body,
+        "stream": openai_stream, "check": openai_check, "result": openai_result,
+        "content": lambda body: body["input"][0]["content"],
+        "efforts": ("none", "minimal", "low", "medium", "high", "xhigh", "max"), "thinking_field": False,
+        "retry_http": (408, 409, 429, 500, 502, 503, 504), "no_retry": openai_no_retry,
+        "thought": "reasoning", "record": {},
+    },
+}
+NOT_YET = {"xai": ("grok-",), "google": ("gemini-",)}       # asked for; not written yet
+
+
+def provider_for(model, given):
+    if given:
+        return given
+    for name, p in PROVIDERS.items():
+        if model.startswith(p["models"]):
+            return name
+    for name, prefixes in NOT_YET.items():
+        if model.startswith(prefixes):
+            sys.exit(f"\"{model}\" looks like a model of the {name} API, which this script cannot call yet "
+                     f"(it can call: {', '.join(PROVIDERS)}).")
+    sys.exit(f"Cannot tell from the model id \"{model}\" which API serves it. "
+             f"Say which with --provider ({', '.join(PROVIDERS)}).")
+
+
+# ----------------------------------------------------------------------------------------------
+# The same for every provider from here on.
+# ----------------------------------------------------------------------------------------------
+
+def sse_events(resp):
+    """The JSON events of a server-sent-event stream. Lines that are not JSON data are passed over:
+    comments, keep-alives, an end marker."""
+    def parsed(lines):
+        try:
+            ev = json.loads("\n".join(lines))
+        except ValueError:
+            return None
+        return ev if isinstance(ev, dict) else None
 
     data = []
     for raw in resp:
@@ -189,39 +424,75 @@ def read_stream(resp):
         if line.startswith("data:"):
             data.append(line[5:].lstrip())
         elif not line and data:                 # a blank line ends an event
-            handle(data)
-            data = []
-    if data:
-        handle(data)
-    message = state["message"]
-    if message is None or not state["done"]:
-        raise Retryable("the stream ended before the message was complete")
-    message["content"] = [state["blocks"][i] for i in sorted(state["blocks"])]
-    return message
+            ev, data = parsed(data), []
+            if ev is not None:
+                yield ev
+    if data:                                    # the stream ended without the blank line
+        ev = parsed(data)
+        if ev is not None:
+            yield ev
 
 
-def call_api(url, key, body, stream):
-    """Return (message, attempts). Retries only what is worth retrying, unchanged."""
+def scrub(text, key):
+    """An API's error message with anything key-like taken out (some echo part of the key)."""
+    return re.sub(r"\bsk-[A-Za-z0-9_*.\-]{6,}", "sk-[removed]", text.replace(key, "[key removed]"))
+
+
+def retry_after(headers):
+    """Seconds the API asked us to wait, from its Retry-After header; 0 if it did not say."""
+    try:
+        return max(0.0, min(float(headers.get("retry-after", "")), 300.0))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def outline(value):
+    """The request body for the record: long strings (the prompt, the PDF) as length and sha256."""
+    if isinstance(value, dict):
+        return {k: outline(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [outline(v) for v in value]
+    if isinstance(value, str) and len(value) > 200:
+        return f"<{len(value):,} characters, sha256 {sha256(value.encode('utf-8'))}>"
+    return value
+
+
+def call_api(p, url, key, body, stream, timeout):
+    """Return (reply object, aside, attempts). Retries only what is worth retrying, unchanged."""
     payload = json.dumps(body).encode("utf-8")
     for attempt in range(1, ATTEMPTS + 1):
-        req = urllib.request.Request(url, data=payload, method="POST", headers={
-            "content-type": "application/json", "x-api-key": key, "anthropic-version": API_VERSION})
+        req = urllib.request.Request(url, data=payload, method="POST", headers=p["headers"](key))
+        wait = 15 * attempt
         try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-                return (read_stream(resp) if stream else json.load(resp)), attempt
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                reply, aside = p["stream"](sse_events(resp)) if stream else (json.load(resp), {})
+            if not isinstance(reply, dict):
+                raise ValueError("not a JSON object")
+            p["check"](reply)
+            return reply, aside, attempt
         except urllib.error.HTTPError as err:
-            detail = err.read().decode("utf-8", "replace")[:800]
-            if err.code not in RETRY_HTTP:
-                raise Failed(f"API error {err.code}. Nothing was retried or changed.\n{detail}", stop=True)
+            detail = scrub(err.read().decode("utf-8", "replace"), key)
+            why_not = p["no_retry"](err.code, detail)
+            if err.code not in p["retry_http"] or why_not:
+                raise Failed(f"API error {err.code}. {why_not or 'Nothing was retried or changed.'}\n{detail[:800]}",
+                             stop=True)
             why = f"HTTP {err.code}"
+            wait = max(wait, retry_after(err.headers))
         except Retryable as err:
             why = str(err)
-        except (OSError, http.client.HTTPException) as err:      # timeouts, resets, cut-off streams
+        except Failed as err:
+            raise Failed(scrub(str(err), key), stop=err.stop)
+        except ValueError as err:               # HTTP 200 with a body that is not the JSON expected
+            raise Failed(f"The API's reply could not be read ({err}). Nothing was retried or changed.", stop=True)
+        except (socket.timeout, TimeoutError):  # the request was accepted, then nothing came for too long
+            raise Failed(f"The API sent nothing for {timeout} seconds, so the script stopped waiting. The model "
+                         f"may still have been working, and the request may be billed. Nothing was retried: "
+                         f"the same wait would follow. Allow longer with --timeout, or lower --effort.", stop=True)
+        except (OSError, http.client.HTTPException) as err:      # refused or reset connections, cut-off streams
             why = f"connection problem ({err.__class__.__name__}: {err})"
         if attempt == ATTEMPTS:
-            raise Failed(f"gave up after {ATTEMPTS} attempts; last problem: {why}")
-        wait = 15 * attempt
-        print(f"  {why}; trying again in {wait}s", file=sys.stderr)
+            raise Failed(f"gave up after {ATTEMPTS} attempts; last problem: {scrub(why, key)}")
+        print(f"  {scrub(why, key)}; trying again in {wait:g}s", file=sys.stderr)
         time.sleep(wait)
 
 
@@ -231,24 +502,31 @@ def write(path, text):
 
 
 def main():
+    efforts = [e for e in ("none", "minimal", "low", "medium", "high", "xhigh", "max")
+               if any(e in p["efforts"] for p in PROVIDERS.values())]
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  epilog="See the top of this file for what is sent and what is kept.")
     ap.add_argument("transcript", help="transcript written by extract_fulltext.py")
-    ap.add_argument("--model", help="API model id, e.g. claude-fable-5-2 (no default)")
+    ap.add_argument("--model", help="API model id, e.g. claude-fable-5-2 or gpt-6.2-astra (no default)")
+    ap.add_argument("--provider", choices=sorted(PROVIDERS),
+                    help="whose API to call (default: told from the model id)")
     ap.add_argument("--pdf", help="the PDF the transcript was extracted from (default: found from its header)")
     ap.add_argument("--no-pdf", action="store_true", help="text-only run: send no PDF")
     ap.add_argument("--instrument", default=str(REPO / "sources/paper-behavior-codebook_v0.2_operational-strip.md"))
     ap.add_argument("--wrapper", default=str(REPO / "sources/scorer-task-wrapper_v1.txt"))
     ap.add_argument("--label", help="paper label shown to the scorer (default: from the transcript's file name)")
-    ap.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max", "default"],
-                    help="output_config.effort; 'default' sends no effort field (default: high)")
+    ap.add_argument("--effort", default="high", choices=efforts + ["default"],
+                    help="the provider's effort setting (Anthropic output_config.effort, OpenAI "
+                         "reasoning.effort); 'default' sends none (default: high)")
     ap.add_argument("--thinking", default="default", choices=["default", "adaptive", "disabled"],
-                    help="thinking.type; 'default' sends no thinking field (default)")
+                    help="Anthropic only: thinking.type; 'default' sends no thinking field (default)")
     ap.add_argument("--max-tokens", type=int, default=64000,
-                    help="cap on thinking plus reply (default: 64000)")
+                    help="cap on thinking or reasoning plus reply (default: 64000)")
     ap.add_argument("--runs", type=int, default=1, help="independent runs of the same prompt (default: 1)")
     ap.add_argument("--outdir", default=str(REPO / "runs"))
     ap.add_argument("--no-stream", action="store_true", help="ask for the reply in one piece")
+    ap.add_argument("--timeout", type=int, default=TIMEOUT,
+                    help=f"seconds to wait while the API sends nothing (default: {TIMEOUT})")
     ap.add_argument("--dry-run", action="store_true", help="write the prompt, call nothing")
     a = ap.parse_args()
 
@@ -274,9 +552,9 @@ def main():
 
     print(f"paper       {label}")
     for name in ("instrument", "wrapper", "transcript", "pdf"):
-        p = parts[name]
-        print(f"{name:<11} " + (f"{p['file']}  sha256 {p['sha256'][:16]}…  {p['bytes']:,} bytes"
-                                if p else "not sent (--no-pdf)"))
+        part = parts[name]
+        print(f"{name:<11} " + (f"{part['file']}  sha256 {part['sha256'][:16]}…  {part['bytes']:,} bytes"
+                                if part else "not sent (--no-pdf)"))
     print(f"prompt      {len(prompt):,} characters, sha256 {sha256(prompt.encode('utf-8'))[:16]}…")
 
     if a.dry_run:
@@ -291,25 +569,41 @@ def main():
         return
     if not a.model:
         sys.exit("--model is required (or use --dry-run).")
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    pname = provider_for(a.model, a.provider)
+    p = PROVIDERS[pname]
+    if a.effort != "default" and a.effort not in p["efforts"]:
+        sys.exit(f"--effort {a.effort} is not a setting of the {pname} API (it has: {', '.join(p['efforts'])}).")
+    if a.thinking != "default" and not p["thinking_field"]:
+        sys.exit(f"--thinking sets a field of the Anthropic API; the {pname} API has none like it. "
+                 f"Use --effort to set how much the model reasons.")
+    key = os.environ.get(p["key_env"])
     if not key:
-        sys.exit("ANTHROPIC_API_KEY is not set. Use --dry-run to see the prompt without calling the API.")
-    base = os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/")
+        sys.exit(f"{p['key_env']} is not set. Use --dry-run to see the prompt without calling the API.")
+    base = os.environ.get(p["base_env"], p["base"]).rstrip("/")
     stream = not a.no_stream
-    body = build_body(a.model, prompt, pdf, a.effort, a.thinking, a.max_tokens, stream)
+    url = p["url"](base, a.model, stream)
+    body = p["body"](a.model, prompt, pdf, pdf_name, a.effort, a.thinking, a.max_tokens, stream)
     requested = {
-        "model": a.model, "max_tokens": a.max_tokens, "stream": stream,
+        "provider": pname, "model": a.model, "max_tokens": a.max_tokens, "stream": stream,
         "effort": a.effort if a.effort != "default" else "not sent (model default)",
-        "thinking": a.thinking if a.thinking != "default" else "not sent (model default)",
+        "thinking": ("no such field in this API" if not p["thinking_field"]
+                     else a.thinking if a.thinking != "default" else "not sent (model default)"),
         "sampling_parameters": "not sent", "system_prompt": None, "tools": None,
-        "content_blocks": [b["type"] for b in body["messages"][0]["content"]],
-        "api_version": API_VERSION, "endpoint": base + "/v1/messages",
+        "content_blocks": [b["type"] for b in p["content"](body)],
     }
+    requested.update(p["record"])
+    requested.update({
+        "endpoint": url, "timeout_seconds": a.timeout,
+        "headers": {k: ("not recorded" if key in v else v) for k, v in p["headers"](key).items()},
+        "body": outline(body),
+    })
     code = {f: sha256((HERE / f).read_bytes()) for f in ("run_scorer.py", "audit_scores.py", "check_quotes.py")}
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     model_slug = re.sub(r"[^A-Za-z0-9.-]+", "-", a.model)
-    print(f"model       {a.model}  effort {requested['effort']}  thinking {requested['thinking']}  "
-          f"max_tokens {a.max_tokens}\n")
+    print(f"provider    {pname}  {url}")
+    print(f"model       {a.model}  effort {requested['effort']}  "
+          + (f"thinking {requested['thinking']}  " if p["thinking_field"] else "")
+          + f"max_tokens {a.max_tokens}\n")
 
     worst = 0
     for i in range(1, a.runs + 1):
@@ -322,7 +616,12 @@ def main():
                   "prompt_text_sha256": sha256(prompt.encode("utf-8")), "code_sha256": code}
         print(f"[run {i}/{a.runs}] calling {a.model} ...", file=sys.stderr)
         try:
-            message, attempts = call_api(base + "/v1/messages", key, body, stream)
+            reply_object, aside, attempts = call_api(p, url, key, body, stream, a.timeout)
+        except KeyboardInterrupt:
+            record["failed"] = "Interrupted by the operator while waiting for the API. The request may be billed."
+            write(folder / "run.json", json.dumps(record, indent=1, ensure_ascii=False) + "\n")
+            print(f"\n[run {i}/{a.runs}] interrupted\n  -> {folder}")
+            sys.exit(130)
         except Failed as err:
             record["failed"] = str(err)
             write(folder / "run.json", json.dumps(record, indent=1, ensure_ascii=False) + "\n")
@@ -331,22 +630,26 @@ def main():
             if err.stop:
                 break
             continue
-        write(folder / "response.json", json.dumps(message, indent=1, ensure_ascii=False) + "\n")
-        reply = "\n".join(b.get("text", "") for b in message.get("content", []) if b.get("type") == "text")
+        write(folder / "response.json", json.dumps(reply_object, indent=1, ensure_ascii=False) + "\n")
+        r = p["result"](reply_object, aside)
+        reply, tokens = r["text"], r["tokens"]
         write(folder / "reply.txt", reply)
-        usage = message.get("usage", {})
         record["finished_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
         record["response"] = {
-            "id": message.get("id"), "model": message.get("model"), "attempts": attempts,
-            "stop_reason": message.get("stop_reason"), "stop_details": message.get("stop_details"),
-            "content_blocks": [b.get("type") for b in message.get("content", [])], "usage": usage}
-        line = (f"[run {i}/{a.runs}] stop: {message.get('stop_reason')}; tokens in "
-                f"{usage.get('input_tokens')}, out {usage.get('output_tokens')}")
-        stop = message.get("stop_reason")
-        if stop == "max_tokens":
-            line += "\n  The reply was cut off at max_tokens (thinking counts toward it): raise --max-tokens or lower --effort."
-        elif stop != "end_turn":
-            line += f"\n  Unexpected stop reason; details: {message.get('stop_details')}"
+            "id": r["id"], "model": r["model"], "attempts": attempts, "finish": r["finish"],
+            "stop_reason": r["stop_reason"], "stop_details": r["stop_details"],
+            "content_blocks": r["content_blocks"], "tokens": tokens, "usage": r["usage"]}
+        if r.get("note"):
+            record["response"]["note"] = r["note"]
+        line = (f"[run {i}/{a.runs}] stop: {r['stop_reason']}; "
+                + ("token counts not reported" if tokens["input"] is None and tokens["output"] is None
+                   else f"tokens in {tokens['input']}, out {tokens['output']}")
+                + (f" (of which {p['thought']} {tokens['reasoning']})" if tokens["reasoning"] is not None else ""))
+        if r["finish"] == "max_tokens":
+            line += (f"\n  The reply was cut off at the token cap ({p['thought']} counts toward it): "
+                     f"raise --max-tokens or lower --effort.")
+        elif r["finish"] != "complete":
+            line += f"\n  The reply did not finish normally ({r['finish']}); details: {r['stop_details']}"
         try:
             scores = audit_scores.parse_reply(reply)
             report, summary = audit_scores.audit(scores, str(tpath), "reply.txt", label)
@@ -358,7 +661,7 @@ def main():
             line += (f"\n  {summary['claims']} claims ({summary['forecasts']} forecasts), CAL {cal}; "
                      f"quotations {q['found_on_page']}/{q['looked_up']} found on the page given; "
                      f"{summary['flags']} flag(s), {summary['to_read']} to read")
-            worst = max(worst, 1 if summary["flags"] or stop != "end_turn" else 0)
+            worst = max(worst, 1 if summary["flags"] or r["finish"] != "complete" else 0)
         except ValueError as err:
             record["audit"] = {"unreadable": str(err)}
             line += f"\n  The reply could not be read as JSON ({err}); see reply.txt."
