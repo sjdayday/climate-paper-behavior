@@ -1,0 +1,190 @@
+{
+ "written_by": "scripts/run_scorer.py",
+ "paper_label": "FR11",
+ "run": 1,
+ "of": 1,
+ "started_utc": "2026-11-29T00:21:20+00:00",
+ "requested": {
+  "provider": "openai",
+  "model": "gpt-6.2-astra",
+  "max_tokens": 100000,
+  "stream": true,
+  "effort": "max",
+  "thinking": "no such field in this API",
+  "sampling_parameters": "not sent",
+  "system_prompt": null,
+  "tools": null,
+  "content_blocks": [
+   "input_file",
+   "input_text"
+  ],
+  "endpoint": "https://api.openai.com/v1/responses",
+  "timeout_seconds": 900,
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "not recorded",
+   "user-agent": "climate-paper-behavior-run-scorer/1"
+  },
+  "body": {
+   "model": "gpt-6.2-astra",
+   "max_output_tokens": 100000,
+   "input": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_file",
+       "filename": "fr11_article.pdf",
+       "file_data": "<453,432 characters, sha256 4926f88fff86efe7c7ff5fe3ceb15899e79434b94d1b99000ede8d37ca2bc1c6>"
+      },
+      {
+       "type": "input_text",
+       "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"
+      }
+     ]
+    }
+   ],
+   "store": false,
+   "reasoning": {
+    "effort": "max"
+   },
+   "stream": true
+  }
+ },
+ "parts": {
+  "instrument": {
+   "file": "sources/paper-behavior-codebook_v0.2_operational-strip.md",
+   "sha256": "f68fe947c9b853d9bfcbe59e0730d6eedc95ad636bdd08722175c9c61534656c",
+   "bytes": 11577
+  },
+  "wrapper": {
+   "file": "sources/scorer-task-wrapper_v1.txt",
+   "sha256": "dc2ab4485457caae55601f8bd2b59e7569b410545cf754b96f8887e8305113ce",
+   "bytes": 6213
+  },
+  "transcript": {
+   "file": "sources/fulltext/fr11_fulltext.txt",
+   "sha256": "27b04df2d80b07adbf87ebdbdf0502cb4002747f3bd36fb312ecc67acceb74e4",
+   "bytes": 32265
+  },
+  "pdf": {
+   "file": "sources/fulltext/fr11_article.pdf",
+   "sha256": "1ec6c4463b865539d28397a110ce3aab9a781d071efd95f0b800d6fe74c80d4a",
+   "bytes": 340053
+  }
+ },
+ "prompt_text_sha256": "9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de",
+ "code_sha256": {
+  "run_scorer.py": "8a3d3d1fce56b5c5a756b2c8e1d071f741b5464777b6950e8e6bdceaaf3f04d0",
+  "audit_scores.py": "031fb61880b37817942881e61f43d010cf0b08ce592fa105b7bc9ebca3a1516f",
+  "check_quotes.py": "e5ce9d6275f0581444aaecf0ba0ed782472879263fe1bf5eaa08ed90c583bea1"
+ },
+ "finished_utc": "2026-11-29T00:30:33+00:00",
+ "response": {
+  "id": "resp_0e8e0ad43d885ddd016b0b70018d7487d08c0fa87d335ffd7d",
+  "model": "gpt-6.2-astra",
+  "attempts": 1,
+  "finish": "complete",
+  "stop_reason": "completed",
+  "stop_details": null,
+  "content_blocks": [
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "reasoning",
+   "message[output_text]"
+  ],
+  "tokens": {
+   "input": 33694,
+   "output": 28630,
+   "reasoning": 21694
+  },
+  "usage": {
+   "input_tokens": 33694,
+   "input_tokens_details": {
+    "cache_write_tokens": 33691,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 33691
+    },
+    "cached_tokens": 0
+   },
+   "output_tokens": 28630,
+   "output_tokens_details": {
+    "reasoning_tokens": 21694
+   },
+   "total_tokens": 62324
+  }
+ },
+ "audit": {
+  "claims": 14,
+  "forecasts": 2,
+  "CAL": 0.167,
+  "CAL_FI": 0.286,
+  "quotations": {
+   "looked_up": 80,
+   "found_on_page": 80,
+   "other_page": 0,
+   "not_found": 0,
+   "too_short": 0
+  },
+  "absence_terms": {
+   "given": 34,
+   "occurring": 0
+  },
+  "items": {
+   "E1": 1,
+   "E1b": null,
+   "P1a": 0,
+   "P1b": 0,
+   "P2a": 1,
+   "P2b": 1,
+   "P3": 1,
+   "P4": 1,
+   "P5": 1,
+   "P6": 0,
+   "P7": 1
+  },
+  "flags": 0,
+  "to_read": 0
+ }
+}
