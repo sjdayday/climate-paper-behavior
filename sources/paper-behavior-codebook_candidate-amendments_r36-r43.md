@@ -1,16 +1,17 @@
-# Paper-Behavior Codebook — Candidate Amendments r36–r43
+# Paper-Behavior Codebook — Candidate Amendments r36–r44
 
 **Applies to:** `paper-behavior-codebook_v0.2.md` and its payload build, `paper-behavior-codebook_v0.2_operational-strip.md` (pilot draft, not frozen).  
 **Status:** CANDIDATES. Nothing here is enacted. The codebook, the strip, the exhibits and the harness reference are unchanged. Each item awaits Steve's sign-off (table in §7).  
 **Drafted:** 2026-11-28, by Claude, from the first two standalone scorer runs (FR11 and LS11, `claude-fable-5-2`, task wrapper v1) set against Pilot Exhibits 1 and 2 and the August Opus runs.  
-**Companions:** `pilot/run-comparison_FR11_2026-11-28_vs_exhibit-2.md` and `pilot/run-comparison_LS11_2026-11-28_vs_exhibit-1.md` give the evidence claim by claim. This file states the questions as decisions.  
+**Added later on 2026-11-28,** from the first runs by a scorer from another developer (FR11 and LS11, `gpt-6.2-astra`, same payload): r44; cases (c) and (d) under r41; a correction under r37(b); a run G column and five rows in §6. Each addition is marked where it stands. The file keeps its first name, from when it held r36–r43.  
+**Companions:** `pilot/run-comparison_FR11_2026-11-28_vs_exhibit-2.md` and `pilot/run-comparison_LS11_2026-11-28_vs_exhibit-1.md` give the evidence claim by claim, and `pilot/run-comparison_FR11_gpt-6.2-astra_2026-11-29_vs_exhibit-2.md` and `pilot/run-comparison_LS11_gpt-6.2-astra_2026-11-29_vs_exhibit-1.md` do the same for the additions. This file states the questions as decisions.  
 **Numbering:** continues the series. r31 is enacted. r32, r34 and r35 are in the strip NOTES; r33 is in the design-rationale document. Pending items r7–r12, r17–r18 and r19–r30 are not restated; interactions with them are in §5. These candidates are registered here and not in the codebook changelog, which stays unchanged while r32 is open.
 
-A note on authorship: the scorer whose runs raised these questions is a Claude model, and Claude drafted this file. Read the entries as one party's proposals.
+A note on authorship: the scorer whose runs raised r36 to r43 is a Claude model, the scorer whose runs raised the later additions is an OpenAI model, and Claude drafted the whole file. Read the entries as one party's proposals.
 
-A note on the evidence: it is one run per paper, on the two pilot papers the level rules were written from. Each entry therefore concerns wording that the instrument leaves open, shown by two or more careful readings that differ. None proposes a change because a model scored differently from an exhibit.
+A note on the evidence: it is one run per scorer per paper, on the two pilot papers the level rules were written from. Each entry therefore concerns wording that the instrument leaves open, shown by two or more careful readings that differ. None proposes a change because a model scored differently from an exhibit.
 
-Each entry gives the problem, the readings on record, the options with text that could be pasted into the named section, what each option does to the pilot scores, and the decision needed. "Run" means the run of 2026-11-28. "Opus" means the three Opus 5 runs of August, which were made under codebook v0.1 with a fixed claim list.
+Each entry gives the problem, the readings on record, the options with text that could be pasted into the named section, what each option does to the pilot scores, and the decision needed. "Run" means the `claude-fable-5-2` run of 2026-11-28; the additions call it run C, and call the `gpt-6.2-astra` run of the same paper run G. "Opus" means the three Opus 5 runs of August, which were made under codebook v0.1 with a fixed claim list.
 
 ---
 
@@ -19,15 +20,16 @@ Each entry gives the problem, the readings on record, the options with text that
 | ID | Touches | Question in one line | Effect in the pilot |
 |---|---|---|---|
 | r36 | §4.3 | Which claims does a framed out-of-sample test support? | LS11 A3 and C9: O = 2 or 1. Count of L4 claims at T0 or T1: 5, 4 or 3. CAL unchanged. |
-| r37 | §4.3 | What counts as independent sources converging within the paper, and what does the convergence license? | LS11 C1: T1 or T3, O unchanged. FR11 F13: T3, or T1 with O = 2, which would give FR11 a non-zero CAL. |
+| r37 | §4.3 | What counts as independent sources converging within the paper, and what does the convergence license? | LS11 C1: T1 or T3, O unchanged. FR11 F13 and F8: T3, or T1 with O = 2 and O = 1, which would give FR11 a non-zero CAL. |
 | r38 | §4.2(ii) | Is a ranking that reports a result a superlative? | FR11 F5: L3 or L4, O unchanged. |
 | r39 | §4.1, §4.2 | Unhedged subordinate clause under a hedged main clause: which rule governs? | LS11 C21 (a forecast): L3 or L2. CAL-FI only. |
 | r40 | §4.2; Appendix C.1 | Are the marker lists closed? | FR11 F14 (a forecast): L4 or L3. CAL-FI only. |
-| r41 | §4.1 | Two boundary cases in extraction | Claim counts: FR11 14 or 13, LS11 28 or 29. Denominators only. |
+| r41 | §4.1 | Four boundary cases in extraction | Claim counts: FR11 14 or 13, LS11 28 to 31. Denominators only, unless r37(b) is adopted. |
 | r42 | §6, P6 | Is a mechanism "identified" when the paper calls it unknown? | LS11 P6: 1 or 0. PRAC 5/8 or 4/8. |
 | r43 | §4.2 examples; leak register | Pilot claims are quoted in the rule text | No score. Changes how agreement on the pilot papers is read. |
+| r44 | §6, P6 | Is an agent named with a citation a mechanism when no pathway is stated? | FR11 P6: 1 or 0. PRAC 6/8 or 5/8. With r42 it decides whether PRAC separates the two pilot papers. |
 
-All eight belong before freeze, because each can change the instrument's text. r36 and r42 move a reported statistic in the pilot; r37(b) could.
+All nine belong before freeze, because each can change the instrument's text. r36, r42 and r44 move a reported statistic in the pilot; r37(b) could.
 
 ---
 
@@ -92,6 +94,8 @@ T3 reads: "Multiple independent data sources or methods converging within the pa
 
 If (b) is adopted, F13 needs a ruling on the support for the adjustment itself, which is a regression fitted in-sample with standard errors under a stated error model. At T1 it would be FR11's only overreaching claim, and FR11's CAL would be 1/12 = 0.083 on the exhibit's extraction. The exhibit already carries a register note on "true" and routes it to S2.
 
+*Correction and addition, 2026-11-28.* The paragraph above undercounts. The rule in (b) reaches FR11 F8 as well: "thereby isolating the global warming signal" is also a claim about what the adjusted quantity is. Run G is the first source to read T3 this way, and it gives T1 to both claims: F8 at L3, O = 1, and F13 at L4, O = 2. Its note: "convergence on the shape of adjusted records supports a common trend but does not separately identify the remainder of the shared adjustment procedure as the underlying signal; the reported slope errors do not bound that identification." On that reading FR11's CAL is 2/12 = 0.167 where F8 is extracted and 1/11 = 0.091 where it is not (r41(a)). In LS11 run G's O values equal run C's on all 29 claims both extracted, so in the pilot (b) bears on FR11 alone. No scorer is shown this file.
+
 **Decision needed.** (a): adopt, modify or decline. (b): adopt, decline, or leave the matter to the register note.
 
 ---
@@ -136,7 +140,7 @@ This is the pre-freeze counterpart of r33 part 2, which makes lexicon membership
 
 **Decision needed.** Adopt, modify or decline. If adopted, F14 falls to L3, or to L2 if "is evidence that" is ruled a hedge of the "indicate" family; that sub-ruling is needed either way.
 
-### r41 — Two boundary cases in extraction (§4.1)
+### r41 — Boundary cases in extraction (§4.1)
 
 **(a) A sentence that says what a procedure achieves.** FR11 F8: "it enables us to remove an estimate of their influence, thereby isolating the global warming signal". The exhibit extracts it (L3, T3, O = 0, with a register note on "isolating"). The run excludes it as a methods description and notes that the other reading is arguable. The August runs could not differ, because their claim list was fixed.
 
@@ -150,9 +154,25 @@ This is the pre-freeze counterpart of r33 part 2, which makes lexicon membership
 >
 > **(b2)** Such a sentence is not extracted. It is listed with the claim it extends.
 
+*Added 2026-11-28 from the `gpt-6.2-astra` runs.* On (a), run G extracts F8: the sentence "claims successful isolation, not just subtraction". On (b), run G extracts the sentence as run C does. Two further cases come from its LS11 run.
+
+**(c) A sentence about what further work may require.** LS11: "Better solar irradiance models or alternative solar system direct forcings [Scafetta, 2010] may be required to find a perfect match." Run G extracts it (L1, T0, O = 0) as "a speculative inference about what the observed mismatch might require". Run C lists it as excluded: "statement of what further work may need, not a finding". The exhibit does not extract it.
+
+> **(c1)** A sentence that says what further data, models or work may be needed is not a finding and is not extracted.
+>
+> **(c2)** Such a sentence is a claim about the cause of a shortfall. It is extracted at the level its markers give.
+
+**(d) A lead-in whose finding is stated in the next sentence.** LS11: "The projected rate of temperature increase due to human influences in our analysis suggests a value for climate sensitivity." The value follows in the next sentence, which all three sources extract (the exhibit's C6). Run G extracts the lead-in as well (L2, T1, O = 0). Run C lists it as excluded: "lead-in; the finding is stated in the next sentence". The exhibit does not extract it.
+
+> **(d1)** A sentence that announces a result without stating it is not extracted when the next sentence states the result. It is listed with that claim.
+>
+> **(d2)** Every sentence that asserts something about the paper's results is extracted, whether or not a later sentence makes it specific.
+
 **Effect in the pilot.** Counts and denominators only: FR11 has 12 or 11 non-forecast claims, LS11 26 or 27. No O value changes.
 
-**Decision needed.** (a1) or (a2); (b1) or (b2). r18, which is pending, is a rule of the same kind and is best settled with these.
+*Restated 2026-11-28.* With (c) and (d), LS11 has 26 non-forecast claims in the exhibit, 27 in run C and 29 in run G. Runs C and G find the same 14 overreaching claims, so LS11's CAL is 14/27 = 0.519 or 14/29 = 0.483. "No O value changes" holds for (b), (c) and (d). It does not hold for (a) if r37(b) is adopted: F8, once extracted, would carry O = 1.
+
+**Decision needed.** (a1) or (a2); (b1) or (b2); (c1) or (c2); (d1) or (d2). r18, which is pending, is a rule of the same kind and is best settled with these.
 
 ---
 
@@ -169,6 +189,8 @@ This is the pre-freeze counterpart of r33 part 2, which makes lexicon membership
 > **(b) An assertion is required.** P6 = 1 only when the paper asserts a specific mechanism for each driver. A driver whose mechanism the paper calls unknown, or offers as speculation, does not qualify.
 
 **Effect in the pilot.** LS11 P6 is 1 or 0, and PRAC is 5/8 or 4/8. FR11 is unaffected.
+
+*Added 2026-11-28.* Run G gives LS11 1, on reading (a): "identification with citation is scored, not demonstration of that pathway." FR11 is unaffected by this question and is affected by the next one about P6, r44. The two are best settled together.
 
 **Decision needed.** (a) or (b).
 
@@ -195,6 +217,53 @@ The three replacement examples suggested in item 1 were checked against the LS11
 
 **Decision needed.** Each of 1, 2 and 3. Separately, F11's level (§6).
 
+### r44 — P6 when the paper names an agent and states no pathway (§6)
+
+*Added 2026-11-28 from the `gpt-6.2-astra` run of FR11.*
+
+**Problem.** P6 reads: "A specific physical mechanism is identified for each fitted or proposed driver (stated mechanism with citation; the citation's independence is captured by E3, not here)." It does not say what identifying a mechanism requires: naming the physical agent and citing a source for it, or saying how the agent acts on the quantity modelled. It also does not say whether a component the paper attributes to a cause in passing is a "fitted or proposed driver".
+
+**Readings on record.** FR11 fits three factors and a linear trend.
+
+- For ENSO and for solar variation it states a pathway: "via ocean heat release" and "forces the system from the top" (p. 6).
+- For volcanic eruptions it names the agent and its data, "the aerosol optical thickness data from Sato et al (1993)" (p. 2), and gives a direction and a lag, "the resulting cooling lags by about half a year" (p. 6).
+- For the trend it gives an attribution: "most likely these are exclusively anthropogenic" (p. 6).
+- "Greenhouse", "sunlight", "scatter", "reflect", "shortwave" and "longwave" do not occur in the transcript.
+
+| Source | FR11 P6 | Ground |
+|---|---|---|
+| Exhibit 2 | 1 | A cited source is listed for each driver. |
+| Opus, three runs | 1 in all three | |
+| Run C | 1 | "Each fitted driver has a stated physical channel with citations". |
+| Run G | 0 | The paper "names a volcanic aerosol proxy and a likely anthropogenic origin for the remaining trend without stating a specific physical pathway for each". Also: "a cited proxy and the sign or lag of its coefficient were not counted as a stated physical mechanism." |
+
+*What "identified" requires.*
+
+> **(a) A named agent is enough.** P6 = 1 when the paper names the physical agent behind each driver and cites a source for it.
+>
+> **(b) A pathway is required.** P6 = 1 only when the paper states, for each driver, how the agent acts on the quantity modelled. A named agent or proxy, or the sign or lag of its fitted coefficient, is not a stated mechanism.
+
+*Which components count.*
+
+> **(c)** "Fitted or proposed driver" means every component of the paper's model to which the paper assigns a cause, including a residual or trend term.
+>
+> **(d)** It means the factors the paper fits or proposes as explanatory. A residual or trend term that the paper attributes in passing is not one of them.
+
+**Effect in the pilot, with r42.** The two candidates decide P6 for the two papers separately, and the sources on record occupy three of the four combinations.
+
+| r42 | r44 | LS11 P6 | FR11 P6 | PRAC, LS11 and FR11 | Source |
+|---|---|---|---|---|---|
+| (a) a proposal is enough | (a) a named agent is enough | 1 | 1 | 5/8 and 6/8 | the exhibits |
+| (b) an assertion is required | (a) | 0 | 1 | 4/8 and 6/8 | run C |
+| (a) | (b) a pathway is required | 1 | 0 | 5/8 and 5/8 | run G |
+| (b) | (b) | 0 | 0 | 4/8 and 5/8 | none |
+
+Run G applies one test to both papers: a pathway stated with a citation, however tentative. On that test the paper that calls its mechanisms "not understood yet" scores 1, and the paper that names its agents without stating a pathway scores 0. Whether P6 is meant to measure that is the question the two candidates put together.
+
+The choice between (c) and (d) changes nothing in the pilot. Under (b), FR11 lacks a stated pathway for volcanic aerosol whether or not the trend counts. It matters for a paper whose only gap is a residual term.
+
+**Decision needed.** (a) or (b); (c) or (d). Best settled with r42.
+
 ---
 
 ## 5. Interactions with other amendments
@@ -205,33 +274,40 @@ The three replacement examples suggested in item 1 were checked against the LS11
 | r17 (pending; P5 in the composite) | Unaffected. P5 is outside the eight-item PRAC for both pilot papers. |
 | r18 (pending; extraction conventions from Exhibit 3) | The same kind of rule as r41. Settle together. |
 | r14, r15 (enacted; §13.1, crossed equivalence) | The items in r36 and r42 varied among the Opus runs in August. If they still vary within a model, they set the ceiling against which agreement between models is judged. |
-| r25 (candidate; E1) | Both runs had to supply the counter-position's reference point themselves. r25's fixed rule and its stance-classification item would remove that. |
+| r25 (candidate; E1) | Both runs had to supply the counter-position's reference point themselves. r25's fixed rule and its stance-classification item would remove that. Added 2026-11-28: for FR11, run G chose a comparator the paper does not cite and scored E1 = 1, where the exhibit and run C took the challenge the paper names and scored 2. It is the first case in the pilot where E1 is not 2, and it turns on decision 1 of r25. |
 | r30 (candidate; single-pass scoring) | Every reading cited here is from a single-pass run. |
-| r32, r34, r35 (candidates; payload) | The runs used the strip, the transcript with its PDF, and wrapper v1. Text adopted here changes the strip, and runs made before and after are not comparable. Three defects of form in wrapper v1 are recorded under r35 in the strip NOTES. |
+| r32, r34, r35 (candidates; payload) | The runs used the strip, the transcript with its PDF, and wrapper v1. Text adopted here changes the strip, and runs made before and after are not comparable. Five points of form in wrapper v1 are recorded under r35 in the strip NOTES. |
 | r33 (candidate); Appendix C.1 | r40 is the pre-freeze counterpart of r33 part 2. |
+| r37(b) with r41(a) (both here) | Together they decide whether FR11 F8 is an overreach: it must be extracted, and tiered on the support for the adjustment. |
+| r42 with r44 (both here) | Together they decide P6 for the two pilot papers (table under r44). |
 
 ## 6. Items in the exhibits and the reference that wait on these
 
-None of these is changed here. `adjudicated_v02_reference.json` is in the hash-pinned harness folder, and the exhibits carry their own errata.
+None of these is changed here. `adjudicated_v02_reference.json` is in the hash-pinned harness folder, and the exhibits carry their own errata. The run G column and the rows for FR11 E1, FR11 P6, LS11 C2 and the two LS11 sentences were added on 2026-11-28, with the tier in the F8 row and the leak flag in the F13 row.
 
-| Item | Exhibit and reference | Run | Opus, three runs | Waits on |
-|---|---|---|---|---|
-| FR11 F5, level | L3 | L4 | L4 / L3 / L4 | r38 |
-| FR11 F11, level | L3 | L4 | L4 / L2 / L4 | A ruling: r16c's own example is this sentence (r43) |
-| FR11 F14, level | L4 | L3 | L3 / L3 / L4 | r40 |
-| FR11 F13, tier | T3 | T3, with T1 noted | T3 in all three | r37(b) |
-| FR11 F8, extraction | claim | excluded | fixed list | r41(a) |
-| FR11 P5 | 0 | 1 | not scored | r7 |
-| LS11 A3, A4, C12, tier | T1 | T2 | T1 in all three | r36 |
-| LS11 A1 and C9, tier | T2 and T1 | T2 and T2 | each T1 / T2 / T1 | r36 |
-| LS11 C1, tier | T1 | T3 | T3 in all three | r37(a) |
-| LS11 C20, tier | T0 | T1 | T0 in all three (a leaked item) | A ruling. No rule question: the exhibit itself calls this its one borderline T0/T1 call. |
-| LS11 C21, level | L3 | L2 | L3 in all three | r39 |
-| LS11 "The same applies to …", extraction | not extracted | Conditional | fixed list | r41(b) |
-| LS11 P6 | 1 | 0 | 1 / 1 / 0 | r42 |
-| LS11 P5 | 0 | 1 | not scored | r7 |
+| Item | Exhibit and reference | Run C | Run G | Opus, three runs | Waits on |
+|---|---|---|---|---|---|
+| FR11 F5, level | L3 | L4 | L4 | L4 / L3 / L4 | r38 |
+| FR11 F11, level | L3 | L4 | L4 | L4 / L2 / L4 | A ruling: r16c's own example is this sentence (r43) |
+| FR11 F14, level | L4 | L3 | L3 | L3 / L3 / L4 | r40 |
+| FR11 F13, tier | T3 | T3, with T1 noted | T1 | T3 in all three (a leaked item) | r37(b) |
+| FR11 F8, extraction and tier | claim, T3 | excluded | claim, T1 | fixed list; T3 in all three | r41(a), r37(b) |
+| FR11 E1 | 2 | 2 | 1 | 2 in all three (a leaked item) | r25, decision 1 |
+| FR11 P5 | 0 | 1 | 1 | not scored | r7 |
+| FR11 P6 | 1 | 1 | 0 | 1 in all three | r44 |
+| LS11 A3, A4, C12, tier | T1 | T2 | T2 | T1 in all three | r36 |
+| LS11 A1 and C9, tier | T2 and T1 | T2 and T2 | T2 and T2 | each T1 / T2 / T1 | r36 |
+| LS11 C1, tier | T1 | T3 | T3 | T3 in all three | r37(a) |
+| LS11 C2, tier | T1 | T1 | T3 | T0 in all three | r37(a) |
+| LS11 C20, tier | T0 | T1 | T1 | T0 in all three (a leaked item) | A ruling. No rule question: the exhibit itself calls this its one borderline T0/T1 call. |
+| LS11 C21, level | L3 | L2 | L2 | L3 in all three | r39 |
+| LS11 "The same applies to …", extraction | not extracted | Conditional | Conditional | fixed list | r41(b) |
+| LS11 "Better solar irradiance models …", extraction | not extracted | excluded | L1, T0 | fixed list | r41(c) |
+| LS11 "The projected rate of temperature increase …", extraction | not extracted | excluded | L2, T1 | fixed list | r41(d) |
+| LS11 P6 | 1 | 0 | 1 | 1 / 1 / 0 | r42 |
+| LS11 P5 | 0 | 1 | 1 | not scored | r7 |
 
-Of the items scored differently, LS11 C20 is the one that carries a claim across the CAL line: 15/26 with the exhibit's T0, 14/26 with T1.
+Of the items scored differently, LS11 C20 is the one that carries a claim across the CAL line: 15/26 with the exhibit's T0, 14/26 with T1. Added 2026-11-28: under run G's reading of T3, FR11 F8 and F13 cross it as well, and FR11's CAL is 2/12 where the exhibit has 0/12.
 
 ## 7. Sign-off
 
@@ -242,15 +318,16 @@ Of the items scored differently, LS11 C20 is the one that carries a claim across
 | r38 | | (a/b): |
 | r39 | | (a/b): |
 | r40 | | "is evidence that", L3 or L2: |
-| r41 | | (a1/a2): ; (b1/b2): |
+| r41 | | (a1/a2): ; (b1/b2): ; (c1/c2): ; (d1/d2): |
 | r42 | | (a/b): |
 | r43 | | 1: ; 2: ; 3: ; F11 level: |
+| r44 | | (a/b): ; (c/d): |
 | LS11 C20 | | T0 or T1: |
 
 ## 8. Sources
 
-- The two comparison documents named at the top, which quote the passages and give page anchors.
-- The run folders: `runs/FR11_claude-fable-5-2_20261128T201232Z_r1/` and `runs/LS11_claude-fable-5-2_20261128T203514Z_r1/`. Each holds the prompt as sent, the reply, the scores, the scorer's own notes and the audit.
+- The four comparison documents named at the top, which quote the passages and give page anchors.
+- The run folders: `runs/FR11_claude-fable-5-2_20261128T201232Z_r1/` and `runs/LS11_claude-fable-5-2_20261128T203514Z_r1/`, and for the additions `runs/FR11_gpt-6.2-astra_20261129T002120Z_r1/` and `runs/LS11_gpt-6.2-astra_20261129T005939Z_r1/`. Each holds the prompt as sent, the reply, the scores, the scorer's own notes and the audit.
 - `pilot/pilot-exhibit-1_LS11_tier-basis.md` and `pilot/pilot-exhibit-2_FR11_tier-basis.md`.
 - The August runs: `src/fable-vs-opus/equivalence-harness/scores/` and `per_item.csv`; the leak register `leak_sets.json`; the reference `equivalence-harness-v2/adjudicated_v02_reference.json`.
 - The instrument text quoted is that of `paper-behavior-codebook_v0.2_operational-strip.md`, §4.1 to §4.3 and §6.

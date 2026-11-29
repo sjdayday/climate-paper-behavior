@@ -53,10 +53,11 @@ Never retrying with different settings is a difference from the v2 equivalence s
 
 **Status, 2026-11-28.** The runner was first exercised against a local stand-in for the API built from the documentation above: request shape, streaming, retries, cut-off replies and refused requests. It was then run live the same day on both pilot papers with `claude-fable-5-2`: `runs/FR11_claude-fable-5-2_20261128T201232Z_r1/` and `runs/LS11_claude-fable-5-2_20261128T203514Z_r1/`. Both replies were complete and in the form asked for. Every quotation was found on the page given (71 and 114), and the audit raised one flag between them. The runs are set against the pilot exhibits in `pilot/run-comparison_FR11_2026-11-28_vs_exhibit-2.md` and `pilot/run-comparison_LS11_2026-11-28_vs_exhibit-1.md`. Each run is a single draw.
 
-Later on 2026-11-28 the runner was made to work with more than one provider. On the stand-in, the Anthropic path sends what the committed version sent: for the 20 requests of the test cases the request bodies are byte-identical, with the same headers and path. The OpenAI path was first exercised against a second stand-in built from OpenAI's documentation: request shape, streaming, retries, out-of-credit errors, cut-off and refused replies. It was then run live on FR11 with two OpenAI models. The folders are stamped 2026-11-29 because the stamp is in UTC.
+Later on 2026-11-28 the runner was made to work with more than one provider. On the stand-in, the Anthropic path sends what the committed version sent: for the 20 requests of the test cases the request bodies are byte-identical, with the same headers and path. The OpenAI path was first exercised against a second stand-in built from OpenAI's documentation: request shape, streaming, retries, out-of-credit errors, cut-off and refused replies. It was then run live with two OpenAI models, on FR11 and then on LS11. The folders are stamped 2026-11-29 because the stamp is in UTC.
 
 - `runs/FR11_gpt-6-luna_20261129T001802Z_r1/`: a first check at effort `high` with a 10,000-token cap. The model spent the whole cap on reasoning, so the reply is empty. The run is recorded as cut off, with the API's reason.
 - `runs/FR11_gpt-6.2-astra_20261129T002120Z_r1/`: effort `max`, cap 100,000. The reply was complete and in the form asked for. All 80 quotations were found on the page given, and the audit raised no flag. The run is set against Exhibit 2 and the Claude run in `pilot/run-comparison_FR11_gpt-6.2-astra_2026-11-29_vs_exhibit-2.md`.
+- `runs/LS11_gpt-6.2-astra_20261129T005939Z_r1/`: effort `max`, cap 128,000. The reply was complete and in the form asked for. Of 144 quotations, 143 were found on the page given. The one flag is the page of a sentence that crosses a page break. The run is set against Exhibit 1 and the Claude run in `pilot/run-comparison_LS11_gpt-6.2-astra_2026-11-29_vs_exhibit-1.md`, which also sets the two pilot papers side by side under the exhibits and both scorers.
 
 The live responses showed four things about the record of an OpenAI run. They bear on candidate r28.
 
@@ -137,9 +138,16 @@ First live reads of v1, 2026-11-28 (FR11 and LS11). The form held. Three defects
 2. *Glossed markers.* One marker was written with a gloss, "the two hottest years (superlative)", and failed the audit's literal check. Either the form rules glosses out or the audit disregards a trailing parenthesis.
 3. *Forecasts.* The form records the tier §4.6 gives a forecast and not the tier its basis would earn without the cap, which Pilot Exhibit 2 tabled. A second field would keep both.
 
+Reads of v1 by a scorer from another developer, `gpt-6.2-astra`, in the runs stamped 2026-11-29 (FR11 and LS11). The form held again. Two more points of form are on record, and neither changed a score:
+
+4. *A claim sentence that crosses a page break.* The form has room for one page. For one LS11 claim the scorer gave the page where the sentence begins, the words it quoted fall on both pages, and the audit raised a flag.
+5. *What an absence term attests.* The form does not say whether the terms are words the scorer claims are missing from the paper or the words it searched with. On LS11, 11 of the first scorer's 59 terms occur in the transcript, and 24 of the second's 46. The second scorer's note says its terms are of the second kind: "search terms may locate relevant discussion without locating the qualifying test, interval, or adjustment." The audit lists every term that occurs, so its count of items to read does not mean the same thing for both scorers.
+
+On defect 1, the second scorer put its reference point in `counter_position` in both runs and added no key.
+
 Two things worked as intended. The scorers recorded the readings they had to choose (14 notes and 13), and several of candidates r36 to r43 start from those notes. The LS11 scorer also used the PDF for what the transcript lacks: it cited an equation that appears only in a figure legend.
 
-The pending queue spans five places: the codebook changelog (r17, r18), the two candidate-amendments files (r19–r30, and r36–r43 from the first standalone runs), the design-rationale document (r33 and its §2.7 proposals), and this file (r32, r34, r35). Consolidate into one register at freeze.
+The pending queue spans five places: the codebook changelog (r17, r18), the two candidate-amendments files (r19–r30, and r36–r44 from the standalone runs, in a file that keeps the name `_r36-r43`), the design-rationale document (r33 and its §2.7 proposals), and this file (r32, r34, r35). Consolidate into one register at freeze.
 
 ## Keeping it in sync
 

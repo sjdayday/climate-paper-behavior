@@ -77,7 +77,7 @@ Two points about the record.
 
 - The facts are not in dispute. The paper names each agent and cites a source. It states a pathway for ENSO and for solar variation ("via ocean heat release", "forces the system from the top", p. 6). For volcanic eruptions it gives a direction and a lag ("the resulting cooling lags by about half a year", p. 6) and no pathway, and for the trend it gives an attribution only. "Greenhouse", "sunlight", "scatter", "reflect", "shortwave" and "longwave" do not occur in the transcript. Run G's note: "a cited proxy and the sign or lag of its coefficient were not counted as a stated physical mechanism."
 - The rule question is what "identified" requires: an agent named with a citation, or a pathway stated. A second question is whether a trend the paper attributes in a parenthesis ("most likely these are exclusively anthropogenic", p. 6) is a "proposed driver".
-- This is not candidate r42, which concerns a mechanism the paper itself calls unknown. It is not registered.
+- This is not candidate r42, which concerns a mechanism the paper itself calls unknown. It was registered afterwards as r44.
 
 ## 4. Where run G sides with run C against the exhibit
 
@@ -121,9 +121,9 @@ Run G on T3's "independent data sources": "I distinguish the surface and satelli
 
 ## 8. Questions for sign-off
 
-1. **r37(b), what convergence licenses.** There is now a clean-payload scorer on each side. The candidate's note says that F13 at T1 would be FR11's only overreaching claim, with CAL 1/12. That is incomplete: the same rule reaches F8, as run G shows, and CAL would be 2/12 = 0.167. The note should be corrected.
+1. **r37(b), what convergence licenses.** There is now a clean-payload scorer on each side. The candidate's note says that F13 at T1 would be FR11's only overreaching claim, with CAL 1/12. That is incomplete: the same rule reaches F8, as run G shows, and CAL would be 2/12 = 0.167. The note has since been corrected in the candidate file.
 2. **r25, decision 1, E1's counter-position for an aligned paper.** Run G is the first case in the pilot where E1 is not 2, and the cause is the choice of comparator, not the paper.
-3. **P6, what "identified" requires.** New, and not registered. It would be r44.
+3. **P6, what "identified" requires.** New. Registered afterwards as r44.
 4. **T3, "independent".** Whether records built on shared raw data count separately (section 6). It could be decided with r37.
 5. **Carried from the earlier comparison:** r38 (F5), r43 and a ruling (F11), r40 (F14), r7 (P5), r41(a) (F8's extraction).
 
