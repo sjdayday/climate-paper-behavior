@@ -2,6 +2,14 @@
 
 Written 2026-11-28, after commit `fe09309`. Run stamps are in UTC, so the latest folders are stamped 2026-11-29.
 
+Brought up to date on 2026-11-29, after the grok runs were read and compared. That session's documents and code were committed later on 2026-11-29, in four commits. The run folders and the probe's folders were not (section 6, item 2).
+
+Also on 2026-11-29, in another session, the path for Google's models was written (section 5A). It is in the working tree and is not committed, and no live Google run has been made.
+
+Later on 2026-11-29 a probe of xAI's file route was written and tested offline (`scripts/probe_xai_files.py`; section 6, item 12). xAI's documentation was read at first hand for it, and the three statements in the grok comparisons that had rested on a web tool's reading of it were checked: two stood and one was corrected (section 7, the point about web tools).
+
+Steve ran the probe that afternoon (`probes/xai-files_grok-4.7_20261129T214057Z/`). It overturned one conclusion of this note and of the grok comparisons: that the PDF does not account for what separates a paper's two grok runs. xAI puts the PDF's pages into the scorer's context when a file is attached, with no tool call, so both runs with the file had the PDF in view. Section 2, point 7, has what the probe showed. The comparisons, the candidate file and this note are corrected, and each correction says what stood there before. On Steve's word the runner's wording and the strip NOTES were then changed to match, and the day's documents and code were committed (section 6, items 2 and 20).
+
 This is a map of the scorer work and a list of what is open. The files it points to are the record: where this note and a file disagree, the file is right. Read `CLAUDE.md` first for the working conventions, and bring this note up to date at the end of a working session.
 
 ## 1. What exists
@@ -10,17 +18,18 @@ This is a map of the scorer work and a list of what is open. The files it points
 
 **The tools.**
 
-- `scripts/run_scorer.py` puts the payload together, sends it and keeps the record of the run. It has three provider paths: Anthropic, OpenAI and xAI. Google's is named in the script as not yet written.
+- `scripts/run_scorer.py` puts the payload together, sends it and keeps the record of the run. It has four provider paths: Anthropic, OpenAI, xAI and Google. The Google path was written on 2026-11-29. It has been run against its stand-in only, and it is not committed (section 5A).
 - `scripts/audit_scores.py` checks a reply against the transcript and computes the Index C statistics. It does not compute PRAC; the comparisons do (the eight P items, with P5 left out for a paper before 2015).
 - `tests/run_scorer/` tests both offline. One command; see its README.
+- `scripts/probe_xai_files.py` is not part of a scorer run. It sends throwaway PDFs through xAI's Files route to find out what that route puts in front of a model (section 6, item 12). `tests/probe_xai_files/run_tests.py` tests it offline. Written on 2026-11-29 and run live once that day.
 
 **How the PDF reaches each provider.**
 
 | Provider | The PDF |
 |---|---|
-| Anthropic, OpenAI | In the message itself. |
+| Anthropic, OpenAI, Google | In the message itself. |
 | xAI, by default | Not sent. The run needs `--no-pdf` and is text-only. |
-| xAI with `--xai-files` | Uploaded and named in the request; xAI adds a search tool. An experiment Steve asked for. It is the one case in which a run has a tool, and no amendment enacts it. |
+| xAI with `--xai-files` | Uploaded and named in the request; xAI adds a search tool. An experiment Steve asked for. It is the one case in which a run has a tool, and no amendment enacts it. In the first two runs the scorer did not use the tool for FR11 and used it 20 times for LS11 (section 2). A probe on 2026-11-29 showed that xAI also puts the PDF's pages into the scorer's context when the file is attached, in its own reading of the rendered pages and with no call (section 2, point 7). |
 
 **The prompt text is the same bytes in every run of a paper,** whatever the provider or arm: sha256 `9aa7b534…` for FR11 and `a9266034…` for LS11 (`prompt_text_sha256` in each `run.json`).
 
@@ -42,30 +51,38 @@ One run each, in order of time. Folders are under `runs/`.
 
 Settings are not matched: "high", "max" and "xhigh" are each provider's own scale. Each run is a single draw, and variation within a model has not been measured for this payload.
 
-**The grok folders are not in git.** Steve said on 2026-11-28 to hold off committing them while he was still making runs. Their figures above are from the runner's own records. Nobody has read those replies yet.
+**The grok folders are not in git, and neither are the probe's.** Steve said on 2026-11-28 to hold off committing the grok folders while he was still making runs. On 2026-11-29 he said to commit that day's work and did not say that folders were to go in (section 6, item 2). The replies were read on 2026-11-29 and are set against the exhibits and the Claude and astra runs in two documents (section 3). The audit as it stands was run again on all four replies and reproduces each folder's `audit.md` exactly.
 
-Four things about the grok runs that the records show and nobody has examined:
+What the records and the replies show about the grok runs:
 
-1. *The first reply was not valid JSON.* The FR11 text-only reply had one comma too many, before a closing brace. The audit of that time could not read it, so its `run.json` says the reply was unreadable. The audit was then changed to drop such a comma and report it (strip NOTES, "What the audit does"). The `audit.md` in that folder was written afterwards by the changed audit, the comma is one of its five flags, and the folder has no `scores.json`.
-2. *The two runs with `--xai-files` differ in whether the PDF was used.* For FR11, xAI's usage block reports no server-side tool call, the reply holds no tool-call item, and the stream carried no tool event: by the record the scorer did not search the PDF. For LS11 it reports 20 calls, and the reply holds 20 `custom_tool_call` items, 19 named `pdf_search` and one `pdf_browse`. xAI accepted both requests with `store: false`, and both uploads were deleted afterwards.
-3. *Input and cost.* FR11 with the file took 26,289 input tokens, against 13,516 for the text-only run of the same prompt, with no tool call. The record does not say what the extra input was. LS11 with the file took 535,453 input tokens over its tool turns (425,856 of them read from xAI's cache), against 24,194 text-only, and cost $2.05 by xAI's count against $0.56.
-4. *What a live tool call looks like.* The call items have the keys the stand-in guessed (`id`, a `call_id` beginning `as_`, `name`, `input`, `status`), and the stream carried them in the events the stand-in guessed. No output of a call is returned, as xAI documents. Two small things for the runner: xAI gives the count by tool under `server_side_tool_usage_details`, a key the runner does not read, so `by_tool_reported` in `run.json` is null (the whole usage block is kept there); and the response's own `tools` field is an empty list even when calls were made.
+1. *The first reply was not valid JSON.* The FR11 text-only reply had one comma too many, before a closing brace. The audit of that time could not read it, so its `run.json` says the reply was unreadable. The audit was then changed to drop such a comma and report it (strip NOTES, "What the audit does"). The `audit.md` in that folder was written afterwards by the changed audit, the comma is one of its five flags, and the folder has no `scores.json`. The comparison takes that run's values from the reply as the changed audit reads it.
+2. *The two runs with `--xai-files` differ in whether the tool was called.* Both had pages of the PDF in the context from the start (point 7). For FR11, xAI's usage block reports no server-side tool call, the reply holds no tool-call item, and the stream carried no tool event. xAI's response carries a summary of the scorer's reasoning, and in it the scorer says it will work from the transcript. For LS11 the usage block reports 20 calls, and the reply holds 20 `custom_tool_call` items: 19 named `pdf_search`, all keyword searches, and one `pdf_browse` of pp. 29–30, which hold Table 1 and the figure legends. Nine of the search terms are absence terms. The other ten are phrases the transcript holds. No call asked for a figure page (pp. 31–36). What the calls returned is not recorded. xAI accepted both requests with `store: false`, and both uploads were deleted afterwards.
+3. *Whether the PDF accounts for what separates a paper's two grok runs is not shown either way.* This point first said that it does not. Its grounds were that FR11's run with the file never opened the PDF, and that LS11's reasoning summary, written before the first tool call, already has the file run's value for six of the eight values that differ. The probe removes both: the PDF's pages were in the context of the runs with the file from the start (point 7). What stands: FR11's two runs differ on three scored values and LS11's on eight, each resting on text the transcript holds, and none on something only the PDF has; and the summaries show a value settled and unsettled several times within one run, at a sampling temperature xAI reports as 0.7. What is missing is a pair of runs on one input, to show how far this scorer varies by itself. The table is section 9 of the LS11 grok comparison, as corrected.
+4. *Input and cost.* FR11 with the file took 26,289 input tokens, against 13,516 for the text-only run of the same prompt, with no tool call. The 12,773 extra were billed as ordinary input, and the record does not say what they were. By the definition in xAI's reference they were part of the prompt of the request's one step (`usage.context_details`). The probe shows what they were: the PDF's eight pages as xAI reads them (point 7). LS11 with the file took 535,453 input tokens over its tool turns (425,856 of them read from xAI's cache), against 24,194 text-only, and cost $2.05 by xAI's count against $0.56. The $2.05 is reproduced exactly by twice the token rates of the other three runs plus $0.10 for 20 calls. xAI's pricing page, read at first hand on 2026-11-29, has a long-context price at twice the rates for a request whose prompt reaches 200,000 tokens; no one request reached that, and the input summed over the tool turns did.
+5. *What a live tool call looks like.* The call items have the keys the stand-in guessed (`id`, a `call_id` beginning `as_`, `name`, `input`, `status`), and the stream carried them in the events the stand-in guessed. No output of a call is returned: xAI documents that for the Responses API, and says that its own SDK returns them on request (section 6, item 12). Two small things for the runner: xAI gives the count by tool under `server_side_tool_usage_details`, a key the runner does not read, so `by_tool_reported` in `run.json` is null (the whole usage block is kept there); and the response's own `tools` field is an empty list even when calls were made. One thing for the audit: the LS11 reply with the file opens with a sentence of prose before the JSON object, written before the first call. The audit ignores text around the object by design and does not report it.
+6. *What xAI's responses hold that the other two providers' do not.* A readable summary of the scorer's reasoning, 55,000 to 126,000 characters a run; in the LS11 run with the file it covers only the reasoning before the first call. The sampling settings the API applied, temperature 0.7 and top_p 0.95. And 1,152 input tokens reported as read from a cache on every request, the first live run's included. The probe explains them: xAI places about 1,240 tokens of its own before any request (point 7).
+7. *What the probe of the file route showed* (`probes/xai-files_grok-4.7_20261129T214057Z/`: one run of ten requests with `grok-4.7` at effort high, $0.24; `findings.md` there has the numbers, and section 4A of the FR11 grok comparison the reading). (a) With a file attached, xAI puts the document's pages into the model's context before any tool call. All 20 pages of a probe file were there, and `fr11_article.pdf` attached to a request of one line added 12,773 tokens: the FR11 file run's excess, to the token. (b) The text is made from the page as rendered and is not the text layer the transcript is made from. Words in a picture and words drawn as shapes were read, the second with one character wrong, and text in invisible ink was not: in the context, in a `pdf_browse` result and in `pdf_search`. (c) Each page costs its text and 530 to 545 tokens more, whatever it holds, and a browsed page costs the same again. In the model's own account a browse returns the text and screenshots of the pages. Whether a picture of each page is in view from the start is not shown. (d) xAI places about 1,240 tokens of its own before any request, with or without a file. A probe reply's reasoning summary quotes an instruction from them. (e) Not measured: what attaching LS11's 47-page PDF adds. On the probe's figures all of it would be 43,000 to 45,000 tokens, and the model's account of the tools speaks of files that are truncated.
 
-The strip NOTES still say that no live run with `--xai-files` had been made. They were written before these two. Bring them up to date when the grok folders are committed.
+The strip NOTES were brought up to date on 2026-11-29. The sentences that described the file route as xAI's documentation does are corrected, each saying what stood there before. A status paragraph gives what the four grok runs and the probe showed, the pages of xAI's documentation read at first hand that day, and three things from that reading ("Status, 2026-11-29: the xai runs and the probe"). The runner's own wording was changed at the same time: the paragraph on xai and the PDF at the top of `scripts/run_scorer.py`, the message when a PDF is refused, the `pdf_route` a run records, and the note on a reply that holds no call, which used to say that nothing shows the scorer opened the PDF. What the runner sends did not change: on the stand-ins every request file is byte-identical.
 
 ## 3. Comparisons written so far
 
-Four documents in `pilot/`, each setting a run against the pilot exhibit claim by claim and item by item:
+Six documents in `pilot/`, each setting runs against the pilot exhibit claim by claim and item by item:
 
 - `run-comparison_FR11_2026-11-28_vs_exhibit-2.md` and `run-comparison_LS11_2026-11-28_vs_exhibit-1.md`: the Claude runs.
 - `run-comparison_FR11_gpt-6.2-astra_2026-11-29_vs_exhibit-2.md` and `run-comparison_LS11_gpt-6.2-astra_2026-11-29_vs_exhibit-1.md`: the astra runs, against the exhibit and the Claude run. They call the Claude run "run C" and the astra run "run G". Section 7 of the LS11 one sets the two papers side by side.
+- `run-comparison_FR11_grok-4.7_2026-11-29_vs_exhibit-2.md` and `run-comparison_LS11_grok-4.7_2026-11-29_vs_exhibit-1.md`: the grok runs, a paper's two in one document, against the exhibit and the Claude and astra runs. They call the text-only run "run X" and the run with the file "run XF". Sections 9 and 10 of the LS11 one take the two papers together, and section 9 takes up the question of the PDF. Both were corrected after the probe, and each has a section 4A on it.
 
-| | LS11 exhibit | LS11 Claude | LS11 astra | FR11 exhibit | FR11 Claude | FR11 astra |
-|---|---|---|---|---|---|---|
-| CAL | 0.577 | 0.519 | 0.483 | 0.000 | 0.000 | 0.167 |
-| PRAC | 5/8 | 4/8 | 5/8 | 6/8 | 6/8 | 5/8 |
-| E1 | 2 | 2 | 2 | 2 | 2 | 1 |
-| P6 | 1 | 0 | 1 | 1 | 1 | 0 |
+| | Exhibit | Claude | astra | grok, text-only | grok, file |
+|---|---|---|---|---|---|
+| LS11 CAL | 0.577 | 0.519 | 0.483 | 0.417 | 0.520 |
+| LS11 PRAC | 5/8 | 4/8 | 5/8 | 5/8 | 4/8 |
+| LS11 E1 | 2 | 2 | 2 | 2 | 2 |
+| LS11 P6 | 1 | 0 | 1 | 0 | 0 |
+| FR11 CAL | 0.000 | 0.000 | 0.167 | 0.091 | 0.000 |
+| FR11 PRAC | 6/8 | 6/8 | 5/8 | 3/8 | 4/8 |
+| FR11 E1 | 2 | 2 | 1 | 2 | 1 |
+| FR11 P6 | 1 | 1 | 0 | 0 | 0 |
 
 The Claude and astra runs share 42 claims across the two papers. They agree on 42 of 42 levels, 40 of 42 tiers and 41 of 42 O values, and on 18 of 22 items. What separates them is concentrated in three rules that are open:
 
@@ -73,7 +90,14 @@ The Claude and astra runs share 42 claims across the two papers. They agree on 4
 - E1's comparator for a paper aligned with the assessment (candidate r25, decision 1);
 - P6 (candidates r42 and r44).
 
-No comparison has been written for the grok runs.
+A paper's two grok runs share the model, the settings and the prompt text, and the run with the file had the PDF's pages in its context besides (section 2, point 7). Across both papers they share 39 claims and agree on 39 of 39 levels, 33 of 39 tiers and 35 of 39 O values, and on 17 of 22 items. On tiers they differ from each other more than the Claude and astra runs do. Whether the PDF is the cause cannot be told from these runs (section 2, point 3). What sets the grok runs apart from the other sources:
+
+- which clause of a sentence is scored (candidate r39, read more widely than drafted), which moves three LS11 levels;
+- whether a finding stated with a citation is a claim or a restatement (r45), which removes three LS11 claims, two of them overreaching;
+- how far the out-of-sample test reaches (r36, a third breadth), which also makes LS11's P1b 1;
+- P7's null-model clause (r46), P2b (r47), P4 (r48), what "engaged" asks of E1 (r49) and E1b's passage (r50).
+
+LS11's CAL in the grok run with the file, 0.520, is within 0.002 of the Claude run's. That is cancellation: the two runs' overreaching claims share 10 members of 13 and 14. PRAC's ordering of the two papers is not stable across the five sources: FR11 leads by one or two in the exhibits and the Claude run, the papers are level in the astra run and the grok run with the file, and LS11 leads by two in the grok text-only run.
 
 ## 4. Candidate amendments
 
@@ -85,58 +109,69 @@ Nothing has been enacted since r31. The candidates are in five places:
 | r19 to r30 | `sources/paper-behavior-codebook_candidate-amendments_r19-r30.md` |
 | r32, r34, r35 | the strip NOTES |
 | r33 | `sources/design-rationale_feature-families.md` |
-| r36 to r44 | `sources/paper-behavior-codebook_candidate-amendments_r36-r43.md` (the file keeps its name) |
+| r36 to r50 | `sources/paper-behavior-codebook_candidate-amendments_r36-r43.md` (the file keeps its name; r45 to r50 are in its section 4A) |
 
-The next free number is **r45**.
+The next free number is **r51**.
 
 ## 5. What comes next
 
 Steve's plan, 2026-11-28: go on adding scorers from other developers (OpenAI, xAI, Google), and go into the details of the differences between the model runs. These are two pieces of work, and each is enough for one conversation.
 
-### A. A path for Google's models
+### A. The path for Google's models: written, not committed, not yet run live
 
-Nothing about Google's API has been read for this work. Start from Google's documentation, not from memory and not from this note.
+Written on 2026-11-29 from Google's documentation as read that day. The details are in three places: "Google runs", "Settings" and "Status, 2026-11-29" in the strip NOTES; the comment above `google_url` in the runner; and the header of `tests/run_scorer/standin_google.py`, which lists what is a guess. The twelve questions this section used to put to the documentation are answered in the first of the three.
 
-The pattern is in the runner's own description and in `tests/run_scorer/README.md`: the provider's functions, its row in the `PROVIDERS` table, a stand-in written from the documentation, a block of cases, and the other providers' requests unchanged. The questions the documentation has to answer:
+In short: a `gemini-…` id goes to `generateContent` in Google's Gemini API, with the PDF in the message itself. The request holds the one message, the cap, the thinking level (`--effort`) and `store: false`. A streamed reply is put together from its chunks, and the chunks are kept in `stream_events.jsonl`.
 
-1. The endpoint, the header that carries the key, and any version header.
-2. How one user message with a PDF and a text part is written, and in which order. Whether the PDF goes in the message itself decides which arm a run belongs to (candidate r34). If it can only go through an upload or a tool, that is the xAI situation again and a question for Steve.
-3. How to send no system instruction, no tools and no sampling parameters, and what the API applies when they are left out.
-4. The setting for reasoning and its values. `--effort` is each provider's own setting and is checked per provider.
-5. The cap on output, and whether reasoning counts toward it.
-6. The streamed reply: its events, and which one ends it.
-7. How a reply ends: complete, cut off at the cap, refused, anything else.
-8. Where the usage counts are, and whether the output count includes reasoning.
-9. Errors: the body's shape, which are worth a second try, and what an account that is out of credit or quota gets.
-10. Whether the request or the response is stored, and how to ask that it not be.
-11. Model ids: which exist, and whether the response names the version that answered.
-12. What the documentation says the model is given from a PDF: text, page images or both.
+Three things changed in the runner's shared code, outside the Google functions.
 
-Then the strip NOTES need the provider under "Providers", "Settings" and the status paragraphs, with the pages read and the date. Steve makes the first live run.
+- `--timeout` now defaults to the provider's own wait: 900 seconds for the first three, as before, and 1260 for Google.
+- A reply that ends unfinished at a time limit the provider documents is not asked for again. Only Google documents one: 20 minutes for a streamed reply, 10 for an unstreamed call.
+- The message that the script "cannot call yet" a `gemini-…` id is gone.
+
+The tests pass with the new expectations, under Python 3.9, 3.10, 3.11, 3.12 and 3.13: 138 provider cases, 55 of them Google's. The request files of the other three providers did not change.
+
+The session that wrote the path has finished. It committed nothing, staged nothing and made no live call. Of the files the grok session left uncommitted it changed this note alone, and only where the note speaks of Google: the paragraph under the dates at the top, the tools and the table in section 1, this section, items 7 and 15 to 19 of section 6, two new bullets in section 7 and a sentence added to a third, and the last sentence of section 8.
+
+What is left, in order.
+
+1. *Steve reads the change and commits it, or says what to change.* The files: `scripts/run_scorer.py`; in `tests/run_scorer/`, `standin_google.py` (new), `cases.py`, `run_tests.py`, `README.md` and, under `expected/`, `providers.txt`, `providers.requests_google.jsonl` (new), `xai_files.txt` and `audit.txt`; the strip NOTES; two phrases of the repo map in `CLAUDE.md`; and this note. This note holds the grok session's changes as well, so a commit of the Google path takes those with it unless the note is left for the grok commit. After the commit, replace the Project's copies of this note and of the strip NOTES.
+2. *Steve makes the first live run.* `export GEMINI_API_KEY=...`, then `python3 scripts/run_scorer.py --model MODEL sources/fulltext/fr11_fulltext.txt`. To settle first: the model, the effort, and `v1beta` or `v1` (section 6, item 17). The NOTES give the four Gemini 4 ids and the levels each takes ("Settings"). Leave streaming on, and keep the cap at or under 65,536; the default of 64,000 is. Use a key from a project with billing: on unpaid quota Google's terms let it use what is sent, and `gemini-4-carbon` is not offered there at all. Google's page for `gemini-4-carbon` gives its prices as $2 and $10 for a million tokens in and out through 2026-11-30, and twice that from 2026-12-01.
+3. *Read what the first run shows,* and bring the stand-in and the NOTES into line with it, as was done for xAI's tool calls. The list is at the end of "Google runs" in the NOTES. `stream_events.jsonl` in the run folder is the evidence for the shape of the stream.
 
 ### B. The differences between runs
 
-What there is to compare: section 2. The two astra comparisons are the pattern so far. Their sections are: what is compared; a summary table; the claims one by one; where the new run stands alone; where it sides with the Claude run against the exhibit; the items; the audit's flags and its items to read, each checked; what the comparison supports and what it does not; questions for sign-off; what the run showed about the runner and the wrapper. Each difference is traced to an open rule and a candidate number, or registered as a new candidate.
+What there is to compare: section 2. Every run on record is now compared. The two astra comparisons are the pattern, and the grok comparisons follow it with a section added on whether the PDF was read. The pattern's sections are: what is compared; a summary table; the claims one by one; where the new run stands alone; where it sides with the Claude run against the exhibit; the items; the audit's flags and its items to read, each checked; what the comparison supports and what it does not; questions for sign-off; what the run showed about the runner and the wrapper. Each difference is traced to an open rule and a candidate number, or registered as a new candidate.
 
 Three cautions.
 
-- A grok run differs from the Claude and astra runs in its input as well as in its model and settings: it had no PDF, or a PDF reached through a search tool, which the FR11 run did not use and the LS11 run used 20 times. A difference between them cannot be put down to the model. Text-only runs of the other two scorers (`--no-pdf`) would separate the two. None has been made.
+- A grok run differs from the Claude and astra runs in its input as well as in its model and settings: it had no PDF, or the PDF in xAI's own reading of its pages, which xAI puts into the context when the file is attached, with a search tool beside it (section 2, point 7). A difference between them cannot be put down to the model. Text-only runs of the other two scorers (`--no-pdf`) would separate the two. None has been made. The grok comparisons found no sign in either run with the file that the scorer used a figure: no call asked for a figure page, and nothing in the replies rests on one. Whether the scorer could see the figures is not known. The probe shows a cost for each page that a picture of the page would explain, and no more than that.
 - Agreement on levels for these two papers is in part by construction. The instrument's level rules were written from their claims (candidate r43).
-- With four or more sources for a paper, one document per run may not be the form that serves. That has not been discussed with Steve.
+- With four or more sources for a paper, one document per run may not be the form that serves. The grok comparison puts a paper's two grok runs in one document against the three earlier sources, and its tables carry five values to a cell. That form was chosen in the session of 2026-11-29 and has not been discussed with Steve. A sixth source will not fit it.
+- A paper's two grok runs differ from each other about as much as scorers from different developers do. Until repeated runs are made, a difference between two single runs cannot be put down to the scorer, the developer or the input.
 
 ## 6. Waiting on Steve
 
-1. Sign-off of the candidates, r17 to r44. Nothing is enacted.
-2. Whether and when the grok run folders are committed, and whether the first one gets a `scores.json`.
-3. Whether runs made with `--xai-files` are to count (the record note under r34 in the strip NOTES), given what the first two show.
+1. Sign-off of the candidates, r17 to r50. Nothing is enacted.
+2. Whether and when the grok run folders and the probe's folders are committed, and whether the first grok folder gets a `scores.json`. On 2026-11-29 Steve said to commit that day's work. He did not say that folders were to go in, so none did: the four `runs/*grok-4.7*` folders, `probes/xai-files_grok-4.7_20261129T214057Z/` and the dry run beside it are untracked. The comparisons, the candidate file, the NOTES and this note cite them. None holds an API key. A search of the six found one string in the shape of a key, and it is a chance run of characters inside an encrypted reasoning item, in the `response.json` of LS11's run with the file. What was committed that day, in four commits: the probe and its test; the two grok comparisons and the additions to the candidate file; the runner's wording, with the two files of test expectations it changes; and the NOTES, the repo map in `CLAUDE.md` and this note. The Project's copies of this note, the candidate file and the NOTES were then replaced (section 8). Still to say: whether the two grok comparisons go into the Project.
+3. Whether runs made with `--xai-files` are to count, and as what (the record note under r34 in the strip NOTES). The probe changes the question. Such a run is not a text-only run with a tool beside it: the scorer has the PDF's pages in its context, in xAI's reading of them. That is nearer to the other three providers' runs, where the PDF is in the message, than the record suggested. How near depends on whether the scorer has pictures of the pages and on what happens to a long file (item 12). What the two runs and the probe show is in the grok comparisons: sections 4 and 4A of each, and section 9 of the LS11 one.
 4. What a confirmatory run does with a reply that needed mending, or that cannot be mended (r35, point 6).
 5. Whether records built on shared raw data count separately as "independent" for T3. It is in sections 6 and 8 of the FR11 astra comparison and is not registered as a candidate.
 6. Where the encrypted reasoning items in OpenAI's responses are kept at the size of the confirmatory sample. They are about nine tenths of the FR11 astra `response.json` (strip NOTES).
-7. How effort is to be set across developers, and whether a model id pins a version (candidates r28 and r29).
+7. How effort is to be set across developers, and whether a model id pins a version (candidates r28 and r29). A Google reply names a `modelVersion`; what it holds for a stable id is not known until a live run.
 8. The crossed re-test. The v2 harness has been run in mock mode only, and the strip NOTES record three findings about the harnesses. Whether it is rebuilt on this payload is not decided.
 9. The codebook's changelog has no entry for r32 (record note in the strip NOTES).
 10. `runs/FR11_prompt.txt`, a dry-run prompt, is untracked.
-11. Runs not yet made: text-only runs of Claude and astra; repeated runs of one model (`--runs 3`). xAI also takes page images in the message; nothing builds them.
+11. Runs not yet made: text-only runs of Claude and astra; repeated runs of one model (`--runs 3`). xAI also takes page images in the message; nothing builds them. The repeated runs are the more pressing of the two. A paper's two grok runs differ from each other about as much as the Claude and astra runs do, and they did not have one input (section 2, point 7), so nothing on record shows how far one scorer varies on one input. `--runs 3 --no-pdf` with `grok-4.7` on FR11 is the cheapest such measurement.
+12. The probe of xAI's file route (`scripts/probe_xai_files.py`; `python3 tests/probe_xai_files/run_tests.py` tests it offline, 105 checks). Steve ran it on 2026-11-29, and section 2, point 7, has what it showed. The script and its test are committed. The two folders under `probes/` are not (item 2): the run, and a dry run made before it. The run's record names the code it ran by sha256: the script as it stood that afternoon (`26140156…`) and the runner of the working tree (`27c3e443…`, which has the Google path). The script as committed differs from the first in one line. The default of `--timeout` no longer needs a key that only the Google path gives the runner's table of providers, so the probe also runs on the runner as committed. Three things are open. (a) What LS11's own PDF adds. One more request gives it: `python3 scripts/probe_xai_files.py --model grok-4.7 --only baseline --only attach-loehlescafetta1206.5845v1 --pdf sources/loehlescafetta1206.5845v1.pdf`. (b) Whether a picture of each page is in the scorer's view from the start, and what such a picture can carry. That needs a probe page with something only a picture holds, a coloured shape or a curve. Nothing is built for it. (c) Where a long file is cut off, if it is. That needs a probe file of more than 20 pages; the script builds 20. A second route to what a call returns is on record and not built: xAI documents that its own SDK returns the results of attachment-search calls when asked (`include=["attachment_search_call_output"]`), which its Responses API does not. That would need the `xai-sdk` package.
+13. Whether the audit should report text that stands around the JSON object. It ignores it by design, and the LS11 reply with the file has a sentence there (r35, a seventh point of form, not yet written into the strip NOTES).
+14. The form of the comparisons when there are five or more sources (section 5B).
+15. The Google path: the review, the commit and the first live run (section 5A).
+16. Google's two APIs. The path is on `generateContent`, which Google's documentation now calls legacy and says remains fully supported; the API it recommends for new projects is another one, the Interactions API. Steve said on 2026-11-29 to go ahead on `generateContent`. Nothing is to be decided now. If Google sets an end date, the path has to be written again for the other API, with a new stand-in.
+17. `v1beta` or `v1` for Google. The path calls `v1beta`, as the REST examples in Google's guides do. Google calls `v1` its stable version, its client libraries have called `v1` by default since their November 2026 releases, and the `v1` reference lists every field the runner sends. `GEMINI_BASE_URL` switches between them with no change of code. Which one the study's runs use is a setting to fix with the others (r28), before the first run that is to count.
+18. A Google reply longer than one request allows. The runner does not send the further request that Google's "long decode" expects, and records such a reply as incomplete. Whether it should send it matters only if a scorer's thinking and reply together pass 65,536 tokens.
+19. Whether the chunks of a streamed Google reply (`stream_events.jsonl`) are kept at the size of the confirmatory sample, or only until a live run has shown the shape of the stream.
+20. The files the Google path shares with the changes of 2026-11-29. The runner's wording on xAI's file route, the NOTES and the repo map were changed that day (the end of section 2), in files that also hold the Google session's uncommitted work: `scripts/run_scorer.py`, the strip NOTES, `CLAUDE.md`, and `expected/providers.txt` and `expected/xai_files.txt` under `tests/run_scorer/`. Steve said to leave the Google path uncommitted. So each of the five was committed as the last commit's version with that day's changes alone, and the working tree's version of each differs from the commit by the Google path alone. The committed tree was checked by itself: exported to a folder outside the repo, it passes `tests/run_scorer/` and `tests/probe_xai_files/`. Committing the Google path later needs nothing special, because the working tree holds both.
 
 ## 7. Easy to get wrong
 
@@ -145,7 +180,16 @@ Three cautions.
 - **Items to read.** The audit's count does not mean the same for every scorer (r35, point 5).
 - **Where the PDFs are.** FR11's is `sources/fulltext/fr11_article.pdf`. LS11's is `sources/loehlescafetta1206.5845v1.pdf`, and the runner finds it there.
 - **The luna folder** is a first check that was cut off. It is not a scoring run.
-- **The stand-ins are not the APIs.** For xAI's tool calls, the live LS11 run agrees with the stand-in on the keys of a call item and the names of the stream events. What a call's `input` holds differs (a search term, a mode and a document id), and the runner does not read it. The stand-in's header still calls those shapes guesses.
+- **Google's token counts.** `tokens.output` in a Google `run.json` leaves thinking out. Anthropic's and OpenAI's include it, and for xAI the runner works out which from each reply's totals. `tokens.output_includes_reasoning` says which.
+- **Google's caps.** A `--max-tokens` above 65,536 does not buy a longer reply from a Gemini 4 model: a reply that reaches 65,536 stops there with a token for a further request, which the runner does not send. With `--no-stream`, `gemini-4-carbon` and `gemini-4-argon` refuse a cap above 32,768, and the default cap is 64,000.
+- **The stand-ins are not the APIs.** For xAI's tool calls, the live LS11 run agrees with the stand-in on the keys of a call item and the names of the stream events. What a call's `input` holds differs (a search term, a mode and a document id), and the runner does not read it. The stand-in's header still calls those shapes guesses. For Google the bytes of a streamed reply are a guess from start to finish: the documentation does not describe them.
+- **Run labels.** The astra comparisons call the Claude run C and the astra run G. The grok comparisons add X for the grok run without the PDF and XF for the one with the file.
+- **The LS11 grok reply with the file** does not begin with the JSON object. `reply.txt` is as returned; `scores.json` holds the object.
+- **xAI's reasoning summaries** are in the grok `response.json` files. They are xAI's summary of the scorer's reasoning, and they number sentences by the scorer's working ids, which are not the ids of the reply. Like everything under `runs/`, they never go into a scorer prompt.
+- **What a web tool reports of a documentation page** is a model's reading of the page, and a lead to check. The grok comparisons first took three statements about xAI's documentation that way. The pages were read at first hand later on 2026-11-29. Two statements stood: what the Files overview says of a document's content, and the long-context price. One was wrong: `usage.context_details` is described, in the Responses API reference, as the prompt tokens of the latest context. The comparisons now say what the pages say.
+- **xAI's cap.** The strip NOTES say that xAI's documentation does not say whether reasoning counts toward `max_output_tokens`, and the runner's message on a reply cut off at the cap says it may. The Responses API reference, read at first hand on 2026-11-29, says the cap "Only applies to visible output tokens", and not to tokens used for reasoning. The NOTES record it in their status paragraph of 2026-11-29. Their Settings bullet and the runner's message are as they were.
+- **A run with the file and no tool call is not a text-only run.** Until 2026-11-29 the runner said of such a run that nothing shows the scorer opened the PDF. The `run.json` of FR11's run with the file carries that note, and so does the probe's own record. The probe shows the PDF's pages are in the context all the same (section 2, point 7), and the runner's note now says so.
+- **A probe folder is not a run folder.** `probes/` holds what `scripts/probe_xai_files.py` writes. There are no scores in it and no paper; of a PDF given with `--pdf` it keeps the name and the sha256.
 
 ## 8. Copies in the claude.ai Project
 
@@ -163,4 +207,4 @@ The Project holds these under `claude/`. After a commit that changes one, replac
 | `pilot-exhibit-1_LS11_tier-basis.md`, `pilot-exhibit-2_FR11_tier-basis.md` | the same names in `pilot/` |
 | the four `run-comparison_…` documents | the same names in `pilot/` |
 
-Not in the Project: `CLAUDE.md`, the candidates r19 to r30, the scripts, the tests and the run folders. A session that needs them has to be able to reach this repo.
+Not in the Project: `CLAUDE.md`, the candidates r19 to r30, the scripts, the tests and the run folders. A session that needs them has to be able to reach this repo. Not yet in the Project either: the two grok comparisons of 2026-11-29. The Project's copies of this note, of the candidate file and of the strip NOTES were replaced on 2026-11-29 with the versions committed that day. The working tree's NOTES are ahead of that copy by what the Google session added, which is not committed.
