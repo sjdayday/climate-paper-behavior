@@ -32,10 +32,10 @@ for every provider. To add one, write its functions and add its row.
 
 xai and the PDF. xAI's documentation offers a file only through its Files
 feature: the file is uploaded and the request names it by id. xAI then adds a
-server-side tool (attachment_search) to the request, and the model reads the
-document by calling that tool; the document is not part of the message. This
-script sends no tools, so by default an xai model is sent no PDF: the run needs
---no-pdf and is a text-only run.
+server-side tool (attachment_search) to the request. The file is not part of
+the message this script sends, and xAI's documentation says its content is
+handled by that tool. This script sends no tools, so by default an xai model is
+sent no PDF: the run needs --no-pdf and is a text-only run.
 
 --xai-files is the exception, for comparing the two. It uploads the PDF, names
 the upload in the request after the text, and deletes the upload when the runs
@@ -43,6 +43,12 @@ end (an expiry of 24 hours is set in case the script cannot). Nothing else in
 the request changes, and no tools field is sent. run.json records the
 exception, the upload, its deletion and the tool calls in the reply. A run of
 this kind is a third kind of input, beside text-only and PDF-in-the-message.
+What the model is given was probed on 2026-11-29 (probe_xai_files.py). When a
+file is attached, xAI puts the document's pages into the model's context
+itself, as text made from the rendered pages and not the PDF's text layer,
+before any tool call and whether or not one follows. So a reply that holds no
+tool call is not a text-only run. That is one model on one day, and xAI can
+change it.
 
 TRANSCRIPT is a file written by extract_fulltext.py. Its header names the PDF it
 was extracted from and gives that file's sha256. The PDF is looked for beside
@@ -399,20 +405,24 @@ def openai_result(response, aside):
 #   request", with the document kept out of the message history. That is a tool, so by default
 #   main() refuses to send a PDF to this provider. Inline file data, as OpenAI takes it, is not
 #   documented. --xai-files is the exception; its steps are xai_upload, xai_attach and xai_delete.
+#   (Observed on 2026-11-29 with probe_xai_files.py: the document's pages are in the model's context
+#   all the same, as xAI's own reading of the rendered pages, before any tool call.)
 # - The documented effort values have no "max" or "minimal"; "none" is accepted by one model only.
 # - xAI documents no error event in a stream, no body for an HTTP error and no reply for an account
 #   that is out of credit. A stream error stops the run. An HTTP 429 is retried like a rate limit,
 #   because the two cases cannot be told apart.
 
 XAI_NO_PDF = ("xAI's documentation offers a file only through its Files feature (upload or public URL), which "
-              "adds a server-side search tool (attachment_search) to the request and keeps the document out of "
-              "the model's context. This script sends no tools, so by default it does not send the PDF to an "
-              "xai model.")
+              "adds a server-side search tool (attachment_search) to the request. The model is then given xAI's "
+              "own reading of the document's pages, and not the file. This script sends no tools, so by default "
+              "it does not send the PDF to an xai model.")
 # The exception (--xai-files): what it changes in the record of what was asked for.
 XAI_FILES_RECORD = {
     "tools": "none listed in the request; xAI adds its server-side attachment_search tool because a file is attached",
     "pdf_route": "the xai exception (--xai-files): the PDF is uploaded to xAI's file store and named in the request "
-                 "by file id; the model reads it by tool calls, and it is not part of the message",
+                 "by file id; it is not part of the message. By a probe of 2026-11-29 (scripts/probe_xai_files.py) "
+                 "xAI puts its own reading of the document's pages into the model's context when a file is attached, "
+                 "before any tool call; the model can also search and browse the file by tool calls",
 }
 XAI_FILE_TTL = 86400            # seconds until xAI drops an upload this script failed to delete (3600 to 2592000)
 XAI_FILE_LOST = (f"If the upload did reach xAI, the file expires there on its own {XAI_FILE_TTL // 3600} hours after "
@@ -583,8 +593,9 @@ def xai_tool_calls(response, reported, sources):
             + (f" and {sources} source(s)" if sources else "")
             + (f"; the reply holds {sum(searches.values())} attachment_search call(s) ({spelled(searches)})" if searches
                else "; the reply holds no attachment_search call"))
-    if not reported and not searches:
-        note += "; nothing shows that the scorer opened the PDF"
+    if not reported and not searches:           # no call is not no PDF: "xai and the PDF", at the top
+        note += ("; with no call the scorer still had what xAI puts into the context when a file is attached "
+                 "(by a probe of 2026-11-29, its own reading of the document's pages)")
     if others:
         note += (f"; the reply ALSO holds {sum(others.values())} call(s) to other tools ({spelled(others)}), "
                  f"which this run did not ask for")
@@ -789,8 +800,8 @@ def main():
                     help="text-only run: send no PDF (an xai run needs this or --xai-files)")
     ap.add_argument("--xai-files", action="store_true",
                     help="xai only, the one exception to 'no tools': send the PDF through xAI's Files feature "
-                         "(upload it, name it in the request, delete it afterwards). xAI then adds its "
-                         "server-side attachment_search tool, and the model reads the PDF by tool calls")
+                         "(upload it, name it in the request, delete it afterwards). xAI then gives the model "
+                         "its own reading of the pages and adds its server-side attachment_search tool")
     ap.add_argument("--instrument", default=str(REPO / "sources/paper-behavior-codebook_v0.2_operational-strip.md"))
     ap.add_argument("--wrapper", default=str(REPO / "sources/scorer-task-wrapper_v1.txt"))
     ap.add_argument("--label", help="paper label shown to the scorer (default: from the transcript's file name)")
@@ -896,7 +907,8 @@ def main():
 
     stored = upload = None                      # the xai exception: the PDF in xAI's file store
     if files:
-        print("pdf route   xAI Files: uploaded, named in the request, read through xAI's attachment_search tool")
+        print("pdf route   xAI Files: uploaded and named in the request; xAI gives the model its own reading of the "
+              "pages, with its attachment_search tool")
         print(f"uploading {pdf_name} to {base}/files ...", file=sys.stderr)
         try:
             stored = files["upload"](base, key, pdf, pdf_name, a.timeout)
