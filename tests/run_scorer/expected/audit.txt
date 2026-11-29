@@ -1,0 +1,112 @@
+
+==================== A reply with a comma left before a closing brace or bracket ====================
+
+##### c-clean: exit 0; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/audit/runs/c-clean/FR11_grok-mock-ok_<STAMP>_r1
+   | [run 1/1] calling grok-mock-ok ...
+
+##### c-comma: exit 1; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-comma  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 1 flag(s), 1 to read
+   |   The reply was not valid JSON as returned: 1 stray comma(s) dropped to read it (line 350, column 131). reply.txt is unchanged.
+   |   -> <OUT>/audit/runs/c-comma/FR11_grok-mock-comma_<STAMP>_r1
+   | [run 1/1] calling grok-mock-comma ...
+
+##### c-comma-nostream: exit 1; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-comma  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 1 flag(s), 1 to read
+   |   The reply was not valid JSON as returned: 1 stray comma(s) dropped to read it (line 350, column 131). reply.txt is unchanged.
+   |   -> <OUT>/audit/runs/c-comma-nostream/FR11_grok-mock-comma_<STAMP>_r1
+   | [run 1/1] calling grok-mock-comma ...
+
+##### c-comma2: exit 1; waits []; folders 2
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-comma2  effort high  max_tokens 64000
+   | 
+   | [run 1/2] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 2 flag(s), 1 to read
+   |   The reply was not valid JSON as returned: 2 stray comma(s) dropped to read it (line 5, column 5; line 350, column 131). reply.txt is unchanged.
+   |   -> <OUT>/audit/runs/c-comma2/FR11_grok-mock-comma2_<STAMP>_r1
+   | [run 2/2] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 2 flag(s), 1 to read
+   |   The reply was not valid JSON as returned: 2 stray comma(s) dropped to read it (line 5, column 5; line 350, column 131). reply.txt is unchanged.
+   |   -> <OUT>/audit/runs/c-comma2/FR11_grok-mock-comma2_<STAMP>_r2
+   | [run 1/2] calling grok-mock-comma2 ...
+   | [run 2/2] calling grok-mock-comma2 ...
+
+##### c-comma-files: exit 1; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-comma  effort high  max_tokens 64000
+   | upload      file id file_mock0001-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 1 flag(s), 1 to read
+   |   The reply was not valid JSON as returned: 1 stray comma(s) dropped to read it (line 350, column 131). reply.txt is unchanged.
+   |   -> <OUT>/audit/runs/c-comma-files/FR11_grok-mock-comma_<STAMP>_r1
+   | upload      file_mock0001-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-comma ...
+   | deleting the upload file_mock0001-9c1e-4b7a ...
+
+##### c-broken: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-broken  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   The reply could not be read as JSON (Expecting ',' delimiter: line 3 column 2 (char 20)); see reply.txt.
+   |   -> <OUT>/audit/runs/c-broken/FR11_grok-mock-broken_<STAMP>_r1
+   | [run 1/1] calling grok-mock-broken ...
+
+===== files and records =====
+c-clean r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json'] 
+     audit: {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [], "flags": 0, "to_read": 1} 
+     reply.txt is the reply as sent: True | scores.json equals the clean reply's: True
+     audit.md: Reply: `reply.txt`. Transcript: `fr11_fulltext.txt` (sha256 `27b04df2d80b07ad…`). / Written by `scripts/audit_scores.py` (sha256 `<AUDIT-SCRIPT>…`). It checks the reply's quotations, page numbers, arithmetic and form against the tra / ## Result of the checks / - Quotations: 52 looked up; 52 found on the page given, 0 found on another page, 0 not found, 0 too short to look up.
+     first flag: 1. P5: absence term "script" is in the transcript 1 time(s), p. 2; first: "... ailable at www.remss.com/msu/msu data description.html#zonal anomalies. 7 available at ..."
+c-comma r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json'] 
+     audit: {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [{"dropped": "comma", "before": "}", "line": 350, "column": 131}], "flags": 1, "to_read": 1} 
+     reply.txt is the reply as sent: True | scores.json equals the clean reply's: True
+     audit.md: Reply: `reply.txt`. Transcript: `fr11_fulltext.txt` (sha256 `27b04df2d80b07ad…`). / **The reply was not valid JSON as returned.** One comma left before a closing brace or bracket was dropped so that it could be read (line 350, column  / Written by `scripts/audit_scores.py` (sha256 `<AUDIT-SCRIPT>…`). It checks the reply's quotations, page numbers, arithmetic and form against the tra / ## Result of the checks
+     first flag: 1. reply: not valid JSON as returned: the comma before the closing "}" at line 350, column 131 was dropped so that the reply could be read
+c-comma-nostream r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json'] 
+     audit: {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [{"dropped": "comma", "before": "}", "line": 350, "column": 131}], "flags": 1, "to_read": 1} 
+     reply.txt is the reply as sent: True | scores.json equals the clean reply's: True
+     audit.md: Reply: `reply.txt`. Transcript: `fr11_fulltext.txt` (sha256 `27b04df2d80b07ad…`). / **The reply was not valid JSON as returned.** One comma left before a closing brace or bracket was dropped so that it could be read (line 350, column  / Written by `scripts/audit_scores.py` (sha256 `<AUDIT-SCRIPT>…`). It checks the reply's quotations, page numbers, arithmetic and form against the tra / ## Result of the checks
+     first flag: 1. reply: not valid JSON as returned: the comma before the closing "}" at line 350, column 131 was dropped so that the reply could be read
+c-comma2 r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json'] 
+     audit: {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [{"dropped": "comma", "before": "]", "line": 5, "column": 5}, {"dropped": "comma", "before": "}", "line": 350, "column": 131}], "flags": 2, "to_read": 1} 
+     reply.txt is the reply as sent: True | scores.json equals the clean reply's: True
+     audit.md: Reply: `reply.txt`. Transcript: `fr11_fulltext.txt` (sha256 `27b04df2d80b07ad…`). / **The reply was not valid JSON as returned.** 2 commas left before a closing brace or bracket were dropped so that it could be read (line 5, column 5; / Written by `scripts/audit_scores.py` (sha256 `<AUDIT-SCRIPT>…`). It checks the reply's quotations, page numbers, arithmetic and form against the tra / ## Result of the checks
+     first flag: 1. reply: not valid JSON as returned: the comma before the closing "]" at line 5, column 5 was dropped so that the reply could be read
+c-comma2 r2 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json'] 
+     audit: {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [{"dropped": "comma", "before": "]", "line": 5, "column": 5}, {"dropped": "comma", "before": "}", "line": 350, "column": 131}], "flags": 2, "to_read": 1} 
+     reply.txt is the reply as sent: True | scores.json equals the clean reply's: True
+     audit.md: Reply: `reply.txt`. Transcript: `fr11_fulltext.txt` (sha256 `27b04df2d80b07ad…`). / **The reply was not valid JSON as returned.** 2 commas left before a closing brace or bracket were dropped so that it could be read (line 5, column 5; / Written by `scripts/audit_scores.py` (sha256 `<AUDIT-SCRIPT>…`). It checks the reply's quotations, page numbers, arithmetic and form against the tra / ## Result of the checks
+     first flag: 1. reply: not valid JSON as returned: the comma before the closing "]" at line 5, column 5 was dropped so that the reply could be read
+c-comma-files r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     audit: {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [{"dropped": "comma", "before": "}", "line": 350, "column": 131}], "flags": 1, "to_read": 1} 
+     reply.txt is the reply as sent: True | scores.json equals the clean reply's: True
+     audit.md: Reply: `reply.txt`. Transcript: `fr11_fulltext.txt` (sha256 `27b04df2d80b07ad…`). / **The reply was not valid JSON as returned.** One comma left before a closing brace or bracket was dropped so that it could be read (line 350, column  / Written by `scripts/audit_scores.py` (sha256 `<AUDIT-SCRIPT>…`). It checks the reply's quotations, page numbers, arithmetic and form against the tra / ## Result of the checks
+     first flag: 1. reply: not valid JSON as returned: the comma before the closing "}" at line 350, column 131 was dropped so that the reply could be read
+c-broken r1 ['prompt.txt', 'reply.txt', 'response.json', 'run.json'] 
+     audit: {"unreadable": "Expecting ',' delimiter: line 3 column 2 (char 20)"} 
+     reply.txt is the reply as sent: True | scores.json equals the clean reply's: no scores.json
+
+Anthropic test key anywhere in saved files or printed output: False
+OpenAI test key anywhere in saved files or printed output:    False
+xAI test key anywhere in saved files or printed output:       False (1 key(s) tried)
+'6789' tail of the echoed key anywhere: False | 'sk-[removed]' present: False
+'fXYZ' tail of the echoed xAI key anywhere: False | 'xai-[removed]' present: False
+exit codes: {'c-clean': 0, 'c-comma': 1, 'c-comma-nostream': 1, 'c-comma2': 1, 'c-comma-files': 1, 'c-broken': 2}

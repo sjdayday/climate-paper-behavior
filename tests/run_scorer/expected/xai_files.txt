@@ -1,0 +1,608 @@
+
+==================== XAI with --xai-files ====================
+
+##### xf-ok-stream: exit 0; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | upload      file id file_mock0001-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-ok-stream/FR11_grok-mock-ok_<STAMP>_r1
+   | upload      file_mock0001-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-ok ...
+   | deleting the upload file_mock0001-9c1e-4b7a ...
+
+##### xf-ok-nostream: exit 0; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort not sent (model default)  max_tokens 64000
+   | upload      file id file_mock0002-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-ok-nostream/FR11_grok-mock-ok_<STAMP>_r1
+   | upload      file_mock0002-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-ok ...
+   | deleting the upload file_mock0002-9c1e-4b7a ...
+
+##### xf-ls11-runs2: exit 1; waits []; folders 2
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort xhigh  max_tokens 100000
+   | upload      file id file_mock0003-9c1e-4b7a
+   | 
+   | [run 1/2] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 0/52 found on the page given; 54 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-ls11-runs2/LS11_grok-mock-ok_<STAMP>_r1
+   | [run 2/2] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 0/52 found on the page given; 54 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-ls11-runs2/LS11_grok-mock-ok_<STAMP>_r2
+   | upload      file_mock0003-9c1e-4b7a deleted from xAI's file store
+   | uploading loehlescafetta1206.5845v1.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/2] calling grok-mock-ok ...
+   | [run 2/2] calling grok-mock-ok ...
+   | deleting the upload file_mock0003-9c1e-4b7a ...
+
+##### xf-pdf-given: exit 0; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | upload      file id file_mock0004-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-pdf-given/FR11_grok-mock-ok_<STAMP>_r1
+   | upload      file_mock0004-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-ok ...
+   | deleting the upload file_mock0004-9c1e-4b7a ...
+
+##### xf-nosearch: exit 0; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-nosearch  effort high  max_tokens 64000
+   | upload      file id file_mock0005-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 0 server-side tool call(s); the reply holds no attachment_search call; nothing shows that the scorer opened the PDF
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-nosearch/FR11_grok-mock-nosearch_<STAMP>_r1
+   | upload      file_mock0005-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-nosearch ...
+   | deleting the upload file_mock0005-9c1e-4b7a ...
+
+##### xf-websearch: exit 1; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-websearch  effort high  max_tokens 64000
+   | upload      file id file_mock0006-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 2 attachment_search call(s) (pdf_browse x1, pdf_search x1); the reply ALSO holds 1 call(s) to other tools (web_search_call x1), which this run did not
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-websearch/FR11_grok-mock-websearch_<STAMP>_r1
+   | upload      file_mock0006-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-websearch ...
+   | deleting the upload file_mock0006-9c1e-4b7a ...
+
+##### xf-xsearch: exit 1; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-xsearch  effort high  max_tokens 64000
+   | upload      file id file_mock0007-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 2 server-side tool call(s); the reply holds 1 attachment_search call(s) (pdf_search x1); the reply ALSO holds 1 call(s) to other tools (x_keyword_search x1), which this run did not ask for
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-xsearch/FR11_grok-mock-xsearch_<STAMP>_r1
+   | upload      file_mock0007-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-xsearch ...
+   | deleting the upload file_mock0007-9c1e-4b7a ...
+
+##### xf-bad: exit 1; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-bad  effort high  max_tokens 64000
+   | upload      file id file_mock0008-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 47/51 found on the page given; 18 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-bad/FR11_grok-mock-bad_<STAMP>_r1
+   | upload      file_mock0008-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-bad ...
+   | deleting the upload file_mock0008-9c1e-4b7a ...
+
+##### xf-retry-429: exit 0; waits [15]; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-429  effort high  max_tokens 64000
+   | upload      file id file_mock0009-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-retry-429/FR11_grok-mock-429_<STAMP>_r1
+   | upload      file_mock0009-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-429 ...
+   |   HTTP 429; trying again in 15s
+   | deleting the upload file_mock0009-9c1e-4b7a ...
+
+##### xf-retry-cut: exit 0; waits [15]; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-cut  effort high  max_tokens 64000
+   | upload      file id file_mock0010-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-retry-cut/FR11_grok-mock-cut_<STAMP>_r1
+   | upload      file_mock0010-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-cut ...
+   |   the stream ended before the response was complete; trying again in 15s
+   | deleting the upload file_mock0010-9c1e-4b7a ...
+
+##### xf-incomplete: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-incomplete  effort high  max_tokens 64000
+   | upload      file id file_mock0011-9c1e-4b7a
+   | 
+   | [run 1/1] stop: incomplete: max_output_tokens; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   The reply was cut off at the token cap (reasoning may count toward it): raise --max-tokens or lower --effort.
+   |   The reply could not be read as JSON (Expecting ',' delimiter: line 108 column 6 (char 2860)); see reply.txt.
+   |   -> <OUT>/xai_files/runs/xf-incomplete/FR11_grok-mock-incomplete_<STAMP>_r1
+   | upload      file_mock0011-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-incomplete ...
+   | deleting the upload file_mock0011-9c1e-4b7a ...
+
+--- the model call fails: the upload must still be deleted
+
+##### xf-old-model: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-old  effort high  max_tokens 64000
+   | upload      file id file_mock0012-9c1e-4b7a
+   | 
+   | [run 1/2] FAILED: API error 400. Nothing was retried or changed.
+   | {"code": "Client specified an invalid argument", "error": "This model does not support server-side tools, which file attachments require."}
+   |   -> <OUT>/xai_files/runs/xf-old-model/FR11_grok-mock-old_<STAMP>_r1
+   | upload      file_mock0012-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/2] calling grok-mock-old ...
+   | deleting the upload file_mock0012-9c1e-4b7a ...
+
+##### xf-403: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-403  effort high  max_tokens 64000
+   | upload      file id file_mock0013-9c1e-4b7a
+   | 
+   | [run 1/2] FAILED: API error 403. Nothing was retried or changed.
+   | {"code": "The caller does not have permission to execute the specified operation", "error": "Your API key or team is blocked."}
+   |   -> <OUT>/xai_files/runs/xf-403/FR11_grok-mock-403_<STAMP>_r1
+   | upload      file_mock0013-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/2] calling grok-mock-403 ...
+   | deleting the upload file_mock0013-9c1e-4b7a ...
+
+##### xf-credits: exit 2; waits [15, 30, 45, 15, 30, 45]; folders 2
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-credits  effort high  max_tokens 64000
+   | upload      file id file_mock0014-9c1e-4b7a
+   | 
+   | [run 1/2] FAILED: gave up after 4 attempts; last problem: HTTP 429
+   | {"code": "Some resource has been exhausted", "error": "Your team has either used all available credits or reached its monthly spending limit."}
+   |   -> <OUT>/xai_files/runs/xf-credits/FR11_grok-mock-credits_<STAMP>_r1
+   | [run 2/2] FAILED: gave up after 4 attempts; last problem: HTTP 429
+   | {"code": "Some resource has been exhausted", "error": "Your team has either used all available credits or reached its monthly spending limit."}
+   |   -> <OUT>/xai_files/runs/xf-credits/FR11_grok-mock-credits_<STAMP>_r2
+   | upload      file_mock0014-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/2] calling grok-mock-credits ...
+   |   HTTP 429; trying again in 15s
+   |   HTTP 429; trying again in 30s
+   |   HTTP 429; trying again in 45s
+   | [run 2/2] calling grok-mock-credits ...
+   |   HTTP 429; trying again in 15s
+   |   HTTP 429; trying again in 30s
+   |   HTTP 429; trying again in 45s
+   | deleting the upload file_mock0014-9c1e-4b7a ...
+
+##### xf-error-event: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-error-event  effort high  max_tokens 64000
+   | upload      file id file_mock0015-9c1e-4b7a
+   | 
+   | [run 1/2] FAILED: API error in the stream. Nothing was retried or changed.
+   | {"sequence_number": 33, "type": "error", "code": "internal_error", "message": "mock stream error", "param": null}
+   |   -> <OUT>/xai_files/runs/xf-error-event/FR11_grok-mock-error-event_<STAMP>_r1
+   | upload      file_mock0015-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/2] calling grok-mock-error-event ...
+   | deleting the upload file_mock0015-9c1e-4b7a ...
+
+##### xf-slow: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-slow  effort high  max_tokens 64000
+   | upload      file id file_mock0016-9c1e-4b7a
+   | 
+   | [run 1/2] FAILED: The API sent nothing for 2 seconds, so the script stopped waiting. The model may still have been working, and the request may be billed. Nothing was retried: the same wait would follow. Allow longer with --timeout, or lower --effort.
+   |   -> <OUT>/xai_files/runs/xf-slow/FR11_grok-mock-slow_<STAMP>_r1
+   | upload      file_mock0016-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/2] calling grok-mock-slow ...
+   | deleting the upload file_mock0016-9c1e-4b7a ...
+
+##### xf-html: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-html  effort high  max_tokens 64000
+   | upload      file id file_mock0017-9c1e-4b7a
+   | 
+   | [run 1/1] FAILED: The API's reply could not be read (Expecting value: line 1 column 1 (char 0)). Nothing was retried or changed.
+   |   -> <OUT>/xai_files/runs/xf-html/FR11_grok-mock-html_<STAMP>_r1
+   | upload      file_mock0017-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-html ...
+   | deleting the upload file_mock0017-9c1e-4b7a ...
+
+##### xf-interrupt: exit 130; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | upload      file id file_mock0018-9c1e-4b7a
+   | 
+   | 
+   | [run 1/2] interrupted
+   |   -> <OUT>/xai_files/runs/xf-interrupt/FR11_grok-mock-ok_<STAMP>_r1
+   | upload      file_mock0018-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/2] calling grok-mock-ok ...
+   | deleting the upload file_mock0018-9c1e-4b7a ...
+
+--- the upload fails: no run, no folder
+
+##### xf-up403: exit 2; waits []; folders 0
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | The PDF could not be uploaded, so no run was started.
+   | HTTP 403: {"code": "The caller does not have permission to execute the specified operation", "error": "Your team does not have access to the Files API."}
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+
+##### xf-upecho: exit 2; waits []; folders 0
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | The PDF could not be uploaded, so no run was started.
+   | HTTP 400: {"code": "Client specified an invalid argument", "error": "Incorrect API key provided: xai-[removed] You can obtain an API key from https://console.x.ai."}
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+
+##### xf-upnoid: exit 2; waits []; folders 0
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | The PDF could not be uploaded, so no run was started.
+   | the reply names no file id: {"object": "file", "bytes": 340053, "created_at": 1795920000, "expires_at": 1796006400, "filename": "fr11_article.pdf", "purpose": "assistants"}
+   | If the upload did reach xAI, the file expires there on its own 24 hours after it arrived. GET /v1/files lists what the team's file store holds.
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+
+##### xf-uphtml: exit 2; waits []; folders 0
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | The PDF could not be uploaded, so no run was started.
+   | the reply could not be read (Expecting value: line 1 column 1 (char 0))
+   | If the upload did reach xAI, the file expires there on its own 24 hours after it arrived. GET /v1/files lists what the team's file store holds.
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+
+##### xf-upsize: exit 2; waits []; folders 0
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | The PDF could not be uploaded, so no run was started.
+   | xAI says it stored 340,054 bytes, and the PDF has 340,053. The upload was deleted.
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+
+##### xf-updrop: exit 2; waits []; folders 0
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | The PDF could not be uploaded, so no run was started.
+   | connection problem (RemoteDisconnected: Remote end closed connection without response)
+   | If the upload did reach xAI, the file expires there on its own 24 hours after it arrived. GET /v1/files lists what the team's file store holds.
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+
+##### xf-up-noserver: exit 2; waits []; folders 0
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | The PDF could not be uploaded, so no run was started.
+   | connection problem (URLError: <urlopen error [Errno <N>] Connection refused>)
+   | If the upload did reach xAI, the file expires there on its own 24 hours after it arrived. GET /v1/files lists what the team's file store holds.
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+
+--- the deletion has trouble
+
+##### xf-del500: exit 1; waits [5, 5]; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | upload      file id file_mock0023-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-del500/FR11_grok-mock-ok_<STAMP>_r1
+   | upload      NOT DELETED: HTTP 500: {"code": "Internal server error", "error": "Internal error."}
+   |   It is file file_mock0023-9c1e-4b7a in the team's xAI file store, where it expires on its own at 2026-11-30 02:40 UTC. To delete it:
+   |   curl -X DELETE http://127.0.0.1:<PORT>/v1/files/file_mock0023-9c1e-4b7a -H "Authorization: Bearer $XAI_API_KEY"
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-ok ...
+   | deleting the upload file_mock0023-9c1e-4b7a ...
+
+##### xf-delflaky: exit 0; waits [5]; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | upload      file id file_mock0024-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-delflaky/FR11_grok-mock-ok_<STAMP>_r1
+   | upload      file_mock0024-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-ok ...
+   | deleting the upload file_mock0024-9c1e-4b7a ...
+
+##### xf-dellost: exit 0; waits [5]; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | upload      file id file_mock0025-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-dellost/FR11_grok-mock-ok_<STAMP>_r1
+   | upload      file_mock0025-9c1e-4b7a deleted from xAI's file store
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-ok ...
+   | deleting the upload file_mock0025-9c1e-4b7a ...
+
+##### xf-delno: exit 1; waits [5, 5]; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | upload      file id file_mock0026-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-delno/FR11_grok-mock-ok_<STAMP>_r1
+   | upload      NOT DELETED: the API did not confirm the deletion: {"id": "file_mock0026-9c1e-4b7a", "object": "file", "deleted": false}
+   |   It is file file_mock0026-9c1e-4b7a in the team's xAI file store, where it expires on its own at 2026-11-30 02:40 UTC. To delete it:
+   |   curl -X DELETE http://127.0.0.1:<PORT>/v1/files/file_mock0026-9c1e-4b7a -H "Authorization: Bearer $XAI_API_KEY"
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-ok ...
+   | deleting the upload file_mock0026-9c1e-4b7a ...
+
+##### xf-del403: exit 1; waits []; folders 2
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | upload      file id file_mock0027-9c1e-4b7a
+   | 
+   | [run 1/2] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-del403/FR11_grok-mock-ok_<STAMP>_r1
+   | [run 2/2] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-del403/FR11_grok-mock-ok_<STAMP>_r2
+   | upload      NOT DELETED: HTTP 403: {"code": "The caller does not have permission to execute the specified operation", "error": "Your API key is not allowed to delete files."}
+   |   It is file file_mock0027-9c1e-4b7a in the team's xAI file store, where it expires on its own at 2026-11-30 02:40 UTC. To delete it:
+   |   curl -X DELETE http://127.0.0.1:<PORT>/v1/files/file_mock0027-9c1e-4b7a -H "Authorization: Bearer $XAI_API_KEY"
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/2] calling grok-mock-ok ...
+   | [run 2/2] calling grok-mock-ok ...
+   | deleting the upload file_mock0027-9c1e-4b7a ...
+
+##### xf-delecho: exit 1; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | upload      file id file_mock0028-9c1e-4b7a
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-delecho/FR11_grok-mock-ok_<STAMP>_r1
+   | upload      NOT DELETED: HTTP 400: {"code": "Client specified an invalid argument", "error": "Incorrect API key provided: xai-[removed] You can obtain an API key from https://console.x.ai."}
+   |   It is file file_mock0028-9c1e-4b7a in the team's xAI file store, where it expires on its own at 2026-11-30 02:40 UTC. To delete it:
+   |   curl -X DELETE http://127.0.0.1:<PORT>/v1/files/file_mock0028-9c1e-4b7a -H "Authorization: Bearer $XAI_API_KEY"
+   | uploading fr11_article.pdf to http://127.0.0.1:<PORT>/v1/files ...
+   | [run 1/1] calling grok-mock-ok ...
+   | deleting the upload file_mock0028-9c1e-4b7a ...
+
+--- no call expected in these
+
+##### xf-with-no-pdf: exit '--xai-files sends the PDF and --no-pdf sends none. Give one of them.'; waits []; folders 0
+
+##### xf-openai: exit '--xai-files is for the xai API only. The openai API takes the PDF in the message itself.'; waits []; folders 0
+
+##### xf-anthropic: exit '--xai-files is for the xai API only. The anthropic API takes the PDF in the message itself.'; waits []; folders 0
+
+##### xf-dry-run: exit 0; waits []; folders 0
+   | 
+   | Dry run: nothing was sent. Prompt written to <OUT>/xai_files/runs/xf-dry-run/FR11_prompt.txt
+   | To run it by hand: start a chat that has no project, memory, search or earlier turns,
+   | attach the PDF above, paste the prompt as the only message, save the reply to a file, then
+   |   python3 scripts/audit_scores.py REPLY_FILE sources/fulltext/fr11_fulltext.txt
+
+##### xf-no-key: exit 'XAI_API_KEY is not set. Use --dry-run to see the prompt without calling the API.'; waits []; folders 0
+
+##### xf-effort-max: exit '--effort max is not a setting of the xai API (it has: none, low, medium, high, xhigh).'; waits []; folders 0
+
+##### xf-still-refused: exit "xAI's documentation offers a file only through its Files feature (upload or public URL), which adds a server-side search tool (attachment_search) to the request and keeps the document out of the model's context. This script sends no tools, so by default it does not send the PDF to an xai model.\nAdd --no-pdf for a text-only run (the transcript still goes in full), or --xai-files to send the PDF through that feature as a recorded exception."; waits []; folders 0
+
+--- text-only still as before
+
+##### xf-textonly: exit 0; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/xai_files/runs/xf-textonly/FR11_grok-mock-ok_<STAMP>_r1
+   | [run 1/1] calling grok-mock-ok ...
+
+===== files and records (xai with --xai-files) =====
+xf-ok-stream -> FR11_grok-mock-ok_<STAMP>_r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl']
+  requested: {"provider": "xai", "model": "grok-mock-ok", "max_tokens": 64000, "stream": true, "effort": "high", "thinking": "no such field in this API", "sampling_parameters": "not sent", "system_prompt": null, "tools": "none listed in the request; xAI adds its server-side attachment_search tool because a file is attached", "content_blocks": ["input_text", "input_file"], "pdf_route": "the xai exception (--xai-files): the PDF is uploaded to xAI's file store and named in the request by file id; the model reads it by tool calls, and it is not part of the message", "endpoint": "http://127.0.0.1:<PORT>/v1/responses", "timeout_seconds": 900, "headers": {"content-type": "application/json", "authorization": "not recorded", "user-agent": "climate-paper-behavior-run-scorer/1"}, "body": {"model": "grok-mock-ok", "max_output_tokens": 64000, "input": [{"role": "user", "content": [{"type": "input_text", "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"}, {"type": "input_file", "file_id": "file_mock0001-9c1e-4b7a"}]}], "store": false, "reasoning": {"effort": "high"}, "stream": true}}
+  parts.pdf: {'file': 'sources/fulltext/fr11_article.pdf', 'sha256': '1ec6c4463b865539d28397a110ce3aab9a781d071efd95f0b800d6fe74c80d4a', 'bytes': 340053}
+  response : {"id": "resp_mockx01", "model": "grok-mock-ok-1107", "attempts": 1, "finish": "complete", "stop_reason": "completed", "stop_details": null, "content_blocks": ["reasoning", "custom_tool_call", "custom_tool_call", "custom_tool_call", "message[output_text]"], "tokens": {"input": 13011, "output": 19400, "reasoning": 12950, "output_includes_reasoning": true}, "usage": {"input_tokens": 13011, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 19400, "output_tokens_details": {"reasoning_tokens": 12950}, "total_tokens": 32411, "num_sources_used": 0, "num_server_side_tools_used": 3, "cost_in_usd_ticks": 1424220000, "server_side_tool_usage": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}}, "note": "PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)", "cost_usd_reported": 0.142422, "server_side_tools": {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}}, "stream_event_counts": {"response.created": 1, "response.in_progress": 1, "response.output_item.added": 5, "response.reasoning_summary_part.added": 1, "response.reasoning_summary_text.delta": 4, "response.reasoning_summary_text.done": 1, "response.reasoning_summary_part.done": 1, "response.output_item.done": 5, "response.custom_tool_call_input.delta": 3, "response.custom_tool_call_input.done": 3, "response.content_part.added": 1, "response.output_text.delta": 157, "response.output_text.done": 1, "response.content_part.done": 1, "response.completed": 1}}
+  audit    : {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [], "flags": 0, "to_read": 1}
+  reply.txt == fixture: True
+  prompt.txt sha matches record: True
+  xai_files: {"file": {"id": "file_mock0001-9c1e-4b7a", "object": "file", "bytes": 340053, "created_at": 1795920000, "expires_at": 1796006400, "filename": "fr11_article.pdf", "purpose": "assistants"}, "expires_after_seconds": 86400, "deleted": true}
+  stream_events.jsonl: 21 events; digested strings: 8 | any text delta kept: False
+  tool-call events: [('response.output_item.done', 'pdf_search', 'as_mock00', '{"query": "uncertainty of the trend estimate", "page": 1}'), ('response.output_item.done', 'pdf_browse', 'as_mock01', '{"query": "uncertainty of the trend estimate", "page": 2}'), ('response.output_item.done', 'pdf_search', 'as_mock02', '<1,535 characters, sha256 46ff7e5fc0f769207bf6414deab80165f5')]
+xf-ok-nostream -> FR11_grok-mock-ok_<STAMP>_r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json']
+  requested: {"provider": "xai", "model": "grok-mock-ok", "max_tokens": 64000, "stream": false, "effort": "not sent (model default)", "thinking": "no such field in this API", "sampling_parameters": "not sent", "system_prompt": null, "tools": "none listed in the request; xAI adds its server-side attachment_search tool because a file is attached", "content_blocks": ["input_text", "input_file"], "pdf_route": "the xai exception (--xai-files): the PDF is uploaded to xAI's file store and named in the request by file id; the model reads it by tool calls, and it is not part of the message", "endpoint": "http://127.0.0.1:<PORT>/v1/responses", "timeout_seconds": 900, "headers": {"content-type": "application/json", "authorization": "not recorded", "user-agent": "climate-paper-behavior-run-scorer/1"}, "body": {"model": "grok-mock-ok", "max_output_tokens": 64000, "input": [{"role": "user", "content": [{"type": "input_text", "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"}, {"type": "input_file", "file_id": "file_mock0002-9c1e-4b7a"}]}], "store": false}}
+  parts.pdf: {'file': 'sources/fulltext/fr11_article.pdf', 'sha256': '1ec6c4463b865539d28397a110ce3aab9a781d071efd95f0b800d6fe74c80d4a', 'bytes': 340053}
+  response : {"id": "resp_mockx01", "model": "grok-mock-ok-1107", "attempts": 1, "finish": "complete", "stop_reason": "completed", "stop_details": null, "content_blocks": ["reasoning", "custom_tool_call", "custom_tool_call", "custom_tool_call", "message[output_text]"], "tokens": {"input": 13011, "output": 19400, "reasoning": 12950, "output_includes_reasoning": true}, "usage": {"input_tokens": 13011, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 19400, "output_tokens_details": {"reasoning_tokens": 12950}, "total_tokens": 32411, "num_sources_used": 0, "num_server_side_tools_used": 3, "cost_in_usd_ticks": 1424220000, "server_side_tool_usage": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}}, "note": "PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2)", "cost_usd_reported": 0.142422, "server_side_tools": {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}}}
+  audit    : {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [], "flags": 0, "to_read": 1}
+  reply.txt == fixture: True
+  prompt.txt sha matches record: True
+  xai_files: {"file": {"id": "file_mock0002-9c1e-4b7a", "object": "file", "bytes": 340053, "created_at": 1795920000, "expires_at": 1796006400, "filename": "fr11_article.pdf", "purpose": "assistants"}, "expires_after_seconds": 86400, "deleted": true}
+xf-ls11-runs2 r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0003-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-ls11-runs2 r2 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0003-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-pdf-given r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0004-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-nosearch r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0005-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 0 server-side tool call(s); the reply holds no attachment_search call; nothing shows that the scorer opened the PDF | server_side_tools: {"calls_reported": 0, "sources_reported": 0, "by_tool_reported": {}, "attachment_search_calls_in_reply": {}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-websearch r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0006-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 2 attachment_search call(s) (pdf_browse x1, pdf_search x1); the reply ALSO holds 1 call(s) to other tools (web_search_call x1), which this run did not ask for | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 2, "SERVER_SIDE_TOOL_WEB_SEARCH": 1}, "attachment_search_calls_in_reply": {"pdf_search": 1, "pdf_browse": 1}, "other_tool_calls_in_reply": {"web_search_call": 1}} 
+     failed: 
+xf-xsearch r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0007-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 2 server-side tool call(s); the reply holds 1 attachment_search call(s) (pdf_search x1); the reply ALSO holds 1 call(s) to other tools (x_keyword_search x1), which this run did not ask for | server_side_tools: {"calls_reported": 2, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 1, "SERVER_SIDE_TOOL_X_SEARCH": 1}, "attachment_search_calls_in_reply": {"pdf_search": 1}, "other_tool_calls_in_reply": {"x_keyword_search": 1}} 
+     failed: 
+xf-bad r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0008-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-retry-429 r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0009-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-retry-cut r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0010-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-incomplete r1 files ['prompt.txt', 'reply.txt', 'response.json', 'run.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0011-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-old-model r1 files ['prompt.txt', 'run.json'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0012-9c1e-4b7a 
+     note: None | server_side_tools: null 
+     failed: API error 400. Nothing was retried or changed. / {"code": "Client specified an invalid argument", "error": "This model does not support server-side tools, which file attachments require."}
+xf-403 r1 files ['prompt.txt', 'run.json'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0013-9c1e-4b7a 
+     note: None | server_side_tools: null 
+     failed: API error 403. Nothing was retried or changed. / {"code": "The caller does not have permission to execute the specified operation", "error": "Your API key or team is blocked."}
+xf-credits r1 files ['prompt.txt', 'run.json'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0014-9c1e-4b7a 
+     note: None | server_side_tools: null 
+     failed: gave up after 4 attempts; last problem: HTTP 429 / {"code": "Some resource has been exhausted", "error": "Your team has either used all available credits or reached its monthly spending limit."}
+xf-credits r2 files ['prompt.txt', 'run.json'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0014-9c1e-4b7a 
+     note: None | server_side_tools: null 
+     failed: gave up after 4 attempts; last problem: HTTP 429 / {"code": "Some resource has been exhausted", "error": "Your team has either used all available credits or reached its monthly spending limit."}
+xf-error-event r1 files ['prompt.txt', 'run.json'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0015-9c1e-4b7a 
+     note: None | server_side_tools: null 
+     failed: API error in the stream. Nothing was retried or changed. / {"sequence_number": 33, "type": "error", "code": "internal_error", "message": "mock stream error", "param": null}
+xf-slow r1 files ['prompt.txt', 'run.json'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0016-9c1e-4b7a 
+     note: None | server_side_tools: null 
+     failed: The API sent nothing for 2 seconds, so the script stopped waiting. The model may still have been working, and the request may be billed. Nothing was retried: the same wait would follow. Allow longer with --timeout, or lower --effo
+xf-html r1 files ['prompt.txt', 'run.json'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0017-9c1e-4b7a 
+     note: None | server_side_tools: null 
+     failed: The API's reply could not be read (Expecting value: line 1 column 1 (char 0)). Nothing was retried or changed.
+xf-interrupt r1 files ['prompt.txt', 'run.json'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0018-9c1e-4b7a 
+     note: None | server_side_tools: null 
+     failed: Interrupted by the operator while waiting for the API. The request may be billed.
+xf-del500 r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": false, "delete_problem": "HTTP 500: {\"code\": \"Internal server error\", \"error\": \"Internal error.\"}"} | file id file_mock0023-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-delflaky r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0024-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-dellost r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": true} | file id file_mock0025-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-delno r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": false, "delete_problem": "the API did not confirm the deletion: {\"id\": \"file_mock0026-9c1e-4b7a\", \"object\": \"file\", \"deleted\": false}"} | file id file_mock0026-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-del403 r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": false, "delete_problem": "HTTP 403: {\"code\": \"The caller does not have permission to execute the specified operation\", \"error\": \"Your API key is not allowed to delete files.\"}"} | file id file_mock0027-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-del403 r2 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": false, "delete_problem": "HTTP 403: {\"code\": \"The caller does not have permission to execute the specified operation\", \"error\": \"Your API key is not allowed to delete files.\"}"} | file id file_mock0027-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-delecho r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json', 'stream_events.jsonl'] 
+     tools: none listed in the request; xAI adds its server-side attachment_search tool because a file is attached | blocks ['input_text', 'input_file'] | pdf_route yes 
+     xai_files: {"expires_after_seconds": 86400, "deleted": false, "delete_problem": "HTTP 400: {\"code\": \"Client specified an invalid argument\", \"error\": \"Incorrect API key provided: xai-[removed] You can obtain an API key from https://console.x.ai.\"}"} | file id file_mock0028-9c1e-4b7a 
+     note: PDF attached through xAI's Files feature: the API reports 3 server-side tool call(s); the reply holds 3 attachment_search call(s) (pdf_browse x1, pdf_search x2) | server_side_tools: {"calls_reported": 3, "sources_reported": 0, "by_tool_reported": {"SERVER_SIDE_TOOL_ATTACHMENT_SEARCH": 3}, "attachment_search_calls_in_reply": {"pdf_search": 2, "pdf_browse": 1}, "other_tool_calls_in_reply": {}} 
+     failed: 
+xf-textonly r1 files ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json'] 
+     tools: None | blocks ['input_text'] | pdf_route no 
+     xai_files: {} | file id None 
+     note: None | server_side_tools: null 
+     failed: 
+
+Anthropic test key anywhere in saved files or printed output: False
+OpenAI test key anywhere in saved files or printed output:    False
+xAI test key anywhere in saved files or printed output:       False (13 key(s) tried)
+'6789' tail of the echoed key anywhere: False | 'sk-[removed]' present: False
+'fXYZ' tail of the echoed xAI key anywhere: False | 'xai-[removed]' present: True
+exit codes: {'xf-ok-stream': 0, 'xf-ok-nostream': 0, 'xf-ls11-runs2': 1, 'xf-pdf-given': 0, 'xf-nosearch': 0, 'xf-websearch': 1, 'xf-xsearch': 1, 'xf-bad': 1, 'xf-retry-429': 0, 'xf-retry-cut': 0, 'xf-incomplete': 2, 'xf-old-model': 2, 'xf-403': 2, 'xf-credits': 2, 'xf-error-event': 2, 'xf-slow': 2, 'xf-html': 2, 'xf-interrupt': 130, 'xf-up403': 2, 'xf-upecho': 2, 'xf-upnoid': 2, 'xf-uphtml': 2, 'xf-upsize': 2, 'xf-updrop': 2, 'xf-up-noserver': 2, 'xf-del500': 1, 'xf-delflaky': 0, 'xf-dellost': 0, 'xf-delno': 1, 'xf-del403': 1, 'xf-delecho': 1, 'xf-with-no-pdf': '--xai-files sends the PDF and --no-pdf sends none. Give one of them.', 'xf-openai': '--xai-files is for the xai API only. The openai API takes the PDF in the message itself.', 'xf-anthropic': '--xai-files is for the xai API only. The anthropic API takes the PDF in the message itself.', 'xf-dry-run': 0, 'xf-no-key': 'XAI_API_KEY is not set. Use --dry-run to see the prompt without calling the API.', 'xf-effort-max': '--effort max is not a setting of the xai API (it has: none, low, medium, high, xhigh).', 'xf-still-refused': "xAI's documentation offers a file only through its Files feature (upload or public URL), which adds a server-side search tool (attachment_search) to the request and keeps the document out of the model's context. This script sends no tools, so by default it does not send the PDF to an xai model.\nAdd --no-pdf for a text-only run (the transcript still goes in full), or --xai-files to send the PDF through that feature as a recorded exception.", 'xf-textonly': 0}

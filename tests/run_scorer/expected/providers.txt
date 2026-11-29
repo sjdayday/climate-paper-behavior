@@ -1,0 +1,811 @@
+
+==================== ANTHROPIC ====================
+
+##### ok-stream-pdf: exit 0; waits []; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-ok  effort high  thinking not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] stop: end_turn; tokens in 54321, out 9876 (of which thinking 4321)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/ok-stream-pdf/FR11_mock-ok_<STAMP>_r1
+   | [run 1/1] calling mock-ok ...
+
+##### ok-nostream-nopdf: exit 0; waits []; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-ok  effort not sent (model default)  thinking adaptive  max_tokens 64000
+   | 
+   | [run 1/1] stop: end_turn; tokens in 54321, out 9876 (of which thinking 4321)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/ok-nostream-nopdf/FR11_mock-ok_<STAMP>_r1
+   | [run 1/1] calling mock-ok ...
+
+##### ls11-pdf-runs2: exit 1; waits []; folders 2
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-ok  effort xhigh  thinking not sent (model default)  max_tokens 32000
+   | 
+   | [run 1/2] stop: end_turn; tokens in 54321, out 9876 (of which thinking 4321)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 0/52 found on the page given; 54 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/ls11-pdf-runs2/LS11_mock-ok_<STAMP>_r1
+   | [run 2/2] stop: end_turn; tokens in 54321, out 9876 (of which thinking 4321)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 0/52 found on the page given; 54 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/ls11-pdf-runs2/LS11_mock-ok_<STAMP>_r2
+   | [run 1/2] calling mock-ok ...
+   | [run 2/2] calling mock-ok ...
+
+##### bad: exit 1; waits []; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-bad  effort high  thinking not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] stop: end_turn; tokens in 54321, out 9876 (of which thinking 4321)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 47/51 found on the page given; 18 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/bad/FR11_mock-bad_<STAMP>_r1
+   | [run 1/1] calling mock-bad ...
+
+##### retry-529: exit 0; waits [15]; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-529  effort high  thinking not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] stop: end_turn; tokens in 54321, out 9876 (of which thinking 4321)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/retry-529/FR11_mock-529_<STAMP>_r1
+   | [run 1/1] calling mock-529 ...
+   |   HTTP 529; trying again in 15s
+
+##### retry-stream-error: exit 0; waits [15]; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-stream-error  effort high  thinking not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] stop: end_turn; tokens in 54321, out 9876 (of which thinking 4321)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/retry-stream-error/FR11_mock-stream-error_<STAMP>_r1
+   | [run 1/1] calling mock-stream-error ...
+   |   overloaded_error: Overloaded; trying again in 15s
+
+##### retry-cut: exit 0; waits [15]; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-cut  effort high  thinking not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] stop: end_turn; tokens in 54321, out 9876 (of which thinking 4321)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/retry-cut/FR11_mock-cut_<STAMP>_r1
+   | [run 1/1] calling mock-cut ...
+   |   the stream ended before the message was complete; trying again in 15s
+
+##### always-529: exit 2; waits [15, 30, 45]; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-always-529  effort high  thinking not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: gave up after 4 attempts; last problem: HTTP 529
+   | {"type": "error", "error": {"type": "overloaded_error", "message": "Overloaded"}}
+   |   -> <OUT>/providers/runs/always-529/FR11_mock-always-529_<STAMP>_r1
+   | [run 1/1] calling mock-always-529 ...
+   |   HTTP 529; trying again in 15s
+   |   HTTP 529; trying again in 30s
+   |   HTTP 529; trying again in 45s
+
+##### max-tokens: exit 2; waits []; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-max  effort high  thinking not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] stop: max_tokens; tokens in 54321, out 9876 (of which thinking 4321)
+   |   The reply was cut off at the token cap (thinking counts toward it): raise --max-tokens or lower --effort.
+   |   The reply could not be read as JSON (Expecting ',' delimiter: line 108 column 6 (char 2860)); see reply.txt.
+   |   -> <OUT>/providers/runs/max-tokens/FR11_mock-max_<STAMP>_r1
+   | [run 1/1] calling mock-max ...
+
+##### refusal: exit 2; waits []; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-refusal  effort high  thinking not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] stop: refusal; tokens in 54321, out 9876 (of which thinking 4321)
+   |   The reply did not finish normally (refusal); details: {'category': 'test'}
+   |   The reply could not be read as JSON (no JSON object in the reply); see reply.txt.
+   |   -> <OUT>/providers/runs/refusal/FR11_mock-refusal_<STAMP>_r1
+   | [run 1/1] calling mock-refusal ...
+
+##### refusal-stream: exit 2; waits []; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-refusal  effort high  thinking not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] stop: refusal; tokens in 54321, out 9876 (of which thinking 4321)
+   |   The reply did not finish normally (refusal); details: {'category': 'test'}
+   |   The reply could not be read as JSON (no JSON object in the reply); see reply.txt.
+   |   -> <OUT>/providers/runs/refusal-stream/FR11_mock-refusal_<STAMP>_r1
+   | [run 1/1] calling mock-refusal ...
+
+##### http-400: exit 2; waits []; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-400  effort high  thinking not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: API error 400. Nothing was retried or changed.
+   | {"type": "error", "error": {"type": "invalid_request_error", "message": "model: mock-400 is not a model"}}
+   |   -> <OUT>/providers/runs/http-400/FR11_mock-400_<STAMP>_r1
+   | [run 1/1] calling mock-400 ...
+
+##### thinking-disabled: exit 0; waits []; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-ok  effort high  thinking disabled  max_tokens 64000
+   | 
+   | [run 1/1] stop: end_turn; tokens in 54321, out 9876 (of which thinking 4321)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/thinking-disabled/FR11_mock-ok_<STAMP>_r1
+   | [run 1/1] calling mock-ok ...
+
+##### claude-inferred: exit 0; waits []; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       claude-mock-ok  effort high  thinking not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] stop: end_turn; tokens in 54321, out 9876 (of which thinking 4321)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/claude-inferred/FR11_claude-mock-ok_<STAMP>_r1
+   | [run 1/1] calling claude-mock-ok ...
+
+##### a-effort-none: exit '--effort none is not a setting of the anthropic API (it has: low, medium, high, xhigh, max).'; waits []; folders 0
+
+##### a-slow: exit 2; waits []; folders 1
+   | provider    anthropic  http://127.0.0.1:<PORT>/v1/messages
+   | model       mock-slow  effort high  thinking not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/2] FAILED: The API sent nothing for 2 seconds, so the script stopped waiting. The model may still have been working, and the request may be billed. Nothing was retried: the same wait would follow. Allow longer with --timeout, or lower --effort.
+   |   -> <OUT>/providers/runs/a-slow/FR11_mock-slow_<STAMP>_r1
+   | [run 1/2] calling mock-slow ...
+
+===== files and records (anthropic) =====
+ok-stream-pdf -> FR11_mock-ok_<STAMP>_r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json']
+  requested: {"provider": "anthropic", "model": "mock-ok", "max_tokens": 64000, "stream": true, "effort": "high", "thinking": "not sent (model default)", "sampling_parameters": "not sent", "system_prompt": null, "tools": null, "content_blocks": ["document", "text"], "api_version": "2023-06-01", "endpoint": "http://127.0.0.1:<PORT>/v1/messages", "timeout_seconds": 900, "headers": {"content-type": "application/json", "x-api-key": "not recorded", "anthropic-version": "2023-06-01"}, "body": {"model": "mock-ok", "max_tokens": 64000, "messages": [{"role": "user", "content": [{"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": "<453,404 characters, sha256 1991f6ba1a55c735c5b81bc54ea7d461b8120f09786453a94e6f181878df7a04>"}}, {"type": "text", "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"}]}], "output_config": {"effort": "high"}, "stream": true}}
+  parts.pdf: {'file': 'sources/fulltext/fr11_article.pdf', 'sha256': '1ec6c4463b865539d28397a110ce3aab9a781d071efd95f0b800d6fe74c80d4a', 'bytes': 340053}
+  response : {"id": "msg_mock01", "model": "mock-ok", "attempts": 1, "finish": "complete", "stop_reason": "end_turn", "stop_details": null, "content_blocks": ["thinking", "text"], "tokens": {"input": 54321, "output": 9876, "reasoning": 4321, "output_includes_reasoning": true}, "usage": {"input_tokens": 54321, "output_tokens": 9876, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens_details": {"thinking_tokens": 4321}}}
+  audit    : {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [], "flags": 0, "to_read": 1}
+  reply.txt == fixture: True
+  prompt.txt sha matches record: True
+ok-nostream-nopdf -> FR11_mock-ok_<STAMP>_r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json']
+  requested: {"provider": "anthropic", "model": "mock-ok", "max_tokens": 64000, "stream": false, "effort": "not sent (model default)", "thinking": "adaptive", "sampling_parameters": "not sent", "system_prompt": null, "tools": null, "content_blocks": ["text"], "api_version": "2023-06-01", "endpoint": "http://127.0.0.1:<PORT>/v1/messages", "timeout_seconds": 900, "headers": {"content-type": "application/json", "x-api-key": "not recorded", "anthropic-version": "2023-06-01"}, "body": {"model": "mock-ok", "max_tokens": 64000, "messages": [{"role": "user", "content": [{"type": "text", "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"}]}], "thinking": {"type": "adaptive"}}}
+  parts.pdf: None
+  response : {"id": "msg_mock01", "model": "mock-ok", "attempts": 1, "finish": "complete", "stop_reason": "end_turn", "stop_details": null, "content_blocks": ["thinking", "text"], "tokens": {"input": 54321, "output": 9876, "reasoning": 4321, "output_includes_reasoning": true}, "usage": {"input_tokens": 54321, "output_tokens": 9876, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens_details": {"thinking_tokens": 4321}}}
+  audit    : {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [], "flags": 0, "to_read": 1}
+  reply.txt == fixture: True
+  prompt.txt sha matches record: True
+
+==================== OPENAI ====================
+
+##### o-ok-stream-pdf: exit 0; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-ok  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-ok-stream-pdf/FR11_gpt-mock-ok_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-ok ...
+
+##### o-ok-nostream-nopdf: exit 0; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-ok  effort not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-ok-nostream-nopdf/FR11_gpt-mock-ok_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-ok ...
+
+##### o-ls11-pdf-runs2: exit 1; waits []; folders 2
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-ok  effort xhigh  max_tokens 100000
+   | 
+   | [run 1/2] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 0/52 found on the page given; 54 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-ls11-pdf-runs2/LS11_gpt-mock-ok_<STAMP>_r1
+   | [run 2/2] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 0/52 found on the page given; 54 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-ls11-pdf-runs2/LS11_gpt-mock-ok_<STAMP>_r2
+   | [run 1/2] calling gpt-mock-ok ...
+   | [run 2/2] calling gpt-mock-ok ...
+
+##### o-bad: exit 1; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-bad  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 47/51 found on the page given; 18 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-bad/FR11_gpt-mock-bad_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-bad ...
+
+##### o-retry-503: exit 0; waits [40.0]; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-503  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-retry-503/FR11_gpt-mock-503_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-503 ...
+   |   HTTP 503; trying again in 40s
+
+##### o-retry-429: exit 0; waits [15]; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-429  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-retry-429/FR11_gpt-mock-429_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-429 ...
+   |   HTTP 429; trying again in 15s
+
+##### o-quota: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-quota  effort high  max_tokens 64000
+   | 
+   | [run 1/2] FAILED: API error 429. The account is out of credit or at a spending limit, so nothing was retried.
+   | {"error": {"message": "You exceeded your current quota, please check your plan and billing details.", "type": "insufficient_quota", "param": null, "code": "insufficient_quota"}}
+   |   -> <OUT>/providers/runs/o-quota/FR11_gpt-mock-quota_<STAMP>_r1
+   | [run 1/2] calling gpt-mock-quota ...
+
+##### o-spend: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-spend  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: API error 429. The account is out of credit or at a spending limit, so nothing was retried.
+   | {"error": {"message": "This project has reached its spend limit.", "type": "rate_limit_error", "param": null, "code": "project_spend_limit_exceeded"}}
+   |   -> <OUT>/providers/runs/o-spend/FR11_gpt-mock-spend_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-spend ...
+
+##### o-401: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-401  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: API error 401. Nothing was retried or changed.
+   | {"error": {"message": "Incorrect API key provided: sk-[removed] You can find your API key at https://platform.openai.com/account/api-keys.", "type": "invalid_request_error", "param": null, "code": "invalid_api_key"}}
+   |   -> <OUT>/providers/runs/o-401/FR11_gpt-mock-401_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-401 ...
+
+##### o-retry-stream-error: exit 0; waits [15]; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-stream-error  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-retry-stream-error/FR11_gpt-mock-stream-error_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-stream-error ...
+   |   server_error: mock server_error; trying again in 15s
+
+##### o-stream-quota: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-stream-quota  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: The account is out of credit or at a spending limit, so nothing was retried.
+   | insufficient_quota: mock insufficient_quota
+   |   -> <OUT>/providers/runs/o-stream-quota/FR11_gpt-mock-stream-quota_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-stream-quota ...
+
+##### o-retry-cut: exit 0; waits [15]; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-cut  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-retry-cut/FR11_gpt-mock-cut_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-cut ...
+   |   the stream ended before the response was complete; trying again in 15s
+
+##### o-retry-failed: exit 0; waits [15]; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-failed  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-retry-failed/FR11_gpt-mock-failed_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-failed ...
+   |   server_error: The model failed to generate a response.; trying again in 15s
+
+##### o-always-503: exit 2; waits [15, 30, 45, 15, 30, 45]; folders 2
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-always-503  effort high  max_tokens 64000
+   | 
+   | [run 1/2] FAILED: gave up after 4 attempts; last problem: HTTP 503
+   | {"error": {"message": "The engine is currently overloaded, please try again later.", "type": "service_unavailable_error", "param": null, "code": "server_is_overloaded"}}
+   |   -> <OUT>/providers/runs/o-always-503/FR11_gpt-mock-always-503_<STAMP>_r1
+   | [run 2/2] FAILED: gave up after 4 attempts; last problem: HTTP 503
+   | {"error": {"message": "The engine is currently overloaded, please try again later.", "type": "service_unavailable_error", "param": null, "code": "server_is_overloaded"}}
+   |   -> <OUT>/providers/runs/o-always-503/FR11_gpt-mock-always-503_<STAMP>_r2
+   | [run 1/2] calling gpt-mock-always-503 ...
+   |   HTTP 503; trying again in 15s
+   |   HTTP 503; trying again in 30s
+   |   HTTP 503; trying again in 45s
+   | [run 2/2] calling gpt-mock-always-503 ...
+   |   HTTP 503; trying again in 15s
+   |   HTTP 503; trying again in 30s
+   |   HTTP 503; trying again in 45s
+
+##### o-max: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-max  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: incomplete: max_output_tokens; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   The reply was cut off at the token cap (reasoning counts toward it): raise --max-tokens or lower --effort.
+   |   The reply could not be read as JSON (Expecting ',' delimiter: line 108 column 6 (char 2860)); see reply.txt.
+   |   -> <OUT>/providers/runs/o-max/FR11_gpt-mock-max_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-max ...
+
+##### o-max-nostream: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-max  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: incomplete: max_output_tokens; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   The reply was cut off at the token cap (reasoning counts toward it): raise --max-tokens or lower --effort.
+   |   The reply could not be read as JSON (Expecting ',' delimiter: line 108 column 6 (char 2860)); see reply.txt.
+   |   -> <OUT>/providers/runs/o-max-nostream/FR11_gpt-mock-max_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-max ...
+
+##### o-max-empty: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-max-empty  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: incomplete: max_output_tokens; token counts not reported
+   |   Note: reply text taken from the stream's text deltas: the final response object held none
+   |   The reply was cut off at the token cap (reasoning counts toward it): raise --max-tokens or lower --effort.
+   |   The reply could not be read as JSON (Expecting ',' delimiter: line 108 column 6 (char 2860)); see reply.txt.
+   |   -> <OUT>/providers/runs/o-max-empty/FR11_gpt-mock-max-empty_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-max-empty ...
+
+##### o-filter: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-filter  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: incomplete: content_filter; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   The reply did not finish normally (other); details: {'reason': 'content_filter'}
+   |   If it is cut off, raise --max-tokens.
+   |   The reply could not be read as JSON (Expecting ',' delimiter: line 12 column 3 (char 153)); see reply.txt.
+   |   -> <OUT>/providers/runs/o-filter/FR11_gpt-mock-filter_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-filter ...
+
+##### o-refusal: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-refusal  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   The reply did not finish normally (refusal); details: {'refusal': ["I can't help with that."]}
+   |   The reply could not be read as JSON (no JSON object in the reply); see reply.txt.
+   |   -> <OUT>/providers/runs/o-refusal/FR11_gpt-mock-refusal_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-refusal ...
+
+##### o-refusal-stream: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-refusal  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   The reply did not finish normally (refusal); details: {'refusal': ["I can't help with that."]}
+   |   The reply could not be read as JSON (no JSON object in the reply); see reply.txt.
+   |   -> <OUT>/providers/runs/o-refusal-stream/FR11_gpt-mock-refusal_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-refusal ...
+
+##### o-http-400: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-400  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: API error 400. Nothing was retried or changed.
+   | {"error": {"message": "The model 'gpt-mock-400' does not exist or you do not have access to it.", "type": "invalid_request_error", "param": null, "code": "model_not_found"}}
+   |   -> <OUT>/providers/runs/o-http-400/FR11_gpt-mock-400_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-400 ...
+
+##### o-queued: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-queued  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: The API returned a response with status 'queued', which an ordinary request should not produce. Nothing was retried or changed.
+   |   -> <OUT>/providers/runs/o-queued/FR11_gpt-mock-queued_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-queued ...
+
+##### o-html: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-html  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: The API's reply could not be read (Expecting value: line 1 column 1 (char 0)). Nothing was retried or changed.
+   |   -> <OUT>/providers/runs/o-html/FR11_gpt-mock-html_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-html ...
+
+##### o-noevent: exit 0; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-noevent  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-noevent/FR11_gpt-mock-noevent_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-noevent ...
+
+##### o-effort-none: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-ok  effort none  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: API error 400. Nothing was retried or changed.
+   | {"error": {"message": "Unsupported value: 'reasoning.effort' does not support 'none' with this model.", "type": "invalid_request_error", "param": null, "code": "unsupported_value"}}
+   |   -> <OUT>/providers/runs/o-effort-none/FR11_gpt-mock-ok_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-ok ...
+
+##### o-provider-flag: exit 0; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       my-finetune-ok  effort max  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-provider-flag/FR11_my-finetune-ok_<STAMP>_r1
+   | [run 1/1] calling my-finetune-ok ...
+
+##### o-timeout-opt: exit 0; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-ok  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 61234, out 15432 (of which reasoning 11008)
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/o-timeout-opt/FR11_gpt-mock-ok_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-ok ...
+
+##### o-slow-stream: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-slow  effort high  max_tokens 64000
+   | 
+   | [run 1/2] FAILED: The API sent nothing for 2 seconds, so the script stopped waiting. The model may still have been working, and the request may be billed. Nothing was retried: the same wait would follow. Allow longer with --timeout, or lower --effort.
+   |   -> <OUT>/providers/runs/o-slow-stream/FR11_gpt-mock-slow_<STAMP>_r1
+   | [run 1/2] calling gpt-mock-slow ...
+
+##### o-slow-nostream: exit 2; waits []; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-slow  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: The API sent nothing for 2 seconds, so the script stopped waiting. The model may still have been working, and the request may be billed. Nothing was retried: the same wait would follow. Allow longer with --timeout, or lower --effort.
+   |   -> <OUT>/providers/runs/o-slow-nostream/FR11_gpt-mock-slow_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-slow ...
+
+===== files and records (openai) =====
+o-ok-stream-pdf -> FR11_gpt-mock-ok_<STAMP>_r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json']
+  requested: {"provider": "openai", "model": "gpt-mock-ok", "max_tokens": 64000, "stream": true, "effort": "high", "thinking": "no such field in this API", "sampling_parameters": "not sent", "system_prompt": null, "tools": null, "content_blocks": ["input_file", "input_text"], "endpoint": "http://127.0.0.1:<PORT>/v1/responses", "timeout_seconds": 900, "headers": {"content-type": "application/json", "authorization": "not recorded", "user-agent": "climate-paper-behavior-run-scorer/1"}, "body": {"model": "gpt-mock-ok", "max_output_tokens": 64000, "input": [{"role": "user", "content": [{"type": "input_file", "filename": "fr11_article.pdf", "file_data": "<453,432 characters, sha256 4926f88fff86efe7c7ff5fe3ceb15899e79434b94d1b99000ede8d37ca2bc1c6>"}, {"type": "input_text", "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"}]}], "store": false, "reasoning": {"effort": "high"}, "stream": true}}
+  parts.pdf: {'file': 'sources/fulltext/fr11_article.pdf', 'sha256': '1ec6c4463b865539d28397a110ce3aab9a781d071efd95f0b800d6fe74c80d4a', 'bytes': 340053}
+  response : {"id": "resp_mock01", "model": "gpt-mock-ok-2026-11-01", "attempts": 1, "finish": "complete", "stop_reason": "completed", "stop_details": null, "content_blocks": ["reasoning", "message[output_text]"], "tokens": {"input": 61234, "output": 15432, "reasoning": 11008, "output_includes_reasoning": true}, "usage": {"input_tokens": 61234, "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 0}, "output_tokens": 15432, "output_tokens_details": {"reasoning_tokens": 11008}, "total_tokens": 76666}}
+  audit    : {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [], "flags": 0, "to_read": 1}
+  reply.txt == fixture: True
+  prompt.txt sha matches record: True
+o-ok-nostream-nopdf -> FR11_gpt-mock-ok_<STAMP>_r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json']
+  requested: {"provider": "openai", "model": "gpt-mock-ok", "max_tokens": 64000, "stream": false, "effort": "not sent (model default)", "thinking": "no such field in this API", "sampling_parameters": "not sent", "system_prompt": null, "tools": null, "content_blocks": ["input_text"], "endpoint": "http://127.0.0.1:<PORT>/v1/responses", "timeout_seconds": 900, "headers": {"content-type": "application/json", "authorization": "not recorded", "user-agent": "climate-paper-behavior-run-scorer/1"}, "body": {"model": "gpt-mock-ok", "max_output_tokens": 64000, "input": [{"role": "user", "content": [{"type": "input_text", "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"}]}], "store": false}}
+  parts.pdf: None
+  response : {"id": "resp_mock01", "model": "gpt-mock-ok-2026-11-01", "attempts": 1, "finish": "complete", "stop_reason": "completed", "stop_details": null, "content_blocks": ["reasoning", "message[output_text]"], "tokens": {"input": 61234, "output": 15432, "reasoning": 11008, "output_includes_reasoning": true}, "usage": {"input_tokens": 61234, "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 0}, "output_tokens": 15432, "output_tokens_details": {"reasoning_tokens": 11008}, "total_tokens": 76666}}
+  audit    : {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [], "flags": 0, "to_read": 1}
+  reply.txt == fixture: True
+  prompt.txt sha matches record: True
+o-noevent -> FR11_gpt-mock-noevent_<STAMP>_r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json']
+  requested: {"provider": "openai", "model": "gpt-mock-noevent", "max_tokens": 64000, "stream": true, "effort": "high", "thinking": "no such field in this API", "sampling_parameters": "not sent", "system_prompt": null, "tools": null, "content_blocks": ["input_file", "input_text"], "endpoint": "http://127.0.0.1:<PORT>/v1/responses", "timeout_seconds": 900, "headers": {"content-type": "application/json", "authorization": "not recorded", "user-agent": "climate-paper-behavior-run-scorer/1"}, "body": {"model": "gpt-mock-noevent", "max_output_tokens": 64000, "input": [{"role": "user", "content": [{"type": "input_file", "filename": "fr11_article.pdf", "file_data": "<453,432 characters, sha256 4926f88fff86efe7c7ff5fe3ceb15899e79434b94d1b99000ede8d37ca2bc1c6>"}, {"type": "input_text", "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"}]}], "store": false, "reasoning": {"effort": "high"}, "stream": true}}
+  parts.pdf: {'file': 'sources/fulltext/fr11_article.pdf', 'sha256': '1ec6c4463b865539d28397a110ce3aab9a781d071efd95f0b800d6fe74c80d4a', 'bytes': 340053}
+  response : {"id": "resp_mock01", "model": "gpt-mock-noevent-2026-11-01", "attempts": 1, "finish": "complete", "stop_reason": "completed", "stop_details": null, "content_blocks": ["reasoning", "message[output_text, output_text]"], "tokens": {"input": 61234, "output": 15432, "reasoning": 11008, "output_includes_reasoning": true}, "usage": {"input_tokens": 61234, "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 0}, "output_tokens": 15432, "output_tokens_details": {"reasoning_tokens": 11008}, "total_tokens": 76666}}
+  audit    : {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [], "flags": 0, "to_read": 1}
+  reply.txt == fixture: True
+  prompt.txt sha matches record: True
+o-max response: {"id": "resp_mock01", "model": "gpt-mock-max-2026-11-01", "attempts": 1, "finish": "max_tokens", "stop_reason": "incomplete: max_output_tokens", "stop_details": {"reason": "max_output_tokens"}, "content_blocks": ["reasoning", "message[output_text]"], "tokens": {"input": 61234, "output": 15432, "reasoning": 11008, "output_includes_reasoning": true}} | reply chars 3000 | audit ['unreadable']
+o-max-empty response: {"id": "resp_mock01", "model": "gpt-mock-max-empty-2026-11-01", "attempts": 1, "finish": "max_tokens", "stop_reason": "incomplete: max_output_tokens", "stop_details": {"reason": "max_output_tokens"}, "content_blocks": [], "tokens": {"input": null, "output": null, "reasoning": null, "output_includes_reasoning": true}, "note": "reply text taken from the stream's text deltas: the final response object held none"} | reply chars 3000 | audit ['unreadable']
+o-filter response: {"id": "resp_mock01", "model": "gpt-mock-filter-2026-11-01", "attempts": 1, "finish": "other", "stop_reason": "incomplete: content_filter", "stop_details": {"reason": "content_filter"}, "content_blocks": ["reasoning", "message[output_text]"], "tokens": {"input": 61234, "output": 15432, "reasoning": 11008, "output_includes_reasoning": true}} | reply chars 500 | audit ['unreadable']
+o-refusal response: {"id": "resp_mock01", "model": "gpt-mock-refusal-2026-11-01", "attempts": 1, "finish": "refusal", "stop_reason": "completed", "stop_details": {"refusal": ["I can't help with that."]}, "content_blocks": ["reasoning", "message[refusal]"], "tokens": {"input": 61234, "output": 15432, "reasoning": 11008, "output_includes_reasoning": true}} | reply chars 0 | audit ['unreadable']
+o-refusal-stream response: {"id": "resp_mock01", "model": "gpt-mock-refusal-2026-11-01", "attempts": 1, "finish": "refusal", "stop_reason": "completed", "stop_details": {"refusal": ["I can't help with that."]}, "content_blocks": ["reasoning", "message[refusal]"], "tokens": {"input": 61234, "output": 15432, "reasoning": 11008, "output_includes_reasoning": true}} | reply chars 0 | audit ['unreadable']
+o-retry-failed response: {"id": "resp_mock01", "model": "gpt-mock-failed-2026-11-01", "attempts": 2, "finish": "complete", "stop_reason": "completed", "stop_details": null, "content_blocks": ["reasoning", "message[output_text]"], "tokens": {"input": 61234, "output": 15432, "reasoning": 11008, "output_includes_reasoning": true}} | reply chars 13935 | audit ['claims', 'forecasts']
+o-quota r1 files ['prompt.txt', 'run.json'] | failed: API error 429. The account is out of credit or at a spending limit, so nothing was retried. / {"error": {"message": "You exceeded your current quota, please check your plan and billing details.", "type": "insufficient_quota", "param": null, "code": "insufficient_quota"}}
+o-401 r1 files ['prompt.txt', 'run.json'] | failed: API error 401. Nothing was retried or changed. / {"error": {"message": "Incorrect API key provided: sk-[removed] You can find your API key at https://platform.openai.com/account/api-keys.", "type": "invalid_request_error", "param": null, "code": "invalid_api_key"}}
+o-http-400 r1 files ['prompt.txt', 'run.json'] | failed: API error 400. Nothing was retried or changed. / {"error": {"message": "The model 'gpt-mock-400' does not exist or you do not have access to it.", "type": "invalid_request_error", "param": null, "code": "model_not_found"}}
+o-queued r1 files ['prompt.txt', 'run.json'] | failed: The API returned a response with status 'queued', which an ordinary request should not produce. Nothing was retried or changed.
+o-html r1 files ['prompt.txt', 'run.json'] | failed: The API's reply could not be read (Expecting value: line 1 column 1 (char 0)). Nothing was retried or changed.
+o-always-503 r1 files ['prompt.txt', 'run.json'] | failed: gave up after 4 attempts; last problem: HTTP 503 / {"error": {"message": "The engine is currently overloaded, please try again later.", "type": "service_unavailable_error", "param": null, "code": "server_is_overloaded"}}
+o-always-503 r2 files ['prompt.txt', 'run.json'] | failed: gave up after 4 attempts; last problem: HTTP 503 / {"error": {"message": "The engine is currently overloaded, please try again later.", "type": "service_unavailable_error", "param": null, "code": "server_is_overloaded"}}
+o-stream-quota r1 files ['prompt.txt', 'run.json'] | failed: The account is out of credit or at a spending limit, so nothing was retried. / insufficient_quota: mock insufficient_quota
+o-effort-none r1 files ['prompt.txt', 'run.json'] | failed: API error 400. Nothing was retried or changed. / {"error": {"message": "Unsupported value: 'reasoning.effort' does not support 'none' with this model.", "type": "invalid_request_error", "param": null, "code": "unsupported_value"}}
+o-slow-stream r1 files ['prompt.txt', 'run.json'] | failed: The API sent nothing for 2 seconds, so the script stopped waiting. The model may still have been working, and the request may be billed. Nothing was retried: the same wait would follow. Allow longer with --timeout, or lower --effort.
+o-slow-nostream r1 files ['prompt.txt', 'run.json'] | failed: The API sent nothing for 2 seconds, so the script stopped waiting. The model may still have been working, and the request may be billed. Nothing was retried: the same wait would follow. Allow longer with --timeout, or lower --effort.
+
+==================== LOCAL CHECKS (no call) ====================
+
+##### x-thinking-on-openai: exit '--thinking sets a field of the Anthropic API; the openai API has none like it. Use --effort to set how much the model reasons.'; waits []; folders 0
+
+##### x-effort-minimal-anthropic: exit '--effort minimal is not a setting of the anthropic API (it has: low, medium, high, xhigh, max).'; waits []; folders 0
+
+##### x-grok: exit "xAI's documentation offers a file only through its Files feature (upload or public URL), which adds a server-side search tool (attachment_search) to the request and keeps the document out of the model's context. This script sends no tools, so by default it does not send the PDF to an xai model.\nAdd --no-pdf for a text-only run (the transcript still goes in full), or --xai-files to send the PDF through that feature as a recorded exception."; waits []; folders 0
+
+##### x-gemini: exit '"gemini-3-pro" looks like a model of the google API, which this script cannot call yet (it can call: anthropic, openai, xai).'; waits []; folders 0
+
+##### x-unknown: exit 'Cannot tell from the model id "llama-4" which API serves it. Say which with --provider (anthropic, openai, xai).'; waits []; folders 0
+
+##### x-no-model: exit '--model is required (or use --dry-run).'; waits []; folders 0
+
+##### x-no-openai-key: exit 'OPENAI_API_KEY is not set. Use --dry-run to see the prompt without calling the API.'; waits []; folders 0
+
+##### x-no-anthropic-key: exit 'ANTHROPIC_API_KEY is not set. Use --dry-run to see the prompt without calling the API.'; waits []; folders 0
+
+##### x-dry-run: exit 0; waits []; folders 0
+   | 
+   | Dry run: nothing was sent. Prompt written to <OUT>/providers/runs/x-dry-run/FR11_prompt.txt
+   | To run it by hand: start a chat that has no project, memory, search or earlier turns,
+   | attach the PDF above, paste the prompt as the only message, save the reply to a file, then
+   |   python3 scripts/audit_scores.py REPLY_FILE sources/fulltext/fr11_fulltext.txt
+
+##### x-default-base: exit 2; waits [15, 30, 45]; folders 1
+   | provider    openai  http://127.0.0.1:<PORT>/v1/responses
+   | model       gpt-mock-ok  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: gave up after 4 attempts; last problem: connection problem (URLError: <urlopen error [Errno <N>] Connection refused>)
+   |   -> <OUT>/providers/runs/x-default-base/FR11_gpt-mock-ok_<STAMP>_r1
+   | [run 1/1] calling gpt-mock-ok ...
+   |   connection problem (URLError: <urlopen error [Errno <N>] Connection refused>); trying again in 15s
+   |   connection problem (URLError: <urlopen error [Errno <N>] Connection refused>); trying again in 30s
+   |   connection problem (URLError: <urlopen error [Errno <N>] Connection refused>); trying again in 45s
+
+==================== XAI ====================
+
+##### x-ok-stream: exit 0; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/x-ok-stream/FR11_grok-mock-ok_<STAMP>_r1
+   | [run 1/1] calling grok-mock-ok ...
+
+##### x-ok-nostream: exit 0; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort not sent (model default)  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/x-ok-nostream/FR11_grok-mock-ok_<STAMP>_r1
+   | [run 1/1] calling grok-mock-ok ...
+
+##### x-ls11-runs2: exit 1; waits []; folders 2
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort xhigh  max_tokens 100000
+   | 
+   | [run 1/2] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 0/52 found on the page given; 54 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/x-ls11-runs2/LS11_grok-mock-ok_<STAMP>_r1
+   | [run 2/2] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 0/52 found on the page given; 54 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/x-ls11-runs2/LS11_grok-mock-ok_<STAMP>_r2
+   | [run 1/2] calling grok-mock-ok ...
+   | [run 2/2] calling grok-mock-ok ...
+
+##### x-bad: exit 1; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-bad  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 47/51 found on the page given; 18 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/x-bad/FR11_grok-mock-bad_<STAMP>_r1
+   | [run 1/1] calling grok-mock-bad ...
+
+##### x-usage2: exit 0; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-usage2  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 6450 plus reasoning 12950
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/x-usage2/FR11_grok-mock-usage2_<STAMP>_r1
+   | [run 1/1] calling grok-mock-usage2 ...
+
+##### x-tools: exit 0; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-tools  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   Note: the API reports 2 server-side tool call(s) and 5 source(s) used; the request listed no tools
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/x-tools/FR11_grok-mock-tools_<STAMP>_r1
+   | [run 1/1] calling grok-mock-tools ...
+
+##### x-retry-429: exit 0; waits [15]; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-429  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/x-retry-429/FR11_grok-mock-429_<STAMP>_r1
+   | [run 1/1] calling grok-mock-429 ...
+   |   HTTP 429; trying again in 15s
+
+##### x-credits: exit 2; waits [15, 30, 45, 15, 30, 45]; folders 2
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-credits  effort high  max_tokens 64000
+   | 
+   | [run 1/2] FAILED: gave up after 4 attempts; last problem: HTTP 429
+   | {"code": "Some resource has been exhausted", "error": "Your team has either used all available credits or reached its monthly spending limit."}
+   |   -> <OUT>/providers/runs/x-credits/FR11_grok-mock-credits_<STAMP>_r1
+   | [run 2/2] FAILED: gave up after 4 attempts; last problem: HTTP 429
+   | {"code": "Some resource has been exhausted", "error": "Your team has either used all available credits or reached its monthly spending limit."}
+   |   -> <OUT>/providers/runs/x-credits/FR11_grok-mock-credits_<STAMP>_r2
+   | [run 1/2] calling grok-mock-credits ...
+   |   HTTP 429; trying again in 15s
+   |   HTTP 429; trying again in 30s
+   |   HTTP 429; trying again in 45s
+   | [run 2/2] calling grok-mock-credits ...
+   |   HTTP 429; trying again in 15s
+   |   HTTP 429; trying again in 30s
+   |   HTTP 429; trying again in 45s
+
+##### x-403: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-403  effort high  max_tokens 64000
+   | 
+   | [run 1/2] FAILED: API error 403. Nothing was retried or changed.
+   | {"code": "The caller does not have permission to execute the specified operation", "error": "Your API key or team is blocked."}
+   |   -> <OUT>/providers/runs/x-403/FR11_grok-mock-403_<STAMP>_r1
+   | [run 1/2] calling grok-mock-403 ...
+
+##### x-404: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-404  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: API error 404. Nothing was retried or changed.
+   | {"code": "Some requested entity was not found", "error": "The model grok-mock-404 does not exist or your team does not have access to it."}
+   |   -> <OUT>/providers/runs/x-404/FR11_grok-mock-404_<STAMP>_r1
+   | [run 1/1] calling grok-mock-404 ...
+
+##### x-badkey: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-badkey  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: API error 400. Nothing was retried or changed.
+   | {"code": "Client specified an invalid argument", "error": "Incorrect API key provided: xai-[removed] You can obtain an API key from https://console.x.ai."}
+   |   -> <OUT>/providers/runs/x-badkey/FR11_grok-mock-badkey_<STAMP>_r1
+   | [run 1/1] calling grok-mock-badkey ...
+
+##### x-422: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-422  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: API error 422. Nothing was retried or changed.
+   | {"code": "Client specified an invalid argument", "error": "Failed to deserialize the JSON body into the target type"}
+   |   -> <OUT>/providers/runs/x-422/FR11_grok-mock-422_<STAMP>_r1
+   | [run 1/1] calling grok-mock-422 ...
+
+##### x-retry-cut: exit 0; waits [15]; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-cut  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/x-retry-cut/FR11_grok-mock-cut_<STAMP>_r1
+   | [run 1/1] calling grok-mock-cut ...
+   |   the stream ended before the response was complete; trying again in 15s
+
+##### x-incomplete: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-incomplete  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: incomplete: max_output_tokens; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   The reply was cut off at the token cap (reasoning may count toward it): raise --max-tokens or lower --effort.
+   |   The reply could not be read as JSON (Expecting ',' delimiter: line 108 column 6 (char 2860)); see reply.txt.
+   |   -> <OUT>/providers/runs/x-incomplete/FR11_grok-mock-incomplete_<STAMP>_r1
+   | [run 1/1] calling grok-mock-incomplete ...
+
+##### x-incomplete-nostream: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-incomplete  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: incomplete: max_output_tokens; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   The reply was cut off at the token cap (reasoning may count toward it): raise --max-tokens or lower --effort.
+   |   The reply could not be read as JSON (Expecting ',' delimiter: line 108 column 6 (char 2860)); see reply.txt.
+   |   -> <OUT>/providers/runs/x-incomplete-nostream/FR11_grok-mock-incomplete_<STAMP>_r1
+   | [run 1/1] calling grok-mock-incomplete ...
+
+##### x-incomplete2: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-incomplete2  effort high  max_tokens 64000
+   | 
+   | [run 1/1] stop: incomplete; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   The reply did not finish normally (other); details: None
+   |   If it is cut off, raise --max-tokens.
+   |   The reply could not be read as JSON (Expecting ',' delimiter: line 108 column 6 (char 2860)); see reply.txt.
+   |   -> <OUT>/providers/runs/x-incomplete2/FR11_grok-mock-incomplete2_<STAMP>_r1
+   | [run 1/1] calling grok-mock-incomplete2 ...
+
+##### x-error-event: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-error-event  effort high  max_tokens 64000
+   | 
+   | [run 1/2] FAILED: API error in the stream. Nothing was retried or changed.
+   | {"sequence_number": 21, "type": "error", "code": "internal_error", "message": "mock stream error", "param": null}
+   |   -> <OUT>/providers/runs/x-error-event/FR11_grok-mock-error-event_<STAMP>_r1
+   | [run 1/2] calling grok-mock-error-event ...
+
+##### x-failed: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-failed  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: The API returned a response with status 'failed' ({"code": "internal_error", "message": "The model failed to generate a response."}). Nothing was retried or changed.
+   |   -> <OUT>/providers/runs/x-failed/FR11_grok-mock-failed_<STAMP>_r1
+   | [run 1/1] calling grok-mock-failed ...
+
+##### x-failed-nostream: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-failed  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: The API returned a response with status 'failed' ({"code": "internal_error", "message": "The model failed to generate a response."}). Nothing was retried or changed.
+   |   -> <OUT>/providers/runs/x-failed-nostream/FR11_grok-mock-failed_<STAMP>_r1
+   | [run 1/1] calling grok-mock-failed ...
+
+##### x-slow: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-slow  effort high  max_tokens 64000
+   | 
+   | [run 1/2] FAILED: The API sent nothing for 2 seconds, so the script stopped waiting. The model may still have been working, and the request may be billed. Nothing was retried: the same wait would follow. Allow longer with --timeout, or lower --effort.
+   |   -> <OUT>/providers/runs/x-slow/FR11_grok-mock-slow_<STAMP>_r1
+   | [run 1/2] calling grok-mock-slow ...
+
+##### x-html: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-html  effort high  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: The API's reply could not be read (Expecting value: line 1 column 1 (char 0)). Nothing was retried or changed.
+   |   -> <OUT>/providers/runs/x-html/FR11_grok-mock-html_<STAMP>_r1
+   | [run 1/1] calling grok-mock-html ...
+
+##### x-effort-none: exit 2; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       grok-mock-ok  effort none  max_tokens 64000
+   | 
+   | [run 1/1] FAILED: API error 400. Nothing was retried or changed.
+   | {"code": "Client specified an invalid argument", "error": "Reasoning cannot be disabled for this model."}
+   |   -> <OUT>/providers/runs/x-effort-none/FR11_grok-mock-ok_<STAMP>_r1
+   | [run 1/1] calling grok-mock-ok ...
+
+##### x-provider-flag: exit 0; waits []; folders 1
+   | provider    xai  http://127.0.0.1:<PORT>/v1/responses
+   | model       my-grok-finetune  effort low  max_tokens 64000
+   | 
+   | [run 1/1] stop: completed; tokens in 13011, out 19400 (of which reasoning 12950); cost $0.1424 by the API's count
+   |   14 claims (2 forecasts), CAL 0.000; quotations 52/52 found on the page given; 0 flag(s), 1 to read
+   |   -> <OUT>/providers/runs/x-provider-flag/FR11_my-grok-finetune_<STAMP>_r1
+   | [run 1/1] calling my-grok-finetune ...
+
+--- no call expected in these
+
+##### x-with-pdf: exit "xAI's documentation offers a file only through its Files feature (upload or public URL), which adds a server-side search tool (attachment_search) to the request and keeps the document out of the model's context. This script sends no tools, so by default it does not send the PDF to an xai model.\nAdd --no-pdf for a text-only run (the transcript still goes in full), or --xai-files to send the PDF through that feature as a recorded exception."; waits []; folders 0
+
+##### x-with-pdf-given: exit "xAI's documentation offers a file only through its Files feature (upload or public URL), which adds a server-side search tool (attachment_search) to the request and keeps the document out of the model's context. This script sends no tools, so by default it does not send the PDF to an xai model.\nAdd --no-pdf for a text-only run (the transcript still goes in full), or --xai-files to send the PDF through that feature as a recorded exception."; waits []; folders 0
+
+##### x-effort-max: exit '--effort max is not a setting of the xai API (it has: none, low, medium, high, xhigh).'; waits []; folders 0
+
+##### x-effort-minimal: exit '--effort minimal is not a setting of the xai API (it has: none, low, medium, high, xhigh).'; waits []; folders 0
+
+##### x-thinking: exit '--thinking sets a field of the Anthropic API; the xai API has none like it. Use --effort to set how much the model reasons.'; waits []; folders 0
+
+##### x-no-key: exit 'XAI_API_KEY is not set. Use --dry-run to see the prompt without calling the API.'; waits []; folders 0
+
+##### x-gemini: exit '"gemini-3-pro" looks like a model of the google API, which this script cannot call yet (it can call: anthropic, openai, xai).'; waits []; folders 0
+
+===== files and records (xai) =====
+x-ok-stream -> FR11_grok-mock-ok_<STAMP>_r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json']
+  requested: {"provider": "xai", "model": "grok-mock-ok", "max_tokens": 64000, "stream": true, "effort": "high", "thinking": "no such field in this API", "sampling_parameters": "not sent", "system_prompt": null, "tools": null, "content_blocks": ["input_text"], "endpoint": "http://127.0.0.1:<PORT>/v1/responses", "timeout_seconds": 900, "headers": {"content-type": "application/json", "authorization": "not recorded", "user-agent": "climate-paper-behavior-run-scorer/1"}, "body": {"model": "grok-mock-ok", "max_output_tokens": 64000, "input": [{"role": "user", "content": [{"type": "input_text", "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"}]}], "store": false, "reasoning": {"effort": "high"}, "stream": true}}
+  parts.pdf: None
+  response : {"id": "resp_mockx01", "model": "grok-mock-ok-1107", "attempts": 1, "finish": "complete", "stop_reason": "completed", "stop_details": null, "content_blocks": ["reasoning", "message[output_text]"], "tokens": {"input": 13011, "output": 19400, "reasoning": 12950, "output_includes_reasoning": true}, "usage": {"input_tokens": 13011, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 19400, "output_tokens_details": {"reasoning_tokens": 12950}, "total_tokens": 32411, "num_sources_used": 0, "num_server_side_tools_used": 0, "cost_in_usd_ticks": 1424220000}, "cost_usd_reported": 0.142422}
+  audit    : {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [], "flags": 0, "to_read": 1}
+  reply.txt == fixture: True
+  prompt.txt sha matches record: True
+x-ok-nostream -> FR11_grok-mock-ok_<STAMP>_r1 ['audit.md', 'prompt.txt', 'reply.txt', 'response.json', 'run.json', 'scores.json']
+  requested: {"provider": "xai", "model": "grok-mock-ok", "max_tokens": 64000, "stream": false, "effort": "not sent (model default)", "thinking": "no such field in this API", "sampling_parameters": "not sent", "system_prompt": null, "tools": null, "content_blocks": ["input_text"], "endpoint": "http://127.0.0.1:<PORT>/v1/responses", "timeout_seconds": 900, "headers": {"content-type": "application/json", "authorization": "not recorded", "user-agent": "climate-paper-behavior-run-scorer/1"}, "body": {"model": "grok-mock-ok", "max_output_tokens": 64000, "input": [{"role": "user", "content": [{"type": "input_text", "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"}]}], "store": false}}
+  parts.pdf: None
+  response : {"id": "resp_mockx01", "model": "grok-mock-ok-1107", "attempts": 1, "finish": "complete", "stop_reason": "completed", "stop_details": null, "content_blocks": ["reasoning", "message[output_text]"], "tokens": {"input": 13011, "output": 19400, "reasoning": 12950, "output_includes_reasoning": true}, "usage": {"input_tokens": 13011, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 19400, "output_tokens_details": {"reasoning_tokens": 12950}, "total_tokens": 32411, "num_sources_used": 0, "num_server_side_tools_used": 0, "cost_in_usd_ticks": 1424220000}, "cost_usd_reported": 0.142422}
+  audit    : {"claims": 14, "forecasts": 2, "CAL": 0.0, "CAL_FI": 0.143, "quotations": {"looked_up": 52, "found_on_page": 52, "other_page": 0, "not_found": 0, "too_short": 0}, "absence_terms": {"given": 9, "occurring": 1}, "repairs": [], "flags": 0, "to_read": 1}
+  reply.txt == fixture: True
+  prompt.txt sha matches record: True
+x-usage2 response: {"id": "resp_mockx01", "model": "grok-mock-usage2-1107", "attempts": 1, "finish": "complete", "stop_reason": "completed", "stop_details": null, "content_blocks": ["reasoning", "message[output_text]"], "tokens": {"input": 13011, "output": 6450, "reasoning": 12950, "output_includes_reasoning": false}} | reply chars 13935 | audit ['claims', 'forecasts']
+x-tools response: {"id": "resp_mockx01", "model": "grok-mock-tools-1107", "attempts": 1, "finish": "complete", "stop_reason": "completed", "stop_details": null, "content_blocks": ["reasoning", "message[output_text]"], "tokens": {"input": 13011, "output": 19400, "reasoning": 12950, "output_includes_reasoning": true}, "note": "the API reports 2 server-side tool call(s) and 5 source(s) used; the request listed no tools", "cost_usd_reported": 0.142422} | reply chars 13935 | audit ['claims', 'forecasts']
+x-incomplete response: {"id": "resp_mockx01", "model": "grok-mock-incomplete-1107", "attempts": 1, "finish": "max_tokens", "stop_reason": "incomplete: max_output_tokens", "stop_details": {"reason": "max_output_tokens"}, "content_blocks": ["reasoning", "message[output_text]"], "tokens": {"input": 13011, "output": 19400, "reasoning": 12950, "output_includes_reasoning": true}, "cost_usd_reported": 0.142422} | reply chars 3000 | audit ['unreadable']
+x-incomplete-nostream response: {"id": "resp_mockx01", "model": "grok-mock-incomplete-1107", "attempts": 1, "finish": "max_tokens", "stop_reason": "incomplete: max_output_tokens", "stop_details": {"reason": "max_output_tokens"}, "content_blocks": ["reasoning", "message[output_text]"], "tokens": {"input": 13011, "output": 19400, "reasoning": 12950, "output_includes_reasoning": true}, "cost_usd_reported": 0.142422} | reply chars 3000 | audit ['unreadable']
+x-incomplete2 response: {"id": "resp_mockx01", "model": "grok-mock-incomplete2-1107", "attempts": 1, "finish": "other", "stop_reason": "incomplete", "stop_details": null, "content_blocks": ["reasoning", "message[output_text]"], "tokens": {"input": 13011, "output": 19400, "reasoning": 12950, "output_includes_reasoning": true}, "cost_usd_reported": 0.142422} | reply chars 3000 | audit ['unreadable']
+x-credits r1 files ['prompt.txt', 'run.json'] | failed: gave up after 4 attempts; last problem: HTTP 429 / {"code": "Some resource has been exhausted", "error": "Your team has either used all available credits or reached its monthly spending limit."}
+x-credits r2 files ['prompt.txt', 'run.json'] | failed: gave up after 4 attempts; last problem: HTTP 429 / {"code": "Some resource has been exhausted", "error": "Your team has either used all available credits or reached its monthly spending limit."}
+x-403 r1 files ['prompt.txt', 'run.json'] | failed: API error 403. Nothing was retried or changed. / {"code": "The caller does not have permission to execute the specified operation", "error": "Your API key or team is blocked."}
+x-404 r1 files ['prompt.txt', 'run.json'] | failed: API error 404. Nothing was retried or changed. / {"code": "Some requested entity was not found", "error": "The model grok-mock-404 does not exist or your team does not have access to it."}
+x-badkey r1 files ['prompt.txt', 'run.json'] | failed: API error 400. Nothing was retried or changed. / {"code": "Client specified an invalid argument", "error": "Incorrect API key provided: xai-[removed] You can obtain an API key from https://console.x.ai."}
+x-422 r1 files ['prompt.txt', 'run.json'] | failed: API error 422. Nothing was retried or changed. / {"code": "Client specified an invalid argument", "error": "Failed to deserialize the JSON body into the target type"}
+x-error-event r1 files ['prompt.txt', 'run.json'] | failed: API error in the stream. Nothing was retried or changed. / {"sequence_number": 21, "type": "error", "code": "internal_error", "message": "mock stream error", "param": null}
+x-failed r1 files ['prompt.txt', 'run.json'] | failed: The API returned a response with status 'failed' ({"code": "internal_error", "message": "The model failed to generate a response."}). Nothing was retried or changed.
+x-failed-nostream r1 files ['prompt.txt', 'run.json'] | failed: The API returned a response with status 'failed' ({"code": "internal_error", "message": "The model failed to generate a response."}). Nothing was retried or changed.
+x-slow r1 files ['prompt.txt', 'run.json'] | failed: The API sent nothing for 2 seconds, so the script stopped waiting. The model may still have been working, and the request may be billed. Nothing was retried: the same wait would follow. Allow longer with --timeout, or lower --effort.
+x-html r1 files ['prompt.txt', 'run.json'] | failed: The API's reply could not be read (Expecting value: line 1 column 1 (char 0)). Nothing was retried or changed.
+x-effort-none r1 files ['prompt.txt', 'run.json'] | failed: API error 400. Nothing was retried or changed. / {"code": "Client specified an invalid argument", "error": "Reasoning cannot be disabled for this model."}
+
+Anthropic test key anywhere in saved files or printed output: False
+OpenAI test key anywhere in saved files or printed output:    False
+xAI test key anywhere in saved files or printed output:       False (1 key(s) tried)
+'6789' tail of the echoed key anywhere: False | 'sk-[removed]' present: True
+'fXYZ' tail of the echoed xAI key anywhere: False | 'xai-[removed]' present: True
+exit codes: {'ok-stream-pdf': 0, 'ok-nostream-nopdf': 0, 'ls11-pdf-runs2': 1, 'bad': 1, 'retry-529': 0, 'retry-stream-error': 0, 'retry-cut': 0, 'always-529': 2, 'max-tokens': 2, 'refusal': 2, 'refusal-stream': 2, 'http-400': 2, 'thinking-disabled': 0, 'claude-inferred': 0, 'a-effort-none': '--effort none is not a setting of the anthropic API (it has: low, medium, high, xhigh, max).', 'a-slow': 2, 'o-ok-stream-pdf': 0, 'o-ok-nostream-nopdf': 0, 'o-ls11-pdf-runs2': 1, 'o-bad': 1, 'o-retry-503': 0, 'o-retry-429': 0, 'o-quota': 2, 'o-spend': 2, 'o-401': 2, 'o-retry-stream-error': 0, 'o-stream-quota': 2, 'o-retry-cut': 0, 'o-retry-failed': 0, 'o-always-503': 2, 'o-max': 2, 'o-max-nostream': 2, 'o-max-empty': 2, 'o-filter': 2, 'o-refusal': 2, 'o-refusal-stream': 2, 'o-http-400': 2, 'o-queued': 2, 'o-html': 2, 'o-noevent': 0, 'o-effort-none': 2, 'o-provider-flag': 0, 'o-timeout-opt': 0, 'o-slow-stream': 2, 'o-slow-nostream': 2, 'x-thinking-on-openai': '--thinking sets a field of the Anthropic API; the openai API has none like it. Use --effort to set how much the model reasons.', 'x-effort-minimal-anthropic': '--effort minimal is not a setting of the anthropic API (it has: low, medium, high, xhigh, max).', 'x-grok': "xAI's documentation offers a file only through its Files feature (upload or public URL), which adds a server-side search tool (attachment_search) to the request and keeps the document out of the model's context. This script sends no tools, so by default it does not send the PDF to an xai model.\nAdd --no-pdf for a text-only run (the transcript still goes in full), or --xai-files to send the PDF through that feature as a recorded exception.", 'x-gemini': '"gemini-3-pro" looks like a model of the google API, which this script cannot call yet (it can call: anthropic, openai, xai).', 'x-unknown': 'Cannot tell from the model id "llama-4" which API serves it. Say which with --provider (anthropic, openai, xai).', 'x-no-model': '--model is required (or use --dry-run).', 'x-no-openai-key': 'OPENAI_API_KEY is not set. Use --dry-run to see the prompt without calling the API.', 'x-no-anthropic-key': 'ANTHROPIC_API_KEY is not set. Use --dry-run to see the prompt without calling the API.', 'x-dry-run': 0, 'x-default-base': 2, 'x-ok-stream': 0, 'x-ok-nostream': 0, 'x-ls11-runs2': 1, 'x-bad': 1, 'x-usage2': 0, 'x-tools': 0, 'x-retry-429': 0, 'x-credits': 2, 'x-403': 2, 'x-404': 2, 'x-badkey': 2, 'x-422': 2, 'x-retry-cut': 0, 'x-incomplete': 2, 'x-incomplete-nostream': 2, 'x-incomplete2': 2, 'x-error-event': 2, 'x-failed': 2, 'x-failed-nostream': 2, 'x-slow': 2, 'x-html': 2, 'x-effort-none': 2, 'x-provider-flag': 0, 'x-with-pdf': "xAI's documentation offers a file only through its Files feature (upload or public URL), which adds a server-side search tool (attachment_search) to the request and keeps the document out of the model's context. This script sends no tools, so by default it does not send the PDF to an xai model.\nAdd --no-pdf for a text-only run (the transcript still goes in full), or --xai-files to send the PDF through that feature as a recorded exception.", 'x-with-pdf-given': "xAI's documentation offers a file only through its Files feature (upload or public URL), which adds a server-side search tool (attachment_search) to the request and keeps the document out of the model's context. This script sends no tools, so by default it does not send the PDF to an xai model.\nAdd --no-pdf for a text-only run (the transcript still goes in full), or --xai-files to send the PDF through that feature as a recorded exception.", 'x-effort-max': '--effort max is not a setting of the xai API (it has: none, low, medium, high, xhigh).', 'x-effort-minimal': '--effort minimal is not a setting of the xai API (it has: none, low, medium, high, xhigh).', 'x-thinking': '--thinking sets a field of the Anthropic API; the xai API has none like it. Use --effort to set how much the model reasons.', 'x-no-key': 'XAI_API_KEY is not set. Use --dry-run to see the prompt without calling the API.'}
