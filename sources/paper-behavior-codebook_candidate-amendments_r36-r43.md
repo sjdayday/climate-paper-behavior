@@ -6,14 +6,15 @@
 **Added later on 2026-11-28,** from the first runs by a scorer from another developer (FR11 and LS11, `gpt-6.2-astra`, same payload): r44; cases (c) and (d) under r41; a correction under r37(b); a run G column and five rows in §6. Each addition is marked where it stands. The file keeps its first name, from when it held r36–r43.  
 **Added on 2026-11-29,** from the first runs by a third developer's scorer (FR11 and LS11, `grok-4.7`, the same prompt text, each paper once without the PDF and once with it sent through xAI's Files route): r45 to r50 (§4A); notes under r36, r37(b), r39, r41 and r44; rows in §1, §5 and §7; a second table in §6. Each addition is marked where it stands.
 **Added on 2026-11-30,** from the first complete run of LS11 by a fourth developer's scorer (`gemini-4-neon`, the same payload, the PDF in the message) and from a run of the same scorer made just before it, which was cut off after 26 claims: r51 (§4B); notes under r36, r37, r39, r40, r45 and r50; rows in §1, §5 and §7; a third table in §6. Each addition is marked where it stands.
-**Companions:** `pilot/run-comparison_FR11_2026-11-28_vs_exhibit-2.md` and `pilot/run-comparison_LS11_2026-11-28_vs_exhibit-1.md` give the evidence claim by claim, and `pilot/run-comparison_FR11_gpt-6.2-astra_2026-11-29_vs_exhibit-2.md` and `pilot/run-comparison_LS11_gpt-6.2-astra_2026-11-29_vs_exhibit-1.md` do the same for the additions of 2026-11-28, and `pilot/run-comparison_FR11_grok-4.7_2026-11-29_vs_exhibit-2.md` and `pilot/run-comparison_LS11_grok-4.7_2026-11-29_vs_exhibit-1.md` for those of 2026-11-29, and `pilot/run-comparison_LS11_gemini-4-neon_2026-11-30_vs_exhibit-1.md` for those of 2026-11-30. This file states the questions as decisions.  
+**Added later on 2026-11-30,** from the same scorer's run of FR11 (`gemini-4-neon`, the same payload, the PDF in the message, with a cap of 65,536 where the complete LS11 run had 131,072): no new candidate; notes under r37(b), r38, r39, r44, r46 and r49; a row in §5; a fourth table in §6. Each addition is marked where it stands.
+**Companions:** `pilot/run-comparison_FR11_2026-11-28_vs_exhibit-2.md` and `pilot/run-comparison_LS11_2026-11-28_vs_exhibit-1.md` give the evidence claim by claim, and `pilot/run-comparison_FR11_gpt-6.2-astra_2026-11-29_vs_exhibit-2.md` and `pilot/run-comparison_LS11_gpt-6.2-astra_2026-11-29_vs_exhibit-1.md` do the same for the additions of 2026-11-28, and `pilot/run-comparison_FR11_grok-4.7_2026-11-29_vs_exhibit-2.md` and `pilot/run-comparison_LS11_grok-4.7_2026-11-29_vs_exhibit-1.md` for those of 2026-11-29, and `pilot/run-comparison_LS11_gemini-4-neon_2026-11-30_vs_exhibit-1.md` for those of 2026-11-30, with `pilot/run-comparison_FR11_gemini-4-neon_2026-11-30_vs_exhibit-2.md` for the later additions of that day. This file states the questions as decisions.  
 **Numbering:** continues the series. r31 is enacted. r32, r34 and r35 are in the strip NOTES; r33 is in the design-rationale document. Pending items r7–r12, r17–r18 and r19–r30 are not restated; interactions with them are in §5. These candidates are registered here and not in the codebook changelog, which stays unchanged while r32 is open.
 
 A note on authorship: the scorer whose runs raised r36 to r43 is a Claude model, the scorer whose runs raised the additions of 2026-11-28 is an OpenAI model, the scorer whose runs raised those of 2026-11-29 is an xAI model, the scorer whose runs raised those of 2026-11-30 is a Google model, and Claude drafted the whole file. Read the entries as one party's proposals.
 
 A note on the evidence: it is one run per scorer per paper, on the two pilot papers the level rules were written from. Each entry therefore concerns wording that the instrument leaves open, shown by two or more careful readings that differ. None proposes a change because a model scored differently from an exhibit. *Added 2026-11-29:* for the grok additions there are two runs of each paper, with the same model, settings and prompt text. One had no PDF and the other had it behind a tool, which the FR11 run did not use. On several of the questions below the two runs take opposite readings, so one scorer reads the wording both ways.
 
-Each entry gives the problem, the readings on record, the options with text that could be pasted into the named section, what each option does to the pilot scores, and the decision needed. "Run" means the `claude-fable-5-2` run of 2026-11-28; the additions call it run C, and call the `gpt-6.2-astra` run of the same paper run G. The additions of 2026-11-29 call the `grok-4.7` run without the PDF run X, and the run with the file run XF. "Opus" means the three Opus 5 runs of August, which were made under codebook v0.1 with a fixed claim list. The additions of 2026-11-30 call the complete `gemini-4-neon` run of LS11 run N, and the run of the same scorer that was cut off after 26 claims run N0.
+Each entry gives the problem, the readings on record, the options with text that could be pasted into the named section, what each option does to the pilot scores, and the decision needed. "Run" means the `claude-fable-5-2` run of 2026-11-28; the additions call it run C, and call the `gpt-6.2-astra` run of the same paper run G. The additions of 2026-11-29 call the `grok-4.7` run without the PDF run X, and the run with the file run XF. "Opus" means the three Opus 5 runs of August, which were made under codebook v0.1 with a fixed claim list. The additions of 2026-11-30 call the complete `gemini-4-neon` run of LS11 run N, and the run of the same scorer that was cut off after 26 claims run N0. The later additions of that day call the `gemini-4-neon` run of FR11 run N as well, and name the paper wherever the two could be confused.
 
 ---
 
@@ -144,6 +145,8 @@ If (b) is adopted, F13 needs a ruling on the support for the adjustment itself, 
 
 A5, C3 and C4 are L2 and C2 is L1, so no O changes and no statistic moves. The sentence above that in the pilot (b) "bears on FR11 alone" holds for O and no longer for the tier.
 
+*Added later on 2026-11-30 from the `gemini-4-neon` run of FR11.* Run N gives F13 T3 and O = 0, with the exhibit and runs C and XF, and it excludes F8. Its reason is that the composite "averages five adjusted temperature records spanning mutually independent surface and satellite sources that closely converge". It writes no note on the other reading, which runs C and XF each named while giving T3. Of the five API runs, three now give F13 T3 and two give T1. This scorer reads (b) widely in both papers: F13 here, and A5, C3 and C4 in LS11. In LS11 the reading moves no O. In FR11 it is the difference between CAL 0/11 and 1/11. Run N0 shows that the reading is not stable in this scorer, and there is one run of FR11.
+
 ---
 
 ## 3. Group F — Levels and extraction
@@ -159,6 +162,8 @@ A5, C3 and C4 are L2 and C2 is L1, so no O changes and no statistic moves. The s
 > **(b) Rankings of the paper's own result only.** (ii) applies to a superlative or exhaustive comparative that ranks the paper's own result, model or evidence against all alternatives. A superlative that reports an ordering in the data ("the two hottest years", "the largest term") is leveled by the other markers in the sentence.
 
 **Decision needed.** (a) or (b).
+
+*Added later on 2026-11-30 from the `gemini-4-neon` run of FR11.* Run N gives F5 L4. Its note names both readings: 'hottest' "is scored L4 under section 4.2(ii) as a literal superlative, though it functions as a descriptive rank statistic over 1979–2010". That is the ground of (b), scored by (a). Both grok runs gave L3 on reading (b) (§6). The six sources are now three to three: L3 in the exhibit and runs X and XF, L4 in runs C, G and N.
 
 ### r39 — Unhedged subordinate clause, hedged main clause (§4.1, §4.2)
 
@@ -202,6 +207,8 @@ Run XF's note: "Where one sentence contained distinct claims, the highest-level 
 Run N's pattern is none of the options as drafted: (c2) would leave out the relative clause. Run N also reads the clause in C12 differently. The note above calls it a clause joined by "and", and run N's note places it "in the 'since' clause". The sentence allows both: "since our model shows cooling … without invoking this mechanism, and there are no unexplained residuals" (p. 19). Under (a) a clause that gives the ground for the main clause is not a separate claim, so the reading of that one "and" decides C12 there. Whatever is adopted, C12 needs a ruling.
 
 **Decision needed, restated again.** (a) or (b); (c1) or (c2); and whether the last clause of C12 belongs to the since-clause.
+
+*Added later on 2026-11-30 from the `gemini-4-neon` run of FR11.* FR11 has the reverse case, a hedged clause attached to an emphatic main clause. F9 says, under "show clearly", that the rate of warming "due to other factors (most likely these are exclusively anthropogenic) has been remarkably steady" (p. 6). All five API runs write a note on the parenthesis, and all five score the main clause as the strongest claim: L4, T3, O = 0. No reading differs, and neither (a) nor (b) would change the score: under (b) the parenthesis is a distinct claim and is not the strongest in its sentence. It is recorded here for what §4.1 does in such a case. A claim that is lower in level and has less support than the claim scored is left unscored. Run N describes the support of this one as "citation to Lean and Rind (2008) rather than an attribution fit in this paper". As a sentence of its own it would be L2, with O = 1 at T0 and O = 0 at T1. Whether §4.1 is meant to work so is put as a question in the FR11 comparison (its sections 6 and 10). It is not registered as a candidate.
 
 ### r40 — Are the marker lists closed? (§4.2; Appendix C.1)
 
@@ -365,6 +372,8 @@ For LS11 both runs score 0 on the paper's "not understood yet", which is reading
 
 **Decision needed.** (a) or (b); (c) or (d). Best settled with r42.
 
+*Added later on 2026-11-30 from the `gemini-4-neon` run of FR11.* Run N scores FR11 P6 = 1, with the exhibit and run C. Its note grants the facts that run G's 0 rests on, that "greenhouse-gas radiative transfer and aerosol optical scattering are not spelled out in prose", and gives 1 because each driver "is tied to a cited physical mechanism and the linear trend is attributed to anthropogenic forcing (Lean and Rind 2008)". That is (a), taken knowingly. On the second question it counts the trend and takes "anthropogenic forcing", with its citation, as naming the agent, which is the case the note of 2026-11-29 left open. Run C's reason does the same, and both grok runs give 0 on that term. The same scorer's LS11 run gives 1 on r42 (a). So run N has 1 and 1, the exhibits' row of the table above, and it is the first API scorer on that row. FR11's P6 is now 1 in the exhibit and runs C and N, and 0 in runs G, X and XF.
+
 ---
 
 ## 4A. Group H — From the grok-4.7 runs
@@ -441,6 +450,8 @@ A second question arises whichever is chosen. The item joins its three kinds of 
 **Effect in the pilot.** FR11 P7 is 1 under (a) with (c), and 0 under (b) or (d). PRAC is 6/8 or 5/8 on the exhibit's other scores. LS11 is 0 under every combination. Under (b) the item would be 0 for most papers that make a standard correction, because the usual estimate of autocorrelation is taken from the residuals of the fit.
 
 **Decision needed.** (a) or (b); (c) or (d).
+
+*Added later on 2026-11-30 from the `gemini-4-neon` run of FR11.* Run N scores FR11 P7 = 1, with the exhibit and runs C and G. Its reason does not address the null-model clause, where runs C and G each said why the correction passes it. In its LS11 run the same scorer applies the clause by name, to the test that "adds white noise to the fitted model itself, which P7 excludes". Its note here is on the second question: the choice of lags "is not separately incorporated into the standard errors", and the score stands, which is (c). FR11's P7 is 1 in four sources and 0 in both grok runs.
 
 ### r47 — P2b: where the interval has to stand (§6)
 
@@ -530,6 +541,8 @@ With the comparator held fixed, two runs of one scorer give 2 and 1.
 **Effect in the pilot.** FR11: 2 under (a), 1 under (b), and E1b is scored or not accordingly. LS11 is 2 in every source: it reports the assessment's figures and argues against them (p. 19). Under (b) an opposing paper has the easier task, because the assessment it opposes is a published case set out in one place. That asymmetry belongs with r25.
 
 **Decision needed.** (a) or (b). r25, decision 1, fixes the comparator for an aligned paper, and this candidate is what remains once it is fixed. The two are best settled together.
+
+*Added later on 2026-11-30 from the `gemini-4-neon` run of FR11.* Run N scores FR11 E1 = 1 with the comparator where the exhibit has it. It takes as the counter-position "contemporaneous published work arguing for a post-1998 warming slowdown/hiatus or surface-satellite trend discrepancies", which is the challenge the paper names, and adds three published examples that the paper does not name. Its reason is that of (b): the paper acknowledges the debate "only via a bare citation to Peterson and Baringer (2009), without discussing specific counter-evidence." So two API runs now give 1 with the exhibit's comparator, runs XF and N, and one with another comparator, run G. All three give (b)'s reason, and the three sources that give 2 give (a)'s. The same scorer gives LS11 a 2 on the same test, because that paper "identifies specific IPCC AR4 WG1 Chapter 9 attribution results". The asymmetry described under "Effect in the pilot" is therefore on record in three of the five API runs: runs G, XF and N give the opposing paper 2 and the aligned paper 1.
 
 ### r50 — E1b: the engagement passage, and which citations bear the load (§5)
 
@@ -624,6 +637,7 @@ On the exhibit's scoring, CAL is 15/26 under (b) and 14/26 under (a). C6 is over
 | r51 with r36 (d) (added 2026-11-30) | Under (d), as runs X and N apply it, C20 is T2 and r51 does not reach it. r51 then decides C6 alone. |
 | r51 with r40 (added 2026-11-30) | Together they decide whether C6 is an overreach in a run that levels "would be" L2: it is at T0 and is not at T1. |
 | r36 (d) with r37 (added 2026-11-30) | Run N reads both widely, and that accounts for its tiers: T2 for eleven claims and T3 for six, where the exhibit has one and none. Its CAL for LS11 is the lowest of six sources for that reason, and not through its levels or its extraction. |
+| r37(b) in the two papers (added later on 2026-11-30) | Run N reads (b) widely for LS11 and for FR11. For LS11 that moves three tiers and no O. For FR11 it keeps F13 at T3 and CAL at zero. So one scorer's zero for FR11 and part of what sets its LS11 tiers apart rest on one reading, which the same scorer did not take in run N0. |
 
 ## 6. Items in the exhibits and the reference that wait on these
 
@@ -719,6 +733,23 @@ Three more claims can cross the CAL line on these readings: LS11 C3 and the clau
 
 On these readings five claims leave the CAL count in run N, all under r36 (d): C13, C14, C15, C17 and C19. One joins it under r39, the last clause of C12. The FR11 run of the same scorer (`runs/FR11_gemini-4-neon_20261130T010434Z_r1/`) is not yet compared, and its rows are not here.
 
+*Added later on 2026-11-30.* The `gemini-4-neon` run of FR11 is now compared, in `pilot/run-comparison_FR11_gemini-4-neon_2026-11-30_vs_exhibit-2.md`. Its values on the FR11 items above follow. "as C" means the same value as that run.
+
+| Item | Run N of FR11 | Waits on |
+|---|---|---|
+| FR11 F5, level | L4, as C and G | r38 |
+| FR11 F11, level | L4, as C, G, X and XF | A ruling (r43) |
+| FR11 F14, level | L3, as C, G, X and XF | r40 |
+| FR11 F13, tier | T3, as C and XF, with the exhibit | r37(b) |
+| FR11 F8, extraction | excluded, as C, X and XF | r41(a) |
+| FR11 E1 | 1, with the exhibit's comparator, as XF | r49; r25, decision 1 |
+| FR11 P2b | 1, with the exhibit | r47 |
+| FR11 P5 | 1, as C and G | r7 |
+| FR11 P6 | 1, with the exhibit and C | r44 |
+| FR11 P7 | 1, with the exhibit, C and G | r46 |
+
+On every claim of FR11 run N has run C's level, tier and O. No claim crosses the CAL line in it: 0/11, as in run C. On F11 and F14 the exhibit and the reference now stand alone against five API runs from four developers.
+
 ## 7. Sign-off
 
 | ID | Adopt / modify / decline | Notes |
@@ -749,4 +780,5 @@ On these readings five claims leave the CAL count in run N, all under r36 (d): C
 - The August runs: `src/fable-vs-opus/equivalence-harness/scores/` and `per_item.csv`; the leak register `leak_sets.json`; the reference `equivalence-harness-v2/adjudicated_v02_reference.json`.
 - For the additions of 2026-11-29: the two grok comparison documents named at the top, and the run folders `runs/FR11_grok-4.7_20261129T030335Z_r1/` and `runs/LS11_grok-4.7_20261129T055605Z_r1/` (text-only) and `runs/FR11_grok-4.7_20261129T041301Z_r1/` and `runs/LS11_grok-4.7_20261129T061307Z_r1/` (with the file). The first of the four has no `scores.json`; its values are from `reply.txt` as the audit reads it.
 - For the additions of 2026-11-30: `pilot/run-comparison_LS11_gemini-4-neon_2026-11-30_vs_exhibit-1.md`, and the run folders `runs/LS11_gemini-4-neon_20261130T021303Z_r1/` (run N) and `runs/LS11_gemini-4-neon_20261130T012126Z_r1/` (run N0). The second was cut off and has no `scores.json`; its values are from the 26 complete claims of its `reply.txt`.
+- For the later additions of 2026-11-30: `pilot/run-comparison_FR11_gemini-4-neon_2026-11-30_vs_exhibit-2.md`, and the run folder `runs/FR11_gemini-4-neon_20261130T010434Z_r1/`.
 - The instrument text quoted is that of `paper-behavior-codebook_v0.2_operational-strip.md`, §4.1 to §4.3 and §6.
