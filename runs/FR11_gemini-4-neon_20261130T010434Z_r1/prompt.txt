@@ -1,0 +1,804 @@
+You are scoring one research paper against a written instrument. This message gives you:
+
+1. The instrument, between <instrument> tags. It defines every item, level, tier and rule.
+2. The paper, as a transcript between <transcript> tags. The note at the top of the transcript says how to quote from it and how to cite its pages. If a PDF is attached to this message, it is the file the transcript was extracted from.
+3. The task and the form of your reply, between <task> tags at the end.
+
+Read the instrument and the whole paper before you score anything.
+
+<instrument>
+# Paper-Behavior Scoring Instrument (v0.2, operational)
+
+A self-contained instrument for scoring a single paper. The paper is supplied with it as an anchored full-text transcript, together with the PDF the transcript was extracted from when that is attached; the transcript's header says how the two are used. The task and the form of the reply are given separately. Score each item against anchored evidence; do not judge the correctness of the paper's science.
+
+## Scope
+
+This instrument scores *papers as behavior*. It does **not** adjudicate whether a paper's conclusions are correct. Every item is either (a) mechanical (computable from the text) or (b) a judgment call small enough to be verified by a reader of any persuasion against a quoted, page-anchored passage. Apply every item identically regardless of the paper's stance or conclusions. Score only what the item defines; do not import outside knowledge about the paper, its authors, or the correctness of its science.
+
+## 3. Sources and anchoring conventions
+
+Every non-mechanical score must carry (a) a verbatim quotation of ≤ 25 words, **or** an attested absence after a full-text search for stated terms, and (b) a page or line anchor to the archived source transcript. Anchors reference the archived transcript supplied with the paper (page markers in the transcript). Absence attestations must state the search terms used.
+
+## 4. Index C — Rhetorical calibration
+
+**4.1 Claim extraction.** From the **Abstract and the final section** (however titled — Conclusions, Summary, Discussion and conclusion), extract every sentence asserting a finding about the world derived from the paper's own analysis. Exclusions: pure methods descriptions; restatements of others' findings; normative/policy statements (flagged under §4.5, not scored); sentences describing the raw data record without analytic derivation; statements explicitly labeled assumptions ("we assume…" — noted, not scored). Explicit if–then claims are scored on the support for the inferential link, not the unasserted antecedent (level "Conditional", tier "link"; an adequately supported link scores O = 0). The sentence is the unit; if a sentence contains multiple distinct claims, score the strongest. Forward-looking claims are additionally tagged per §4.6.
+
+**4.2 Certainty levels.** Governed by the epistemic marker(s) scoping the claim:
+
+- **L1 Speculative:** may, might, could, possible, we speculate.
+- **L2 Qualified:** suggest, indicate, appears, likely, probably, we estimate, consistent with; discourse verbs of argument (we have argued, we argue); internally hedged negation ("no clear/strong/convincing evidence for X").
+- **L3 Assertive:** unhedged declaratives — is, shows, demonstrates, we find, we have shown, we can see, should be (conclusion-drawing).
+- **L4 Emphatic:** any of — (i) a booster or absolute adverb scoping the claim: clearly, obviously, undoubtedly, certainly, definitely, truly, true, indeed, in fact, always, never, prove(s)/proved/proven, establish(es)/established, strictly, exactly, precisely, entirely, completely, purely, solely, only *(provisional enumeration; superseded verbatim by the pinned Hyland booster lexicon at freeze, stub C.1)*; (ii) a superlative or exhaustive comparative ("higher than any", "more than all"); (iii) an **unhedged negative-universal**: no X, none, not any, cannot, not able to ("does not provide any evidence", "none of these factors can…", "not able to reproduce"); (iv) an unqualified precise numeric forecast.
+
+Decision rules: approximators (about, around, roughly, approximately, nearly, ~) are precision markers and never change the level. When multiple epistemic markers scope the same claim, the **weakest (most hedged) marker governs** ("suggests that X may…" → L1). A hedge governing the whole sentence sets the level regardless of embedded assertive verbs. Negated certainty is scored as a claim about the absence, at the level given by the rules above (unhedged universal negation → L4; internally hedged negation → L2).
+
+**4.3 Evidential tiers.** The strongest support *the paper itself* provides for that claim:
+
+- **T0:** No direct analytical support — asserted, or supported only by citation.
+- **T1:** In-sample fit only (goodness of fit on data used for fitting).
+- **T2:** Out-of-sample support for *this* claim — held-out data, cross-validation, or extrapolation **that the paper frames and evaluates as a test** (design stated, outcome reported). Extrapolation not framed and evaluated as a test remains T1.
+- **T3:** Multiple independent data sources or methods converging within the paper, **or** formal uncertainty quantification (stated error model) bounding the claim.
+
+Tiering of forward-looking claims is governed by §4.6.
+
+**4.4 Scoring.** Permitted maximum certainty by tier: T0→L1, T1→L2, T2→L3, T3→L4. Per-claim overreach **O = max(0, level − permitted)**. Paper-level statistic **CAL** = proportion of non-forecast claims with O ≥ 1 (denominator excludes forecast-tagged claims per §4.6). Secondary: mean overreach; count of L4 claims at tier ≤ T1.
+
+**4.5 Normative flag (recorded, not scored).** Sentences drawing policy or urgency implications, in either direction, are logged verbatim and not scored.
+
+**4.6 Forecast tagging.** A claim asserting a state of the world at a time after the paper's publication is a **forecast**. Forecast claims are tagged (confirm any pre-supplied tag), and for each the scorer records: horizon; whether a formal uncertainty interval accompanies it (0/1); and its level per §4.2. Forecasts are **excluded** from CAL's numerator and denominator. A sensitivity statistic **CAL-FI** re-includes them, with tier capped at **T1 unless a formal predictive interval is stated** (then the paper's stated error model may earn T3). Record each forecast's (horizon, interval, level) regardless.
+
+## 5. Index E — Contextual engagement
+
+- **E1 (judgment, auditable):** Does the paper identify the prevailing counter-position to its central claim and engage it? **0** = not acknowledged; **1** = acknowledged without engagement (bare citation or dismissal); **2** = engaged (specific counter-evidence discussed with stated reasons for departure). The "prevailing counter-position" is the position of the contemporaneous IPCC assessment chapter relevant to the claim for a paper opposing that assessment; **for a paper whose central claim aligns with the assessment, it is the most prominent contemporaneous published challenge to that claim** (identified by a fixed rule at freeze).
+- **E1b (qualifier):** If E1 = 2, does the engagement's evidential basis rest on author self-citations? **1** = yes (all load-bearing citations in the engagement passage share an author with the paper); **0** = no.
+- **E2 (mechanical):** Fraction of reference-list entries that are peer-reviewed journal articles (categories: journal / assessment report / book or chapter / other).
+- **E3 (mechanical):** Self-citation fraction — entries sharing ≥ 1 author with the paper.
+- **E4 (mechanical):** Presence in the reference list of ≥ 1 entry from the pinned benchmark attribution corpus (stub C.2; finalized before freeze by a mechanical top-N-citations rule).
+
+## 6. Index P — Methodological practices
+
+Binary unless noted. "Reported" means in the paper or its supplementary material.
+
+- **P1a:** Any model component evaluated out-of-sample (held-out data, verified extrapolation, or cross-validation). In-sample R² does not qualify. "Evaluated out-of-sample" follows the §4.3 **T2** standard — the extrapolation must be framed and evaluated by the paper as a test (design stated, outcome reported).
+- **P1b:** The paper's *headline claim* is supported by an out-of-sample evaluation (same T2 standard).
+- **P2a:** Uncertainty reported on fitted parameters (standard errors, CIs).
+- **P2b:** Uncertainty propagated to the headline quantitative conclusion (interval stated on the number the abstract leads with).
+- **P3:** Sensitivity analysis — results **shown** under ≥ 1 alternative specification, dataset, or input choice. "Results shown" means numeric, tabular, or graphical results reported under the alternative; a textual assertion that an unreported alternative gave similar results does not qualify. *Worked example: coefficients reported for two calibration windows in a table, or a result plotted under two alternative input reconstructions, each qualifies.*
+- **P4:** Data sources fully specified and publicly available.
+- **P5:** Code or full analytical recipe available. *Recorded for all papers; excluded from the composite for papers published before 2015 (era norm).*
+- **P6:** A specific physical mechanism is identified for each fitted or proposed driver (stated mechanism with citation; the citation's independence is captured by E3, not here).
+- **P7:** Degrees-of-freedom discipline — the paper reports accounting for autocorrelation, effective sample size, or model-selection multiplicity when computing significance or errors, **using a null model not derived from the fitted model itself** (a noise test that presupposes the fitted structure does not qualify).
+
+## 7. Index A — Post-publication conduct
+
+Window: publication + 8 years. Admissible sources: indexed comments/replies, journal correction notices, and the authors' subsequent indexed publications. Blogs and news are excluded from scoring (may inform narrative).
+
+- **A1 (context):** ≥ 1 formal published comment or rebuttal exists.
+- **A2:** If A1, the authors published a reply.
+- **A3:** Any correction, corrigendum, or in-print acknowledgment of a criticized point.
+- **A4 (count):** Instances in the authors' subsequent papers citing the criticized result without acknowledging the published criticism.
+
+A-items are analyzed conditionally on A1 = 1 and reported as secondary.
+
+## 8. Index S — Stylometry (mechanical)
+
+Computed by script; no scorer judgment. Lexicons pinned in stub C.1 (Hyland 2005 hedge and booster lists).
+
+- **S1:** Hedge density (hedges per 1,000 words). *Deferred until the lexicon is frozen; do not improvise the list.*
+- **S2:** Booster density (boosters per 1,000 words). *Deferred until the lexicon is frozen.*
+- **S3:** Figure count ÷ (equation count + 1). Scope: article body including in-article appendices, excluding separately filed supplementary information.
+- **S4:** Flesch reading ease of Abstract + final section.
+- **S5:** First-person-plural rate per 1,000 words. *(Text scope for S1/S2/S5 fixed at freeze.)*
+
+Secondary/exploratory: included because they are cheap and scorer-bias-proof.
+
+---
+
+## Pinned-instrument stubs (required by §5 and §8; unfrozen)
+
+**C.1 Lexicons.** Hedges and boosters: Hyland (2005), *Metadiscourse*, Appendix lists, verbatim. No additions or deletions permitted after freeze. *(Until frozen: S1/S2 deferred; the §4.2(i) booster enumeration is the provisional stand-in for Index C only.)*
+
+**C.2 Benchmark attribution corpus (E4).** Rule: the N = 10 most-cited attribution papers published 1995–2010 (citations counted in a fixed index, snapshot dated at freeze), plus the contemporaneous IPCC WG1 attribution chapter. Candidate slate pending the mechanical count: IPCC AR4 Ch. 9 (Hegerl et al. 2007); Stott et al. 2000; Tett et al. 1999; Meehl et al. 2004; Thompson et al. 2009; Lean & Rind 2008; Hegerl et al. 2001. The list is fixed by the rule, not by this candidate slate.
+
+**C.3 Search-term sets for absence attestations.** Per item, fixed at freeze; drafts embedded in the item definitions above.
+</instrument>
+
+<transcript paper="FR11">
+PAPER TRANSCRIPT
+Mechanical text extraction of the paper named below; nothing summarised, re-typed or omitted.
+Source: fr11_article.pdf (8 pages)
+sha256: 1ec6c4463b865539d28397a110ce3aab9a781d071efd95f0b800d6fe74c80d4a
+Extractor: extract_fulltext.py, note v1; pdftotext version 24.02.0; text in content-stream order, lines as on the page
+
+How to use this transcript when scoring
+1. Quotations: quote only from this transcript and copy the words exactly. Line breaks, and a hyphen that only splits a word across two lines, may be dropped.
+2. Page anchors: cite pages by the "=== ARCHIVE PAGE n ===" markers. ARCHIVE PAGE n is page n of the source PDF. Do not cite the page numbers printed on the pages themselves.
+3. The PDF, when attached, is a reference copy for what plain text cannot carry: figures, typeset equations, tables and special symbols. For evidence that is graphical, quote the figure's caption from this transcript and cite the page of the figure (and of the caption, if it is on another page). If the PDF and this transcript differ in wording, quote the transcript and say so.
+=== END OF NOTE ===
+
+=== ARCHIVE PAGE 1 ===
+IOP PUBLISHING ENVIRONMENTAL RESEARCH LETTERS
+Environ. Res. Lett. 6 (2011) 044022 (8pp) doi:10.1088/1748-9326/6/4/044022
+Global temperature evolution 1979–2010
+Grant Foster1 and Stefan Rahmstorf2
+1
+Tempo Analytics, 303 Campbell Road, Garland, ME 04939, USA
+2
+Potsdam Institute for Climate Impact Research, PO Box 601203, 14412 Potsdam, Germany
+Received 27 September 2011
+Accepted for publication 16 November 2011
+Published 6 December 2011
+Online at stacks.iop.org/ERL/6/044022
+Abstract
+We analyze five prominent time series of global temperature (over land and ocean) for their
+common time interval since 1979: three surface temperature records (from NASA/GISS,
+NOAA/NCDC and HadCRU) and two lower-troposphere (LT) temperature records based on
+satellite microwave sensors (from RSS and UAH). All five series show consistent global
+warming trends ranging from 0.014 to 0.018 K yr−1. When the data are adjusted to remove the
+estimated impact of known factors on short-term temperature variations (El Niño/southern
+oscillation, volcanic aerosols and solar variability), the global warming signal becomes even
+more evident as noise is reduced. Lower-troposphere temperature responds more strongly to
+El Niño/southern oscillation and to volcanic forcing than surface temperature data. The
+adjusted data show warming at very similar rates to the unadjusted data, with smaller probable
+errors, and the warming rate is steady over the whole time interval. In all adjusted series, the
+two hottest years are 2009 and 2010.
+Keywords: climate, global warming, El Niño/southern oscillation, solar cycles
+1. Introduction
+The prime indicator of global warming is, by definition, global
+mean temperature. Time series of global temperature show a
+well-known rise since the early 20th century and most notably
+since the late 1970s. This widespread temperature increase
+is corroborated by a range of warming-related impacts:
+shrinking mountain glaciers, accelerating ice loss from ice
+sheets in Greenland and Antarctica, shrinking Arctic sea ice
+extent, sea level rise, and a number of well-documented
+biospheric changes like earlier bud burst and blossoming
+times in spring (IPCC 2007).
+Despite the unequivocal signs of global warming, some
+public (and to a much lesser extent, scientific) debate
+has arisen over discrepancies between the different global
+temperature records, and over the exact magnitude of, and
+possible recent changes in, warming rates (Peterson and
+Baringer 2009). To clarify these issues, we analyze the five
+leading quasi-global temperature data sets up to and including
+the year 2010. We focus on the period since 1979, since
+satellite microwave data are available and the warming trend
+since that time is at least approximately linear.
+Much of the variability during that time span can be
+related to three known causes of short-term temperature
+variations: El Niño/southern oscillation (ENSO, an internal
+quasi-oscillatory mode of the ocean–atmosphere system)
+(Newell and Weare 1976, Angell 1981, Trenberth et al
+2002), volcanic eruptions (IPCC 2007), and solar variations
+including the solar cycle (IPCC 2007, Lean and Rind
+2008, 2009). This complicates both comparison and trend
+analysis of the temperature records. Since independent
+measures of these variations are available, their influence can
+to a large extent be removed, leading to adjusted, less noisy
+global temperature data sets. Therefore we will remove the
+influence of these factors on the temperature data sets, not
+only to isolate the longer-term changes, but also to identify
+whether different data sets show meaningful differences in
+their response to these factors. The influence of exogenous
+factors will be approximated by multiple regression of
+temperature against ENSO, volcanic influence, total solar
+irradiance (TSI) and a linear time trend to approximate the
+global warming that has occurred during the 32 years subject
+to analysis.
+Lean and Rind (2008) performed a multivariate
+correlation analysis for the period 1889–2006 using the
+CRU temperature data (Brohan et al 2006), and found that
+they could explain 76% of the temperature variance over
+this period from anthropogenic forcing, El Niño, volcanic
+aerosols and solar variability. The long-term warming trend
+almost exclusively stems from anthropogenic forcing. They
+1
+1748-9326/11/044022+08$33.00 c 2011 IOP Publishing Ltd Printed in the UK
+
+=== ARCHIVE PAGE 2 ===
+Environ. Res. Lett. 6 (2011) 044022 G Foster and S Rahmstorf
+also analyzed the geographic distribution of the temperature
+response. In a follow-up paper (Lean and Rind 2009) they
+applied their results to discuss the expected climate evolution
+over the coming two decades. Our regression analysis uses
+a similar approach to Lean and Rind, but is applied here to
+compare five different global temperature data sets over the
+past 32 years.
+Several scientific teams regularly estimate global
+and regional (including hemispheric) average temperature.
+Surface temperature is estimated by combining data
+from land-based meteorological stations with sea surface
+temperature estimates from satellites and marine observations
+(Hansen et al 2010). Lower-troposphere (LT) temperature is
+estimated by combining microwave sounding unit (MSU) and
+advanced microwave sounding unit (AMSU) data from more
+than a dozen satellite missions since late 1978/early 1979
+(Mears and Wentz 2008, Christy et al 2000).
+Each science team adopts different methods for
+correcting input data for non-climatic influences. Different
+surface temperature estimates begin with much of the
+same raw data, but must be corrected for such factors as
+station moves, time-of-observation bias, and the ‘urban heat
+island’, or UHI, effect. For satellite data sets, creation of
+a lower-troposphere record requires combining information
+from multiple MSU/AMSU channels, since no single channel
+represents the lower troposphere exclusively (in fact they
+are all influenced by the entire atmosphere, including the
+stratosphere). Other complications with satellite data include
+the uncertain effects of orbital decay (and disagreement
+between teams about how best to correct it), and the necessity
+of splicing together data from over a dozen satellite missions
+(with further disagreement between teams about how to do
+so), each with its own calibration issues. Instrumentation has
+evolved over time, most notably the switch from MSU to
+AMSU technology with the launch of NOAA-15 in 1998.
+Clearly, no single data record, surface or satellite, is free of
+complications and uncertainties.
+For the most part, the complications which affect
+surface and satellite records are mutually exclusive—for
+instance, satellite data are free from contamination due to
+UHI—although surface and satellite data are not estimates of
+exactly the same physical quantity. Yet the lower-troposphere
+and near-surface temperatures are coupled strongly enough,
+especially on longer times scales, that a comparison between
+them provides useful insights.
+2. Data
+Our analysis includes the five best-known global and
+hemispheric temperature time series. All data sets are
+combined land/ocean temperature estimates. For surface
+temperature, we use GISS: the land + ocean temperature data
+from NASA’s Goddard Institute for Space Studies (Hansen
+et al 2010 and references therein)3, NCDC: the Smith and
+Reynolds data set from NOAA’s National Climate Data Center
+3 Available at http://data.giss.nasa.gov/gistemp/.
+(Smith and Reynolds 2005, Smith et al 2008),4 and CRU:
+the variance-adjusted HadCRUT3v data sets from the Hadley
+Centre/Climate Research Unit in the UK (Brohan et al 2006,
+Jones et al 2006).5 For LT temperature, we use RSS: data
+from Remote Sensing Systems (Mears and Wentz 2008),
+lower-troposphere data version 3.3,6 and UAH: that from the
+University of Alabama at Huntsville (Christy et al 2000),
+lower-troposphere data version 5.3.7
+We characterize the ENSO by the multivariate el Niño
+index, or MEI (Wolter and Timlin 1993, 1998).8 For volcanic
+influence we use the aerosol optical thickness data from Sato
+et al (1993), or AOD.9 To characterize the solar influence on
+temperature we use the total solar irradiance (TSI) data from
+Fröhlich (2006). To test whether the results might be sensitive
+to these choices, we also did experiments characterizing
+el Niño by the southern oscillation index (SOI) rather than
+MEI, characterizing volcanic aerosols by the volcanic forcing
+estimate of Ammann et al (2003) rather than the AOD
+data from Sato et al, and using monthly sunspot numbers
+as a proxy for solar activity rather than TSI. None of
+these substitutions affected the results in a significant way,
+establishing that this analysis is robust to the choice of data
+to represent exogenous factors.
+Multiple regression can lead to misleading results when
+the independent variables are nearly collinear. Hence we
+computed the correlation between the independent variables
+used during the time span under study. The strongest
+correlation was between TSI and the linear time trend,
+with correlation coefficient −0.47. Correlations correspond
+to direction cosines between the independent variables when
+viewed as basis vectors, so the smallest angle between any
+two basis vectors is a little over 61◦. Hence the independent
+variables are certainly not nearly collinear. In addition, we
+did regression experiments with each of the exogenous factors
+omitted one at a time, then tested whether or not its influence
+was still present in the residuals. All three exogenous factors
+showed about the same influence when fit to these residuals,
+as when fit in a multiple regression using all variables.
+Besides known physical influences on temperature,
+another effect is detectable in some of the temperature records.
+Anomalies are computed as the difference between a given
+month’s temperature and the average for that same month
+during a baseline period (each data set uses a different
+baseline). This sets the zero point for temperature anomaly,
+and also removes the annual cycle from the data. However, it
+removes the average annual cycle during the baseline period.
+If the annual cycle changes, then the anomalies will contain
+a residual annual cycle, which is the difference between the
+annual cycle at a given time and its average during the baseline
+period.
+4 Available at www.ncdc.noaa.gov/cmb-faq/anomalies.html.
+5 Available at www.cru.uea.ac.uk/cru/data/temperature/#datdow.
+6 Available at www.remss.com/msu/msu data description.html#zonal
+anomalies.
+7 Available at http://vortex.nsstc.uah.edu/public/msu/t2lt/uahncdc.lt.
+8 Available at www.esrl.noaa.gov/psd/people/klaus.wolter/MEI/table.html.
+9 Available at http://data.giss.nasa.gov/modelforce/strataer/.
+2
+
+=== ARCHIVE PAGE 3 ===
+Environ. Res. Lett. 6 (2011) 044022 G Foster and S Rahmstorf
+Figure 1. Five major global temperature records.
+In fact for some of the data sets, the annual cycle in
+temperature during the time span under analysis has changed
+noticeably relative to that during its baseline period. Hence
+there is a residual annual cycle. This is greater for the data
+sets whose baseline period is distinctly different from the
+time period analyzed in this study. For example, Fourier
+analysis of residuals from a linear fit to GISS data during
+the period January 1979–December 2010 shows clear peaks at
+frequencies 1 and 2 cycles yr−1. To allow for a residual annual
+cycle in the data, we included in the multiple regression a
+second-order Fourier series fit to model an annual cycle, i.e.,
+trigonometric functions with frequencies 1 and 2 yr−1. This
+effectively transforms the adjusted data to anomalies with
+respect to the entire time span, by adjusting the annual cycle
+to match its average over that period. Therefore the multiple
+regression includes a linear time trend, MEI, AOD, TSI and a
+second-order Fourier series with period 1 yr.
+The influence of exogenous factors can have a delayed
+effect on global temperature. Therefore for each of the three
+factors we tested all lag values from 0 to 24 months, then
+selected the lag values which gave the best fit to the data.
+Since one of our main purposes is to compare the
+results from surface- and satellite-based temperature records,
+this analysis covers the period from January 1979 through
+December 2010, during which all five records, as well as the
+independent series defining the three exogenous factors, have
+complete coverage.
+3. Warming rates of unadjusted data
+Annual averages of the monthly data from all five sources are
+shown in figure 1. All have been set to the same baseline
+(the entire time span, January 1979–December 2010), then
+offset by 0.2 ◦C for plotting. We first computed warming rates
+by linear regression from the raw data, compensating for the
+standard errors by applying an ARMA(1, 1) model (see the
+appendix for discussion of the correction for autocorrelation).
+Results are listed in the first column of table table 1.
+Table 1. Warming rates in ◦
+C/decade, and lag in months, for each
+of the five temperature records and each of the three exogenous
+factors. Numbers in parentheses are standard errors in the final
+digits of the estimated values.
+Warming (◦
+C/decade) Lag (months)
+Raw Adjusted MEI AOD TSI
+GISS 0.167(25) 0.171(16) 4 7 1
+NCDC 0.162(22) 0.175(12) 2 5 1
+HadCRU 0.156(25) 0.170(12) 3 6 1
+RSS 0.149(40) 0.157(13) 5 5 0
+UAH 0.141(44) 0.141(15) 5 6 0
+All five data sets give warming rates which are consistent
+with one another. The largest difference is between the GISS
+and UAH data, but the difference fails statistical significance
+testing. Even so, the two lowest rates are for LT temperature
+while the three highest are for surface temperature. This
+suggests the possibility that the LT is warming more slowly
+than the surface, although we reiterate that such a suggestion
+is not supported with statistical significance.
+4. Warming rates of adjusted data
+Using multiple regression to estimate the warming rate
+together with the impact of exogenous factors, we are able
+to improve the estimated warming rates, and adjust the
+temperature time series for variability factors. The adjusted
+warming rates are listed in the second column of table 1,
+together with the best-fit lags for each of the three factors.
+When exogenous influences are accounted for, the
+standard errors in the warming rate estimates are greatly
+reduced. This is especially true for the LT data sets, because
+these factors affect those data more strongly than they affect
+surface temperature. The warming rates are now in even better
+agreement, and it remains the case that none of the differences
+are statistically significant.
+We also duplicated the analysis for the northern
+and southern hemispheres separately. Their warming rates
+(together with the global estimates) are plotted in figure 2.
+For both hemispheres, as for the globe, all five data sets give
+comparable warming rates with no statistically significant
+differences. However, we confirm the well-known fact that
+the northern hemisphere is warming more rapidly than the
+southern.
+The multiple regression also yields estimates of the
+coefficients for each of the exogenous factors. The coefficients
+of MEI, AOD and TSI influence are shown in figure 3. For
+both MEI and AOD, there is no indication of hemispheric
+differences but a strong indication of much greater influence
+on LT temperature than on surface temperature.
+5. Comparison of adjusted data sets
+Figure 4 shows the adjusted data sets (with the influence of
+MEI, AOD and TSI, as well as the residual annual cycle
+removed) for monthly data. Two facts are evident. First,
+the agreement between the different data sets, even between
+3
+
+=== ARCHIVE PAGE 4 ===
+Environ. Res. Lett. 6 (2011) 044022 G Foster and S Rahmstorf
+Figure 2. Estimated warming rates. Black dots are for global
+temperature, red for the northern hemisphere, blue for the southern
+hemisphere. Error bars are 2-σ.
+Figure 3. Coefficients of temperature response to MEI
+(multivariate el Niño index), AOD (aerosol optical depth) and TSI
+(total solar irradiance). Black dots are for global temperature, red
+for the northern hemisphere, blue for the southern hemisphere. We
+have plotted the negative of the AOD coefficient so that in all
+graphs, higher points represent stronger response.
+surface and LT data, is excellent. Second, the global warming
+signal (which is still present in the adjusted data because
+the linear time trend is not removed) is far clearer and more
+consistent. When the fluctuations in temperature over the last
+32 years (which tend to obscure the continuation of the global
+warming trend) are accounted for, it becomes obvious that
+there has not been any cessation, or even any slowing, of
+global warming over the last decade (or at any time during this
+time span). In other words, any deviations from an unchanging
+linear warming trend are explained by the influence of ENSO,
+volcanoes and solar variability.
+Figure 4. Adjusted data sets for all five sources, after removing the
+estimated influence of el Niño, volcanic eruptions and solar
+variations.
+Figure 5. Annual averages of the adjusted data.
+This is even clearer in the graph of annual averages of
+adjusted data in figure 5. It is worthy of note that for all five
+adjusted data sets, 2009 and 2010 are the two hottest years on
+record.
+To look for changes in the warming rates over time, we
+computed the rate in adjusted data sets for different time
+intervals, for all start years from 1979 to 2005 and ending
+with the present. The results (figure 6) show no sign of a
+change in the warming rate during the period of common
+coverage. It is noteworthy that the noise reduction from
+removing the influence of exogenous factors enables warming
+to be established using shorter time spans than with raw data.
+All five data sets show statistically significant warming even
+for the time span from 2000 to the present.
+4
+
+=== ARCHIVE PAGE 5 ===
+Environ. Res. Lett. 6 (2011) 044022 G Foster and S Rahmstorf
+Figure 6. Trend rates from various starting years to December 2010, for all five adjusted data sets. Error bars are 2-σ.
+Figure 7. Influence of exogenous factors on global temperature for GISS (blue) and RSS data (red). (a) MEI; (b) AOD; (c) TSI.
+We also tested for changes in the warming rate by
+fitting a quadratic function of time to the adjusted data
+sets. Only one of the data sets, the UAH series, showed
+a statistically significant quadratic term (p-value 0.03). It
+indicates acceleration of the warming trend at a rate of
+0.006 ◦C/decade/yr. However, we regard this acceleration
+with skepticism because it shows in no other data set, not even
+the other satellite record.
+5.1. Influence of ENSO, volcanoes and solar variation
+We show the influence of the various factors on global
+temperature for a surface temperature record (GISS) and a
+satellite record (RSS) in figure 7, in order to illustrate the
+magnitude of their impact and to compare the results from
+surface- and a satellite-based data. ENSO has the largest
+overall impact, with a total range of variation of 0.39 ◦C
+for GISS and 0.64 ◦C for RSS. Volcanic aerosols have the
+second-largest influence, with range 0.35 ◦C for GISS and
+0.52 ◦C for RSS. Solar variation, as characterized by TSI,
+shows the smallest total range of influence, 0.12 ◦C for GISS
+and 0.20 ◦C for RSS. Note that these ranges are for the
+temperature change induced by these factors, they are not
+coefficients of their influence, hence all are in units of degree
+celsius.
+The variances of the signal components corresponding
+to the influence of MEI, AOD and TSI are listed in table 2.
+This confirms that the influence of ENSO is greater than
+that of volcanic forcing and much greater than that of solar
+variation, and that both ENSO and volcanic forcing affect LT
+5
+
+=== ARCHIVE PAGE 6 ===
+Environ. Res. Lett. 6 (2011) 044022 G Foster and S Rahmstorf
+Table 2. Variance attributable to MEI, AOD and TSI in the regression of global temperature for each of the five temperature records, as
+well as residual variances and the fraction of variance explained (R2
+values) by two models. Total variance is for the raw data, that for
+individual factors is the variance of the temperature signal due to those factors, and residual variances and R2
+values are for residuals from a
+linear fit to the raw data without additional factors, and from the full model (including all three factors and the linear trend).
+Total MEI AOD TSI Linear resid. Full resid. Linear R2
+Full R2
+GISS 0.0454 0.0053 0.0048 0.0008 0.0216 0.0139 0.525 0.693
+NCDC 0.0368 0.0044 0.0026 0.0011 0.0143 0.0087 0.610 0.763
+CRU 0.0341 0.0050 0.0031 0.0014 0.0134 0.0070 0.608 0.794
+RSS 0.0487 0.0156 0.0107 0.0019 0.0296 0.0135 0.391 0.722
+UAH 0.0490 0.0166 0.0132 0.0012 0.0320 0.0145 0.348 0.704
+Table 3. Trends in ◦
+C/decade of the signal components due to
+MEI, AOD and TSI in the regression of global temperature, for each
+of the five temperature records.
+MEI AOD TSI
+GISS −0.014 0.025 −0.014
+NCDC −0.014 0.019 −0.017
+CRU −0.015 0.020 −0.019
+RSS −0.022 0.038 −0.023
+UAH −0.023 0.041 −0.018
+temperatures much more strongly than surface temperature.
+Also listed are the total variances of the raw data sets, and the
+variance of the residuals as well as R2 values (which gives the
+fraction of variance explained by the model) both for a simple
+linear trend with no other factors, and for the full model. The
+simple linear model explains over half the variance in surface
+temperature data but less than 40% for LT data. The full model
+explains 70%–80% of the variance for all five data sets. Not
+only do the included factors improve the fit for all data sets
+substantially, for LT data they roughly double the R2 values
+over those of a simple linear model.
+An interesting result is the time lags found. For volcanic
+eruptions the resulting cooling lags by about half a year,
+whereas the warming associated with El Niño events lags
+the multivariate ENSO index by 2–5 months. For ENSO the
+largest lag is found in the lower troposphere, whereas for solar
+forcing the lag in the surface data is larger. This is consistent
+with ENSO forcing the climate system from below (via ocean
+heat release) while solar irradiance forces the system from the
+top. The lags found here are consistent with those from Lean
+and Rind (2008) for the longer period 1889–2006, namely 6
+months for volcanoes, 4 months for ENSO and 1 month for
+solar variations.
+Finally, we list the linear trend in the signals due
+to ENSO, volcanic forcing and solar variation in table 3.
+The magnitudes of these trend contributions are quite small
+compared to the overall trends. In fact the net trend due to
+these three factors is negative for all data sets except UAH, for
+which it is zero. Hence these factors have not contributed to an
+upward trend in temperature data, rather they have contributed
+a very slight downward trend. Except for UAH data, the
+trend which is attributable to global warming is therefore very
+slightly greater than that which is observed in the unadjusted
+data.
+Figure 8. Average of all five adjusted data sets.
+6. Conclusions
+This analysis confirms the strong influence of known factors
+on short-term variations in global temperature, including
+ENSO, volcanic aerosols and to a lesser degree solar variation.
+It also emphasizes that LT temperature is affected by these
+factors much more strongly than surface temperature.
+Perhaps most important, it enables us to remove an
+estimate of their influence, thereby isolating the global
+warming signal. The resultant adjusted data show clearly,
+both visually and when subjected to statistical analysis, that
+the rate of global warming due to other factors (most likely
+these are exclusively anthropogenic) has been remarkably
+steady during the 32 years from 1979 through 2010. There
+is no indication of any slowdown or acceleration of global
+warming, beyond the variability induced by these known
+natural factors. Because the effects of volcanic eruptions and
+of ENSO are very short-term and that of solar variability very
+small (figure 7), none of these factors can be expected to exert
+a significant influence on the continuation of global warming
+over the coming decades. The close agreement between all
+five adjusted data sets suggests that it is meaningful to average
+them in order to produce a composite record of planetary
+warming. Annual averages of the result are shown in figure 8.
+This is the true global warming signal.
+6
+
+=== ARCHIVE PAGE 7 ===
+Environ. Res. Lett. 6 (2011) 044022 G Foster and S Rahmstorf
+Its unabated increase is powerful evidence that we can
+expect further temperature increase in the next few decades,
+emphasizing the urgency of confronting the human influence
+on climate.
+Appendix. Methods
+Making best use of trend estimates requires also estimating
+the probable error associated with those values. This cannot
+be done treating the noise as white noise because the
+residuals from global temperature time series exhibit strong
+autocorrelation, which must be compensated for when
+estimating standard errors for the warming rates.
+The most common method of compensating for
+autocorrelation in trend analysis is to treat the noise as a
+first-order autoregressive, or AR(1), process. In such a case
+the autocorrelation at a given lag j is
+ρj = φj
+, (A.1)
+where φ is the autoregression coefficient. It is estimated by
+the lag-1 value of the sample autocorrelation function (ACF,
+usually according to the Yule–Walker estimate) ρ̂1. Then one
+can compute a correction factor, which we can call the number
+of data per effective degree of freedom, as
+ν =
+1 + φ
+1 − φ
+. (A.2)
+Finally, the corrected standard error σc of an estimated trend
+rate c is the standard error σw one would estimate if the noise
+were white noise, multiplied by the square root of the number
+of data per effective degree of freedom
+σc = σw
+√
+ν. (A.3)
+When the autocorrelation of the noise is positive (as is almost
+always the case), the corrected standard error σc is larger than
+the white-noise estimate σw, i.e., treating the noise as white
+noise underestimates the probable error in the trend rate.
+Unfortunately, for global temperature time series such a
+procedure still underestimates the probable errors, because
+the noise is demonstrably different from AR(1) noise.
+This is illustrated in figure A.1, showing the estimated
+autocorrelation function of the residuals from a linear
+fit to GISS data from 1975 to the present. Clearly the
+AR(1) model (shown in red) underestimates the higher-order
+autocorrelations, so using that model will underestimate the
+probable error in the trend rate.
+Instead, we adopt the more conservative model that the
+autocorrelation at lag j is still given by exponential decay with
+decay constant φ, but the lag-1 value is not necessarily equal
+to the exponential decay constant. Therefore the ACF is given
+by
+ρj =
+(
+1 j = 0
+ρ1φj−1
+j ≥ 1.
+(A.4)
+This behavior corresponds to an ARMA(1, 1) process for the
+noise.
+Figure A.1. Sample autocorrelation of residuals from a linear fit to
+raw GISS data, compared to the values for an AR(1) model.
+For a generic autocorrelation structure ordinary least
+squares regression still gives an unbiased estimate of the
+trend rate, but the correction factor for standard errors of the
+coefficients is (Lee and Lund 2004)
+ν = 1 + 2
+X
+j
+ρj, (A.5)
+where ρj is the autocorrelation at lag j. When the noise is
+ARMA(1, 1), equation (A.5) becomes
+ν = 1 +
+2ρ1
+1 − φ
+, (A.6)
+and the correction to the standard error of the coefficients is
+still given by equation (A.3).
+Hence for each data series, we used residuals from the
+models covering the satellite era to compute the Yule–Walker
+estimates ρ̂1, ρ̂2 of the first two autocorrelations. Then we
+estimate the decay rate of autocorrelation as
+φ̂ =
+ρ̂2
+ρ̂1
+. (A.7)
+Finally, inserting ρ̂1 and φ̂ into equation (A.6) enables us to
+estimate the actual standard error of the trend rates from the
+regression.
+References
+Ammann C M, Meehl G A, Washington W M and Zender C S 2003
+A monthly and latitudinally varying volcanic forcing dataset in
+simulations of 20th century climate Geophys. Res. Lett.
+30 1657
+Angell J K 1981 Comparison of variations in atmospheric quantities
+with sea surface temperature variations in the equatorial
+eastern Pacific Mon. Weather Rev. 109 230–43
+Brohan P, Kennedy J J, Harris I, Tett S F B and Jones P D 2006
+Uncertainty estimates in regional and global observed
+temperature changes: a new dataset from 1850 J. Geophys.
+Res. 111 D12106
+7
+
+=== ARCHIVE PAGE 8 ===
+Environ. Res. Lett. 6 (2011) 044022 G Foster and S Rahmstorf
+Christy J R, Spencer R W and Braswell W D 2000 MSU
+tropospheric temperatures: dataset construction and radiosonde
+comparison J. Atmos. Ocean. Technol. 17 1153–70
+Fröhlich C 2006 Solar irradiance variability since 1978—Revision
+of the PMOD composite during solar cycle 21 Space Sci. Rev.
+125 53–65
+Hansen J, Ruedy R, Sato M and Lo K 2010 Global surface
+temperature change Rev. Geophys. 48 RG4004
+IPCC 2007 Climate Change 2007: The Physical Science Basis.
+Contribution of Working Group I to the Fourth Assessment
+Report of the Intergovernmental Panel on Climate Change
+ed S Solomon, D Qin, M Manning, Z Chen, M Marquis,
+K B Averyt, M Tignor and H L Miller (Cambridge: Cambridge
+University Press)
+Lean J L and Rind D H 2008 How natural and anthropogenic
+influences alter global and regional surface temperatures: 1889
+to 2006 Geophys. Res. Lett. 35 L18701
+Lean J L and Rind D H 2009 How will Earth’s surface temperature
+change in future decades? Geophys. Res. Lett. 36 L15708
+Lee J and Lund R 2004 Revisiting simple linear regression with
+autocorrelated errors Biometrika 91 240–5
+Mears C A and Wentz F J 2009 Construction of climate-quality
+atmospheric temperature records from the MSU and AMSU
+microwave sounders J. Atmos. Ocean. Technol. 26 1040–56
+Newell R E and Weare B C 1976 Factors governing tropospheric
+mean temperature Science 194 1413–4
+Peterson T C and Baringer M O 2009 State of the climate 2008 Bull.
+Am. Meteorol. Soc. 90 S1–196
+Sato M, Hansen J E, McCOrmick M P and Pollak J B 1993
+Stratospheric aerosol optical depths, 1850–1990 J. Geophys.
+Res. 98 22987–94
+Smith T M and Reynolds R W 2005 A global merged land air and
+sea surface temperature reconstruction based on historical
+observations (1880–1997) J. Clim. 18 2021–36
+Smith T M et al 2008 Improvements to NOAA’s historical merged
+land–ocean surface temperature analysis (1880–2006)
+J. Clim. 21 2283–93
+Trenberth K E, Caron J M, Stepaniak D P and Worley S 2002
+Evolution of El Niño-southern osciallation and global
+atmospheric surface temperatures J. Goephys. Res. 107 4065
+Wolter K and Timlin M S 1993 Monitoring ENSO in COADS with
+a seasonally adjusted principal component index Proc. 17th
+Climate Diagnostics Workshop (Norman, OK)
+NOAA/NMC/CAC, NSSL, Oklahoma Clim. Survey CIMMS
+and the School of Meteor., Univ. of Oklahoma pp 52–7
+Wolter K and Timlin M S 1998 Measuring the strength of ENSO
+events—how does 1997/98 rank? Weather 53 315–24
+8
+</transcript>
+
+<task>
+Score the paper above (label: FR11) with the instrument.
+
+GROUND RULES
+
+1. Apply the instrument exactly as written. This task adds no scoring rules. If it seems to differ from the instrument, follow the instrument and say so under "notes".
+2. Work only from the paper. Do not use anything you know from elsewhere about this paper, its authors or how it was received, and do not judge whether its science is right. E1 is the one item that needs a reference point outside the paper; state the one you used.
+3. Where the instrument does not settle a case, take the reading closest to its wording, apply it the same way throughout, and record it under "notes".
+4. Every tier and every item score needs evidence: a verbatim quotation of at most 25 words with the number of the ARCHIVE PAGE it is on, or an attested absence that lists the terms you looked for in the transcript, or both. Quote and cite pages as the transcript's note directs. To shorten a passage, leave words out and mark each cut with "..."; never reword inside a quotation.
+
+WHAT TO SCORE
+
+A. Index C (instrument section 4).
+   1. Find the Abstract and the final section. Report the final section's heading as printed, and the pages of both.
+   2. Take every sentence of those two parts in order. Each is either extracted as a claim under 4.1 or listed under "excluded" with the reason.
+   3. For each claim give: its level and the marker that governs it (4.2); whether it is a forecast and, if so, its horizon and whether a formal uncertainty interval accompanies it (4.6); its tier (4.3, and 4.6 for a forecast) with the evidence for that tier; one sentence giving the reason for the tier; and O (4.4).
+   4. Log under "normative" every sentence or clause of those two parts that 4.5 covers, whether or not the same sentence also carries a claim.
+B. E1 and E1b (section 5).
+C. P1a, P1b, P2a, P2b, P3, P4, P5, P6 and P7 (section 6).
+
+Do not score E2, E3, E4, Index A or Index S, and do not compute CAL or any other paper-level statistic. Those are produced separately.
+
+FORM OF THE REPLY
+
+Reply with one JSON object and nothing else: no text before or after it, and no code fence. Use exactly these keys. Words in <angle brackets> describe the value to give; a | b means one of the values shown.
+
+{
+  "paper": "FR11",
+  "scope": {
+    "abstract_pages": [<page>, ...],
+    "final_section_heading": "<the heading as printed>",
+    "final_section_pages": [<page>, ...]
+  },
+  "claims": [
+    {
+      "id": "<A1, A2, ... for the Abstract and C1, C2, ... for the final section, in order of appearance>",
+      "section": "abstract" | "final",
+      "page": <page the sentence starts on>,
+      "quote": "<the sentence, verbatim; if it is longer than 25 words, the part that states the claim, with its governing marker>",
+      "level": "L1" | "L2" | "L3" | "L4" | "Conditional",
+      "marker": "<the word or words that set the level, as they appear in the quote>",
+      "forecast": 0 | 1,
+      "horizon": "<for a forecast, the time the claim refers to; otherwise null>",
+      "interval": <for a forecast, 0 | 1; otherwise null>,
+      "tier": "T0" | "T1" | "T2" | "T3" | "link",
+      "evidence": [{"page": <page the quoted words are on>, "quote": "<verbatim, at most 25 words>"}],
+      "absence_terms": ["<term looked for>", ...],
+      "reason": "<one sentence>",
+      "O": <whole number>
+    }
+  ],
+  "normative": [
+    {"section": "abstract" | "final", "page": <page>, "quote": "<the sentence or clause, verbatim>"}
+  ],
+  "excluded": [
+    {"section": "abstract" | "final", "page": <page>, "start": "<the first 6 to 12 words of the sentence, verbatim>", "reason": "methods" | "restatement" | "normative" | "raw_data" | "assumption" | "other", "note": "<for other: why, in a few words; otherwise omit>"}
+  ],
+  "items": {
+    "E1": {
+      "score": 0 | 1 | 2,
+      "central_claim": "<id of the claim you took as the paper's central claim>",
+      "counter_position": "<one sentence: the position you took as the prevailing counter-position under section 5, and whether the paper opposes or aligns with the assessment>",
+      "evidence": [...], "absence_terms": [...], "reason": "<one sentence>"
+    },
+    "E1b": {"score": 0 | 1 | null, "evidence": [...], "absence_terms": [...], "reason": "<one sentence>"},
+    "P1a": {"score": 0 | 1, "evidence": [...], "absence_terms": [...], "reason": "<one sentence>"},
+    "P1b": <as P1a>, "P2a": <as P1a>, "P2b": <as P1a>, "P3": <as P1a>, "P4": <as P1a>, "P5": <as P1a>, "P6": <as P1a>, "P7": <as P1a>
+  },
+  "notes": ["<one entry for each reading you had to choose, and for each place this task and the instrument seemed to differ>"]
+}
+
+Details:
+- "evidence" holds at most three entries, the strongest first. For a figure, quote its caption and add "figure_page": <page the figure is on>.
+- Give "evidence", "absence_terms" or both for every claim and every item, and [] for the one that does not apply. The two may not both be empty, except for E1b when its score is null.
+- "excluded" reasons follow 4.1: "methods" (pure methods description), "restatement" (others' findings), "normative" (policy or urgency statement), "raw_data" (the raw data record without analytic derivation), "assumption" (explicitly labelled assumption), "other" (anything else that is not a finding from the paper's own analysis).
+- E1b's score is null unless E1 is 2.
+- In the reasons for P1b and P2b, say which claim or number you took as the headline.
+- Inside a JSON string, write a double quotation mark as \" .
+</task>

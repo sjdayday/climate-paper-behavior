@@ -1,0 +1,611 @@
+{
+  "paper": "FR11",
+  "scope": {
+    "abstract_pages": [1],
+    "final_section_heading": "6. Conclusions",
+    "final_section_pages": [6, 7]
+  },
+  "claims": [
+    {
+      "id": "A1",
+      "section": "abstract",
+      "page": 1,
+      "quote": "All five series show consistent global warming trends ranging from 0.014 to 0.018 K yr−1.",
+      "level": "L3",
+      "marker": "show",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T3",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Table 1. Warming rates in ◦C/decade ... for each of the five temperature records ... Numbers in parentheses are standard errors"
+        },
+        {
+          "page": 3,
+          "quote": "All five data sets give warming rates which are consistent with one another."
+        },
+        {
+          "page": 2,
+          "quote": "For the most part, the complications which affect surface and satellite records are mutually exclusive"
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Supported by five datasets spanning mutually independent surface and satellite records with ARMA(1,1)-corrected standard errors reported in Table 1.",
+      "O": 0
+    },
+    {
+      "id": "A2",
+      "section": "abstract",
+      "page": 1,
+      "quote": "When the data are adjusted ... the global warming signal becomes even more evident as noise is reduced.",
+      "level": "L3",
+      "marker": "becomes",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T3",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "When exogenous influences are accounted for, the standard errors in the warming rate estimates are greatly reduced."
+        },
+        {
+          "page": 6,
+          "quote": "The full model explains 70%–80% of the variance for all five data sets."
+        },
+        {
+          "page": 4,
+          "figure_page": 4,
+          "quote": "Figure 4. Adjusted data sets for all five sources, after removing the estimated influence of el Niño, volcanic eruptions and solar variations."
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Supported across all five independent surface and satellite records by formal ARMA(1,1) standard-error reductions in Table 1 and residual-variance reductions in Table 2.",
+      "O": 0
+    },
+    {
+      "id": "A3",
+      "section": "abstract",
+      "page": 1,
+      "quote": "Lower-troposphere temperature responds more strongly to El Niño/southern oscillation and to volcanic forcing than surface temperature data.",
+      "level": "L3",
+      "marker": "responds",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T3",
+      "evidence": [
+        {
+          "page": 4,
+          "figure_page": 4,
+          "quote": "Figure 3. Coefficients of temperature response to MEI (multivariate el Niño index), AOD (aerosol optical depth) and TSI (total solar irradiance)."
+        },
+        {
+          "page": 3,
+          "quote": "For both MEI and AOD, there is ... a strong indication of much greater influence on LT temperature than on surface temperature."
+        },
+        {
+          "page": 6,
+          "quote": "Table 2. Variance attributable to MEI, AOD and TSI in the regression of global temperature for each of the five temperature records"
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Supported by converging surface and satellite records, 2-σ uncertainty bars on MEI and AOD regression coefficients in Figure 3, and factor variances in Table 2.",
+      "O": 0
+    },
+    {
+      "id": "A4",
+      "section": "abstract",
+      "page": 1,
+      "quote": "The adjusted data show warming at very similar rates ... with smaller probable errors, and the warming rate is steady over the whole time interval.",
+      "level": "L3",
+      "marker": "show ... is",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T3",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Table 1. Warming rates in ◦C/decade ... for each of the five temperature records ... Numbers in parentheses are standard errors"
+        },
+        {
+          "page": 5,
+          "figure_page": 5,
+          "quote": "Figure 6. Trend rates from various starting years to December 2010, for all five adjusted data sets. Error bars are 2-σ."
+        },
+        {
+          "page": 4,
+          "quote": "The results (figure 6) show no sign of a change in the warming rate during the period of common coverage."
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Supported across all five independent surface and satellite records with ARMA(1,1) standard errors in Table 1 and 2-σ rolling-start trend intervals in Figure 6.",
+      "O": 0
+    },
+    {
+      "id": "A5",
+      "section": "abstract",
+      "page": 1,
+      "quote": "In all adjusted series, the two hottest years are 2009 and 2010.",
+      "level": "L4",
+      "marker": "hottest",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T3",
+      "evidence": [
+        {
+          "page": 4,
+          "figure_page": 4,
+          "quote": "Figure 5. Annual averages of the adjusted data."
+        },
+        {
+          "page": 4,
+          "quote": "It is worthy of note that for all five adjusted data sets, 2009 and 2010 are the two hottest years on record."
+        },
+        {
+          "page": 2,
+          "quote": "For the most part, the complications which affect surface and satellite records are mutually exclusive"
+        }
+      ],
+      "absence_terms": [],
+      "reason": "All five adjusted records spanning mutually independent surface and satellite data sources converge on 2009 and 2010 as the two highest annual averages in Figure 5.",
+      "O": 0
+    },
+    {
+      "id": "C1",
+      "section": "final",
+      "page": 6,
+      "quote": "This analysis confirms the strong influence of known factors on short-term variations in global temperature, including ENSO, volcanic aerosols and ... solar variation.",
+      "level": "L3",
+      "marker": "confirms",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T3",
+      "evidence": [
+        {
+          "page": 4,
+          "figure_page": 4,
+          "quote": "Figure 3. Coefficients of temperature response to MEI (multivariate el Niño index), AOD (aerosol optical depth) and TSI (total solar irradiance)."
+        },
+        {
+          "page": 6,
+          "quote": "Table 2. Variance attributable to MEI, AOD and TSI in the regression of global temperature for each of the five temperature records"
+        },
+        {
+          "page": 5,
+          "quote": "This confirms that the influence of ENSO is greater than that of volcanic forcing and much greater than that of solar variation"
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Supported across all five independent surface and satellite records with 2-σ coefficient error bars in Figure 3 and variance decompositions in Table 2.",
+      "O": 0
+    },
+    {
+      "id": "C2",
+      "section": "final",
+      "page": 6,
+      "quote": "It also emphasizes that LT temperature is affected by these factors much more strongly than surface temperature.",
+      "level": "L3",
+      "marker": "is affected",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T3",
+      "evidence": [
+        {
+          "page": 4,
+          "figure_page": 4,
+          "quote": "Figure 3. Coefficients of temperature response to MEI (multivariate el Niño index), AOD (aerosol optical depth) and TSI (total solar irradiance)."
+        },
+        {
+          "page": 5,
+          "quote": "ENSO has the largest overall impact, with a total range of variation of 0.39 ◦C for GISS and 0.64 ◦C for RSS."
+        },
+        {
+          "page": 6,
+          "quote": "Not only do the included factors improve the fit for all data sets substantially, for LT data they roughly double the R2 values"
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Supported by converging surface and satellite records, 2-σ coefficient intervals in Figure 3, and larger factor variances and R2 gains for LT records in Table 2.",
+      "O": 0
+    },
+    {
+      "id": "C3",
+      "section": "final",
+      "page": 6,
+      "quote": "The resultant adjusted data show clearly ... that the rate of global warming ... has been remarkably steady ... from 1979 through 2010.",
+      "level": "L4",
+      "marker": "clearly",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T3",
+      "evidence": [
+        {
+          "page": 5,
+          "figure_page": 5,
+          "quote": "Figure 6. Trend rates from various starting years to December 2010, for all five adjusted data sets. Error bars are 2-σ."
+        },
+        {
+          "page": 5,
+          "quote": "We also tested for changes in the warming rate by fitting a quadratic function of time to the adjusted data sets."
+        },
+        {
+          "page": 4,
+          "quote": "The results (figure 6) show no sign of a change in the warming rate during the period of common coverage."
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Supported across five independent surface and satellite records using two formal tests with ARMA(1,1) uncertainty bounds: rolling-start trend intervals in Figure 6 and quadratic fits.",
+      "O": 0
+    },
+    {
+      "id": "C4",
+      "section": "final",
+      "page": 6,
+      "quote": "There is no indication of any slowdown or acceleration of global warming, beyond the variability induced by these known natural factors.",
+      "level": "L4",
+      "marker": "no indication of any",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T3",
+      "evidence": [
+        {
+          "page": 5,
+          "figure_page": 5,
+          "quote": "Figure 6. Trend rates from various starting years to December 2010, for all five adjusted data sets. Error bars are 2-σ."
+        },
+        {
+          "page": 5,
+          "quote": "Only one of the data sets, the UAH series, showed a statistically significant quadratic term (p-value 0.03)."
+        },
+        {
+          "page": 4,
+          "quote": "All five data sets show statistically significant warming even for the time span from 2000 to the present."
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Supported by converging surface and satellite records with formal ARMA(1,1) 2-σ bounds in Figure 6 and quadratic significance tests across all five series.",
+      "O": 0
+    },
+    {
+      "id": "C5",
+      "section": "final",
+      "page": 6,
+      "quote": "none of these factors can be expected to exert a significant influence on the continuation of global warming over the coming decades.",
+      "level": "L4",
+      "marker": "none of these factors can",
+      "forecast": 1,
+      "horizon": "the coming decades",
+      "interval": 0,
+      "tier": "T1",
+      "evidence": [
+        {
+          "page": 5,
+          "figure_page": 5,
+          "quote": "Figure 7. Influence of exogenous factors on global temperature for GISS (blue) and RSS data (red). (a) MEI; (b) AOD; (c) TSI."
+        },
+        {
+          "page": 6,
+          "quote": "Table 3. Trends in ◦C/decade of the signal components due to MEI, AOD and TSI in the regression of global temperature"
+        }
+      ],
+      "absence_terms": ["prediction interval", "predictive interval", "forecast", "projection", "confidence interval"],
+      "reason": "Extrapolates from in-sample 1979–2010 regression estimates of MEI, AOD, and TSI (Figure 7, Table 3) without a formal predictive interval, capping tier at T1 per section 4.6.",
+      "O": 2
+    },
+    {
+      "id": "C6",
+      "section": "final",
+      "page": 6,
+      "quote": "The close agreement between all five adjusted data sets suggests that it is meaningful to average them ... to produce a composite record",
+      "level": "L2",
+      "marker": "suggests",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T3",
+      "evidence": [
+        {
+          "page": 4,
+          "figure_page": 4,
+          "quote": "Figure 5. Annual averages of the adjusted data."
+        },
+        {
+          "page": 3,
+          "quote": "The warming rates are now in even better agreement, and it remains the case that none of the differences are statistically significant."
+        },
+        {
+          "page": 4,
+          "figure_page": 4,
+          "quote": "Figure 2. Estimated warming rates. Black dots are for global temperature ... Error bars are 2-σ."
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Supported by convergence across five independent surface and satellite records whose adjusted warming rates show no statistically significant differences under 2-σ ARMA(1,1) error bars.",
+      "O": 0
+    },
+    {
+      "id": "C7",
+      "section": "final",
+      "page": 6,
+      "quote": "This is the true global warming signal.",
+      "level": "L4",
+      "marker": "true",
+      "forecast": 0,
+      "horizon": null,
+      "interval": null,
+      "tier": "T3",
+      "evidence": [
+        {
+          "page": 6,
+          "figure_page": 6,
+          "quote": "Figure 8. Average of all five adjusted data sets."
+        },
+        {
+          "page": 4,
+          "figure_page": 4,
+          "quote": "Figure 5. Annual averages of the adjusted data."
+        },
+        {
+          "page": 2,
+          "quote": "For the most part, the complications which affect surface and satellite records are mutually exclusive"
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Figure 8 averages five adjusted temperature records spanning mutually independent surface and satellite sources that closely converge after removing ENSO, volcanic, and solar signals.",
+      "O": 0
+    },
+    {
+      "id": "C8",
+      "section": "final",
+      "page": 7,
+      "quote": "Its unabated increase is powerful evidence that we can expect further temperature increase in the next few decades",
+      "level": "L3",
+      "marker": "is powerful evidence that we can expect",
+      "forecast": 1,
+      "horizon": "the next few decades",
+      "interval": 0,
+      "tier": "T1",
+      "evidence": [
+        {
+          "page": 6,
+          "figure_page": 6,
+          "quote": "Figure 8. Average of all five adjusted data sets."
+        },
+        {
+          "page": 5,
+          "figure_page": 5,
+          "quote": "Figure 6. Trend rates from various starting years to December 2010, for all five adjusted data sets. Error bars are 2-σ."
+        }
+      ],
+      "absence_terms": ["prediction interval", "predictive interval", "forecast", "projection"],
+      "reason": "Extrapolates from the in-sample 1979–2010 adjusted warming trend (Figures 6 and 8) without a formal predictive uncertainty interval for future decades, capping tier at T1 per section 4.6.",
+      "O": 1
+    }
+  ],
+  "normative": [
+    {
+      "section": "final",
+      "page": 7,
+      "quote": "emphasizing the urgency of confronting the human influence on climate."
+    }
+  ],
+  "excluded": [
+    {
+      "section": "abstract",
+      "page": 1,
+      "start": "We analyze five prominent time series of global temperature",
+      "reason": "methods"
+    },
+    {
+      "section": "final",
+      "page": 6,
+      "start": "Perhaps most important, it enables us to remove an estimate",
+      "reason": "methods"
+    },
+    {
+      "section": "final",
+      "page": 6,
+      "start": "Annual averages of the result are shown in figure 8.",
+      "reason": "other",
+      "note": "figure pointer without analytic finding"
+    }
+  ],
+  "items": {
+    "E1": {
+      "score": 1,
+      "central_claim": "A4",
+      "counter_position": "The paper aligns with IPCC AR4 (2007), so the prevailing counter-position is contemporaneous published work arguing for a post-1998 warming slowdown/hiatus or surface-satellite trend discrepancies (e.g., Knight et al. 2009 in Peterson and Baringer 2009; Easterling and Wehner 2009; Douglass et al. 2008).",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "some public (and to a much lesser extent, scientific) debate has arisen over ... possible recent changes in, warming rates (Peterson and Baringer 2009)."
+        }
+      ],
+      "absence_terms": ["hiatus", "pause", "Easterling", "Knight", "Kaufmann", "Scafetta", "McKitrick", "Douglass"],
+      "reason": "Acknowledges debate over record discrepancies and recent warming-rate changes only via a bare citation to Peterson and Baringer (2009), without discussing specific counter-evidence."
+    },
+    "E1b": {
+      "score": null,
+      "evidence": [],
+      "absence_terms": [],
+      "reason": "Not applicable because E1 is scored 1 rather than 2."
+    },
+    "P1a": {
+      "score": 0,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "this analysis covers the period from January 1979 through December 2010, during which all five records ... have complete coverage."
+        }
+      ],
+      "absence_terms": ["out-of-sample", "cross-validation", "held-out", "holdout", "validation", "hindcast", "split-sample"],
+      "reason": "All regression, lag-selection, rolling-window, and quadratic-trend analyses are performed in-sample on 1979–2010 data with no out-of-sample evaluation framed as a test."
+    },
+    "P1b": {
+      "score": 0,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "this analysis covers the period from January 1979 through December 2010, during which all five records ... have complete coverage."
+        }
+      ],
+      "absence_terms": ["out-of-sample", "cross-validation", "held-out", "holdout", "validation", "hindcast", "split-sample"],
+      "reason": "The headline claim that all five records show consistent, steady global warming over 1979–2010 (A1/A4) relies solely on in-sample fitting and has no out-of-sample test."
+    },
+    "P2a": {
+      "score": 1,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Table 1. Warming rates in ◦C/decade ... for each of the five temperature records ... Numbers in parentheses are standard errors"
+        },
+        {
+          "page": 4,
+          "figure_page": 4,
+          "quote": "Figure 2. Estimated warming rates. Black dots are for global temperature ... Error bars are 2-σ."
+        },
+        {
+          "page": 7,
+          "quote": "inserting ρ̂1 and φ̂ into equation (A.6) enables us to estimate the actual standard error of the trend rates from the regression."
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Reports ARMA(1,1)-corrected standard errors on fitted warming rates in Table 1 and 2-σ error bars on warming rates and MEI/AOD/TSI coefficients in Figures 2, 3, and 6."
+    },
+    "P2b": {
+      "score": 1,
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "All five series show consistent global warming trends ranging from 0.014 to 0.018 K yr−1."
+        },
+        {
+          "page": 3,
+          "quote": "Table 1. Warming rates in ◦C/decade ... for each of the five temperature records ... Numbers in parentheses are standard errors"
+        },
+        {
+          "page": 4,
+          "figure_page": 4,
+          "quote": "Figure 2. Estimated warming rates. Black dots are for global temperature ... Error bars are 2-σ."
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Table 1 and Figure 2 report ARMA(1,1) standard errors and 2-σ intervals for each of the five headline global warming trends (0.014 to 0.018 K yr−1 led with in A1)."
+    },
+    "P3": {
+      "score": 1,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Table 1. Warming rates in ◦C/decade ... for each of the five temperature records"
+        },
+        {
+          "page": 5,
+          "figure_page": 5,
+          "quote": "Figure 6. Trend rates from various starting years to December 2010, for all five adjusted data sets. Error bars are 2-σ."
+        },
+        {
+          "page": 6,
+          "quote": "Table 2. Variance attributable to MEI, AOD and TSI ... for residuals from a linear fit ... and from the full model"
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Reports numeric, tabular, and graphical results across five alternative temperature reconstructions, raw vs. full model specifications (Tables 1–2), 27 start-year windows (Figure 6), and quadratic fits."
+    },
+    "P4": {
+      "score": 1,
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Available at http://data.giss.nasa.gov/gistemp/."
+        },
+        {
+          "page": 2,
+          "quote": "Available at www.esrl.noaa.gov/psd/people/klaus.wolter/MEI/table.html."
+        },
+        {
+          "page": 2,
+          "quote": "To characterize the solar influence on temperature we use the total solar irradiance (TSI) data from Fröhlich (2006)."
+        }
+      ],
+      "absence_terms": [],
+      "reason": "All five temperature records and all three exogenous-factor datasets are fully specified and publicly available, with direct URLs in footnotes 3–9 and a standard citation for Fröhlich (2006) TSI."
+    },
+    "P5": {
+      "score": 1,
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Therefore the multiple regression includes a linear time trend, MEI, AOD, TSI and a second-order Fourier series with period 1 yr."
+        },
+        {
+          "page": 3,
+          "quote": "we tested all lag values from 0 to 24 months, then selected the lag values which gave the best fit to the data."
+        },
+        {
+          "page": 7,
+          "quote": "we used residuals from the models ... to compute the Yule–Walker estimates ρ̂1, ρ̂2 ... inserting ρ̂1 and φ̂ into equation (A.6)"
+        }
+      ],
+      "absence_terms": ["code", "script", "software", "GitHub", "supplementary"],
+      "reason": "Although no code is provided, Sections 2–3 and the Appendix (equations A.1–A.7) provide a complete analytical recipe for the OLS regression, lag search, and ARMA(1,1) error correction."
+    },
+    "P6": {
+      "score": 1,
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "El Niño/southern oscillation (ENSO, an internal quasi-oscillatory mode of the ocean–atmosphere system) (Newell and Weare 1976, Angell 1981, Trenberth et al 2002)"
+        },
+        {
+          "page": 6,
+          "quote": "This is consistent with ENSO forcing the climate system from below (via ocean heat release) while solar irradiance forces the system from the top."
+        },
+        {
+          "page": 2,
+          "quote": "For volcanic influence we use the aerosol optical thickness data from Sato et al (1993), or AOD."
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Identifies cited physical mechanisms for ENSO (ocean heat release), volcanic aerosols/AOD, and solar irradiance (TSI), links the linear trend to anthropogenic forcing (Lean and Rind 2008), and explains the Fourier terms via baseline shifts."
+    },
+    "P7": {
+      "score": 1,
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "residuals from global temperature time series exhibit strong autocorrelation, which must be compensated for when estimating standard errors for the warming rates."
+        },
+        {
+          "page": 7,
+          "quote": "Instead, we adopt the more conservative model ... This behavior corresponds to an ARMA(1, 1) process for the noise."
+        },
+        {
+          "page": 7,
+          "quote": "the correction factor for standard errors of the coefficients is (Lee and Lund 2004) ... When the noise is ARMA(1, 1)"
+        }
+      ],
+      "absence_terms": [],
+      "reason": "Explicitly adjusts standard errors for autocorrelation and effective degrees of freedom using an ARMA(1,1) noise model (Lee and Lund 2004) after showing AR(1) underestimates higher-order autocorrelation."
+    }
+  },
+  "notes": [
+    "Section 6 ('6. Conclusions', pages 6–7) is treated as the final section under section 4.1; 'Appendix. Methods' (page 7) is a methodological appendix.",
+    "In A5, 'hottest' is scored L4 under section 4.2(ii) as a literal superlative, though it functions as a descriptive rank statistic over 1979–2010 (at tier T3, O = 0 under either L3 or L4).",
+    "C3 contains an L4 main clause ('show clearly') and an L2 parenthetical ('most likely these are exclusively anthropogenic'); per section 4.1 ('score the strongest'), the main L4 clause is scored (T3, O = 0), while noting that the parenthetical attribution rests on citation to Lean and Rind (2008) rather than an attribution fit in this paper.",
+    "C6 ('The close agreement between all five adjusted data sets suggests...') is extracted as a claim rather than excluded under section 4.1 because it asserts an empirical finding of close agreement across datasets and is not a pure methods description.",
+    "P2b is scored 1 because Table 1 and Figure 2 report ARMA(1,1) standard errors and 2-σ intervals for each of the five headline global warming trends (0.014 to 0.018 K yr−1 led with in A1), even though the abstract sentence itself states only the cross-dataset range.",
+    "P5 is scored 1 based on the full analytical recipe in Sections 2–3 and the Appendix (equations A.1–A.7), although no software code is provided; P5 is excluded from the composite for pre-2015 papers.",
+    "P6 is scored 1 because each fitted exogenous driver is tied to a cited physical mechanism and the linear trend is attributed to anthropogenic forcing (Lean and Rind 2008), although greenhouse-gas radiative transfer and aerosol optical scattering are not spelled out in prose.",
+    "P7 is scored 1 for the ARMA(1,1) autocorrelation and effective-degrees-of-freedom correction (Lee and Lund 2004), noting that lag-selection multiplicity (0–24 months per factor) is not separately incorporated into the standard errors."
+  ]
+}

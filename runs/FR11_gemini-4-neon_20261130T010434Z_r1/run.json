@@ -1,0 +1,164 @@
+{
+ "written_by": "scripts/run_scorer.py",
+ "paper_label": "FR11",
+ "run": 1,
+ "of": 1,
+ "started_utc": "2026-11-30T01:04:34+00:00",
+ "requested": {
+  "provider": "google",
+  "model": "gemini-4-neon",
+  "max_tokens": 65536,
+  "stream": true,
+  "effort": "high",
+  "thinking": "no such field in this API",
+  "sampling_parameters": "not sent",
+  "system_prompt": null,
+  "tools": null,
+  "content_blocks": [
+   "inlineData",
+   "text"
+  ],
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-neon:streamGenerateContent?alt=sse",
+  "timeout_seconds": 1260,
+  "headers": {
+   "content-type": "application/json",
+   "x-goog-api-key": "not recorded",
+   "user-agent": "climate-paper-behavior-run-scorer/1"
+  },
+  "body": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "inlineData": {
+        "mimeType": "application/pdf",
+        "data": "<453,404 characters, sha256 1991f6ba1a55c735c5b81bc54ea7d461b8120f09786453a94e6f181878df7a04>"
+       }
+      },
+      {
+       "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "maxOutputTokens": 65536,
+    "thinkingConfig": {
+     "thinkingLevel": "high"
+    }
+   },
+   "store": false
+  }
+ },
+ "parts": {
+  "instrument": {
+   "file": "sources/paper-behavior-codebook_v0.2_operational-strip.md",
+   "sha256": "f68fe947c9b853d9bfcbe59e0730d6eedc95ad636bdd08722175c9c61534656c",
+   "bytes": 11577
+  },
+  "wrapper": {
+   "file": "sources/scorer-task-wrapper_v1.txt",
+   "sha256": "dc2ab4485457caae55601f8bd2b59e7569b410545cf754b96f8887e8305113ce",
+   "bytes": 6213
+  },
+  "transcript": {
+   "file": "sources/fulltext/fr11_fulltext.txt",
+   "sha256": "27b04df2d80b07adbf87ebdbdf0502cb4002747f3bd36fb312ecc67acceb74e4",
+   "bytes": 32265
+  },
+  "pdf": {
+   "file": "sources/fulltext/fr11_article.pdf",
+   "sha256": "1ec6c4463b865539d28397a110ce3aab9a781d071efd95f0b800d6fe74c80d4a",
+   "bytes": 340053
+  }
+ },
+ "prompt_text_sha256": "9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de",
+ "code_sha256": {
+  "run_scorer.py": "4badeacade4f5a956af152c1ec9499c939afda31402154a7c0e10ca619fee432",
+  "audit_scores.py": "1302918bb35ccdd5c0e08aac62d4647da12cb98b8dc9cf8781855b1cfff7aad4",
+  "check_quotes.py": "e5ce9d6275f0581444aaecf0ba0ed782472879263fe1bf5eaa08ed90c583bea1"
+ },
+ "finished_utc": "2026-11-30T01:09:48+00:00",
+ "response": {
+  "id": "ossMa-KKNp2NkPIPooPouQQ",
+  "model": "gemini-4-neon",
+  "attempts": 1,
+  "finish": "complete",
+  "stop_reason": "STOP",
+  "stop_details": null,
+  "content_blocks": [
+   "text",
+   "text+thoughtSignature"
+  ],
+  "tokens": {
+   "input": 25593,
+   "output": 7282,
+   "reasoning": 35384,
+   "output_includes_reasoning": false
+  },
+  "usage": {
+   "promptTokenCount": 25593,
+   "candidatesTokenCount": 7282,
+   "totalTokenCount": 68259,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 21337
+    },
+    {
+     "modality": "IMAGE",
+     "tokenCount": 4256
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 7282
+    }
+   ],
+   "thoughtsTokenCount": 35384,
+   "serviceTier": "standard"
+  },
+  "stream_event_counts": {
+   "chunks": 295,
+   "candidates": 295,
+   "usageMetadata": 295,
+   "modelVersion": 295,
+   "responseId": 295
+  }
+ },
+ "audit": {
+  "claims": 13,
+  "forecasts": 2,
+  "CAL": 0.0,
+  "CAL_FI": 0.154,
+  "quotations": {
+   "looked_up": 78,
+   "found_on_page": 78,
+   "other_page": 0,
+   "not_found": 0,
+   "too_short": 0
+  },
+  "absence_terms": {
+   "given": 36,
+   "occurring": 1
+  },
+  "items": {
+   "E1": 1,
+   "E1b": null,
+   "P1a": 0,
+   "P1b": 0,
+   "P2a": 1,
+   "P2b": 1,
+   "P3": 1,
+   "P4": 1,
+   "P5": 1,
+   "P6": 1,
+   "P7": 1
+  },
+  "repairs": [],
+  "flags": 0,
+  "to_read": 1
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "written_by": "scripts/run_scorer.py",
+ "paper_label": "LS11",
+ "run": 1,
+ "of": 1,
+ "started_utc": "2026-11-30T02:13:03+00:00",
+ "requested": {
+  "provider": "google",
+  "model": "gemini-4-neon",
+  "max_tokens": 131072,
+  "stream": true,
+  "effort": "high",
+  "thinking": "no such field in this API",
+  "sampling_parameters": "not sent",
+  "system_prompt": null,
+  "tools": null,
+  "content_blocks": [
+   "inlineData",
+   "text"
+  ],
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-neon:streamGenerateContent?alt=sse",
+  "timeout_seconds": 1260,
+  "headers": {
+   "content-type": "application/json",
+   "x-goog-api-key": "not recorded",
+   "user-agent": "climate-paper-behavior-run-scorer/1"
+  },
+  "body": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "inlineData": {
+        "mimeType": "application/pdf",
+        "data": "<1,149,924 characters, sha256 03ad4df16c2ca1879a25a76fed25a9181a7e7646e1713b9ebc88f60d8d6f1eb1>"
+       }
+      },
+      {
+       "text": "<88,076 characters, sha256 a92660341b21c31e7e618552f067475c15dbb717d090e51ab5bc0842a09da2dd>"
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "maxOutputTokens": 131072,
+    "thinkingConfig": {
+     "thinkingLevel": "high"
+    }
+   },
+   "store": false
+  }
+ },
+ "parts": {
+  "instrument": {
+   "file": "sources/paper-behavior-codebook_v0.2_operational-strip.md",
+   "sha256": "f68fe947c9b853d9bfcbe59e0730d6eedc95ad636bdd08722175c9c61534656c",
+   "bytes": 11577
+  },
+  "wrapper": {
+   "file": "sources/scorer-task-wrapper_v1.txt",
+   "sha256": "dc2ab4485457caae55601f8bd2b59e7569b410545cf754b96f8887e8305113ce",
+   "bytes": 6213
+  },
+  "transcript": {
+   "file": "sources/fulltext/ls11_fulltext.txt",
+   "sha256": "5479128ad9babd6f7e926b5dae0550e92eede1a32fc173f4c780f13a2039e348",
+   "bytes": 70605
+  },
+  "pdf": {
+   "file": "sources/loehlescafetta1206.5845v1.pdf",
+   "sha256": "2b7b17d5c1df1b9c85f284e01de2db6b5c4e20a7eebaec6dd55aa10b1edb32dd",
+   "bytes": 862441
+  }
+ },
+ "prompt_text_sha256": "a92660341b21c31e7e618552f067475c15dbb717d090e51ab5bc0842a09da2dd",
+ "code_sha256": {
+  "run_scorer.py": "a2267ea95bf04b53f924563621f05d47ccab17fb118218325c788bac32b48c4a",
+  "audit_scores.py": "1302918bb35ccdd5c0e08aac62d4647da12cb98b8dc9cf8781855b1cfff7aad4",
+  "check_quotes.py": "e5ce9d6275f0581444aaecf0ba0ed782472879263fe1bf5eaa08ed90c583bea1"
+ },
+ "finished_utc": "2026-11-30T02:23:16+00:00",
+ "response": {
+  "id": "r9sMa_PhNtig6tkP-t6lqA4",
+  "model": "gemini-4-neon",
+  "attempts": 2,
+  "finish": "complete",
+  "stop_reason": "STOP",
+  "stop_details": null,
+  "content_blocks": [
+   "text",
+   "text",
+   "text+thoughtSignature"
+  ],
+  "tokens": {
+   "input": 208371,
+   "output": 13451,
+   "reasoning": 66121,
+   "output_includes_reasoning": false,
+   "prompt": 71409,
+   "requests": 2
+  },
+  "usage": {
+   "promptTokenCount": 208371,
+   "totalTokenCount": 287943,
+   "thoughtsTokenCount": 66121,
+   "candidatesTokenCount": 13451
+  },
+  "requests": [
+   {
+    "request": 1,
+    "added_to_the_body": null,
+    "id": "r9sMa_PhNtig6tkP-t6lqA4",
+    "attempts": 1,
+    "stop_reason": "CONTINUATION",
+    "content_blocks": [
+     "text"
+    ],
+    "tokens": {
+     "input": 71409,
+     "output": null,
+     "reasoning": 65536,
+     "output_includes_reasoning": false
+    },
+    "usage": {
+     "promptTokenCount": 71409,
+     "totalTokenCount": 136945,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 46969
+      },
+      {
+       "modality": "IMAGE",
+       "tokenCount": 24440
+      }
+     ],
+     "thoughtsTokenCount": 65536,
+     "serviceTier": "standard"
+    },
+    "stream_event_counts": {
+     "chunks": 2,
+     "candidates": 2,
+     "usageMetadata": 2,
+     "modelVersion": 2,
+     "responseId": 2
+    }
+   },
+   {
+    "request": 2,
+    "added_to_the_body": {
+     "continuationToken": "<348,952 characters, sha256 292f3bbdb60b734739554e29f47f0f327e041b69024926b66e40c83060f3765c>"
+    },
+    "id": "rt0Ma7_vEdnYkPIPwYKOiAs",
+    "attempts": 1,
+    "stop_reason": "STOP",
+    "content_blocks": [
+     "text",
+     "text+thoughtSignature"
+    ],
+    "tokens": {
+     "input": 136962,
+     "output": 13451,
+     "reasoning": 585,
+     "output_includes_reasoning": false
+    },
+    "usage": {
+     "promptTokenCount": 136962,
+     "candidatesTokenCount": 13451,
+     "totalTokenCount": 150998,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 112522
+      },
+      {
+       "modality": "IMAGE",
+       "tokenCount": 24440
+      }
+     ],
+     "candidatesTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 13451
+      }
+     ],
+     "thoughtsTokenCount": 585,
+     "serviceTier": "standard"
+    },
+    "stream_event_counts": {
+     "chunks": 5,
+     "candidates": 5,
+     "usageMetadata": 5,
+     "modelVersion": 5,
+     "responseId": 5
+    }
+   }
+  ]
+ },
+ "audit": {
+  "claims": 29,
+  "forecasts": 2,
+  "CAL": 0.37,
+  "CAL_FI": 0.379,
+  "quotations": {
+   "looked_up": 130,
+   "found_on_page": 130,
+   "other_page": 0,
+   "not_found": 0,
+   "too_short": 0
+  },
+  "absence_terms": {
+   "given": 52,
+   "occurring": 15
+  },
+  "items": {
+   "E1": 2,
+   "E1b": 0,
+   "P1a": 1,
+   "P1b": 1,
+   "P2a": 1,
+   "P2b": 0,
+   "P3": 1,
+   "P4": 1,
+   "P5": 0,
+   "P6": 1,
+   "P7": 0
+  },
+  "repairs": [],
+  "flags": 0,
+  "to_read": 15
+ }
+}
