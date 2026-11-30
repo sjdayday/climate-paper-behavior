@@ -1,0 +1,113 @@
+{
+ "written_by": "scripts/run_scorer.py",
+ "paper_label": "FR11",
+ "run": 1,
+ "of": 1,
+ "started_utc": "2026-11-29T03:03:35+00:00",
+ "requested": {
+  "provider": "xai",
+  "model": "grok-4.7",
+  "max_tokens": 128000,
+  "stream": true,
+  "effort": "xhigh",
+  "thinking": "no such field in this API",
+  "sampling_parameters": "not sent",
+  "system_prompt": null,
+  "tools": null,
+  "content_blocks": [
+   "input_text"
+  ],
+  "endpoint": "https://api.x.ai/v1/responses",
+  "timeout_seconds": 1800,
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "not recorded",
+   "user-agent": "climate-paper-behavior-run-scorer/1"
+  },
+  "body": {
+   "model": "grok-4.7",
+   "max_output_tokens": 128000,
+   "input": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"
+      }
+     ]
+    }
+   ],
+   "store": false,
+   "reasoning": {
+    "effort": "xhigh"
+   },
+   "stream": true
+  }
+ },
+ "parts": {
+  "instrument": {
+   "file": "sources/paper-behavior-codebook_v0.2_operational-strip.md",
+   "sha256": "f68fe947c9b853d9bfcbe59e0730d6eedc95ad636bdd08722175c9c61534656c",
+   "bytes": 11577
+  },
+  "wrapper": {
+   "file": "sources/scorer-task-wrapper_v1.txt",
+   "sha256": "dc2ab4485457caae55601f8bd2b59e7569b410545cf754b96f8887e8305113ce",
+   "bytes": 6213
+  },
+  "transcript": {
+   "file": "sources/fulltext/fr11_fulltext.txt",
+   "sha256": "27b04df2d80b07adbf87ebdbdf0502cb4002747f3bd36fb312ecc67acceb74e4",
+   "bytes": 32265
+  },
+  "pdf": null
+ },
+ "prompt_text_sha256": "9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de",
+ "code_sha256": {
+  "run_scorer.py": "4b5674daf168d6e76b381839ec97ecfc19cfeadf33e36b44c695f1b9dd44ebd9",
+  "audit_scores.py": "031fb61880b37817942881e61f43d010cf0b08ce592fa105b7bc9ebca3a1516f",
+  "check_quotes.py": "e5ce9d6275f0581444aaecf0ba0ed782472879263fe1bf5eaa08ed90c583bea1"
+ },
+ "finished_utc": "2026-11-29T03:16:51+00:00",
+ "response": {
+  "id": "d77261b9-190f-905d-9220-1014be078bb1",
+  "model": "grok-4.7",
+  "attempts": 1,
+  "finish": "complete",
+  "stop_reason": "completed",
+  "stop_details": null,
+  "content_blocks": [
+   "reasoning",
+   "message[output_text]"
+  ],
+  "tokens": {
+   "input": 13516,
+   "output": 74161,
+   "reasoning": 68324,
+   "output_includes_reasoning": true
+  },
+  "usage": {
+   "input_tokens": 13516,
+   "input_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "output_tokens": 74161,
+   "output_tokens_details": {
+    "reasoning_tokens": 68324
+   },
+   "total_tokens": 87677,
+   "num_sources_used": 0,
+   "num_server_side_tools_used": 0,
+   "cost_in_usd_ticks": 4702700000,
+   "context_details": {
+    "input_tokens": 13516,
+    "output_tokens": 74170
+   }
+  },
+  "cost_usd_reported": 0.47027
+ },
+ "audit": {
+  "unreadable": "Illegal trailing comma before end of object: line 299 column 187 (char 12962)"
+ }
+}

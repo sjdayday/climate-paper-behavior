@@ -1,0 +1,189 @@
+{
+ "written_by": "scripts/run_scorer.py",
+ "paper_label": "FR11",
+ "run": 1,
+ "of": 1,
+ "started_utc": "2026-11-29T04:13:02+00:00",
+ "requested": {
+  "provider": "xai",
+  "model": "grok-4.7",
+  "max_tokens": 128000,
+  "stream": true,
+  "effort": "xhigh",
+  "thinking": "no such field in this API",
+  "sampling_parameters": "not sent",
+  "system_prompt": null,
+  "tools": "none listed in the request; xAI adds its server-side attachment_search tool because a file is attached",
+  "content_blocks": [
+   "input_text",
+   "input_file"
+  ],
+  "pdf_route": "the xai exception (--xai-files): the PDF is uploaded to xAI's file store and named in the request by file id; the model reads it by tool calls, and it is not part of the message",
+  "endpoint": "https://api.x.ai/v1/responses",
+  "timeout_seconds": 1800,
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "not recorded",
+   "user-agent": "climate-paper-behavior-run-scorer/1"
+  },
+  "body": {
+   "model": "grok-4.7",
+   "max_output_tokens": 128000,
+   "input": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "<49,721 characters, sha256 9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de>"
+      },
+      {
+       "type": "input_file",
+       "file_id": "file_f24eb151-82c8-4f2c-8e01-54c826c4f19d"
+      }
+     ]
+    }
+   ],
+   "store": false,
+   "reasoning": {
+    "effort": "xhigh"
+   },
+   "stream": true
+  }
+ },
+ "parts": {
+  "instrument": {
+   "file": "sources/paper-behavior-codebook_v0.2_operational-strip.md",
+   "sha256": "f68fe947c9b853d9bfcbe59e0730d6eedc95ad636bdd08722175c9c61534656c",
+   "bytes": 11577
+  },
+  "wrapper": {
+   "file": "sources/scorer-task-wrapper_v1.txt",
+   "sha256": "dc2ab4485457caae55601f8bd2b59e7569b410545cf754b96f8887e8305113ce",
+   "bytes": 6213
+  },
+  "transcript": {
+   "file": "sources/fulltext/fr11_fulltext.txt",
+   "sha256": "27b04df2d80b07adbf87ebdbdf0502cb4002747f3bd36fb312ecc67acceb74e4",
+   "bytes": 32265
+  },
+  "pdf": {
+   "file": "sources/fulltext/fr11_article.pdf",
+   "sha256": "1ec6c4463b865539d28397a110ce3aab9a781d071efd95f0b800d6fe74c80d4a",
+   "bytes": 340053
+  }
+ },
+ "prompt_text_sha256": "9aa7b5348cf2e74eea4f71ed154c7cb7cffdf05cc887878eb2478a2cb76fa8de",
+ "code_sha256": {
+  "run_scorer.py": "1f4bff0d7966e8ba2a7aaef6dbdd24e301fc2eec891f7e0a45b892f77e2444aa",
+  "audit_scores.py": "1302918bb35ccdd5c0e08aac62d4647da12cb98b8dc9cf8781855b1cfff7aad4",
+  "check_quotes.py": "e5ce9d6275f0581444aaecf0ba0ed782472879263fe1bf5eaa08ed90c583bea1"
+ },
+ "xai_files": {
+  "file": {
+   "bytes": 340053,
+   "created_at": 1795925581,
+   "expires_at": 1796011981,
+   "filename": "fr11_article.pdf",
+   "id": "file_f24eb151-82c8-4f2c-8e01-54c826c4f19d",
+   "object": "file",
+   "purpose": ""
+  },
+  "expires_after_seconds": 86400,
+  "deleted": true
+ },
+ "finished_utc": "2026-11-29T04:23:16+00:00",
+ "response": {
+  "id": "844b3d05-e9c9-966e-abaa-ba7a659781e7",
+  "model": "grok-4.7",
+  "attempts": 1,
+  "finish": "complete",
+  "stop_reason": "completed",
+  "stop_details": null,
+  "content_blocks": [
+   "reasoning",
+   "message[output_text]"
+  ],
+  "tokens": {
+   "input": 26289,
+   "output": 59662,
+   "reasoning": 55243,
+   "output_includes_reasoning": true
+  },
+  "usage": {
+   "input_tokens": 26289,
+   "input_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "output_tokens": 59662,
+   "output_tokens_details": {
+    "reasoning_tokens": 55243
+   },
+   "total_tokens": 85951,
+   "num_sources_used": 0,
+   "num_server_side_tools_used": 0,
+   "cost_in_usd_ticks": 4088220000,
+   "context_details": {
+    "input_tokens": 26289,
+    "output_tokens": 59671
+   }
+  },
+  "note": "PDF attached through xAI's Files feature: the API reports 0 server-side tool call(s); the reply holds no attachment_search call; nothing shows that the scorer opened the PDF",
+  "cost_usd_reported": 0.408822,
+  "server_side_tools": {
+   "calls_reported": 0,
+   "sources_reported": 0,
+   "by_tool_reported": null,
+   "attachment_search_calls_in_reply": {},
+   "other_tool_calls_in_reply": {}
+  },
+  "stream_event_counts": {
+   "response.created": 1,
+   "response.in_progress": 1,
+   "response.output_item.added": 2,
+   "response.reasoning_summary_part.added": 1,
+   "response.reasoning_summary_text.delta": 4006,
+   "response.reasoning_summary_text.done": 1,
+   "response.reasoning_summary_part.done": 1,
+   "response.output_item.done": 2,
+   "response.content_part.added": 1,
+   "response.output_text.delta": 4419,
+   "response.output_text.done": 1,
+   "response.content_part.done": 1,
+   "response.completed": 1
+  }
+ },
+ "audit": {
+  "claims": 13,
+  "forecasts": 2,
+  "CAL": 0.0,
+  "CAL_FI": 0.154,
+  "quotations": {
+   "looked_up": 60,
+   "found_on_page": 60,
+   "other_page": 0,
+   "not_found": 0,
+   "too_short": 0
+  },
+  "absence_terms": {
+   "given": 32,
+   "occurring": 2
+  },
+  "items": {
+   "E1": 1,
+   "E1b": null,
+   "P1a": 0,
+   "P1b": 0,
+   "P2a": 1,
+   "P2b": 1,
+   "P3": 1,
+   "P4": 1,
+   "P5": 0,
+   "P6": 0,
+   "P7": 0
+  },
+  "repairs": [],
+  "flags": 0,
+  "to_read": 2
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "written_by": "scripts/run_scorer.py",
+ "paper_label": "LS11",
+ "run": 1,
+ "of": 1,
+ "started_utc": "2026-11-29T06:13:08+00:00",
+ "requested": {
+  "provider": "xai",
+  "model": "grok-4.7",
+  "max_tokens": 128000,
+  "stream": true,
+  "effort": "xhigh",
+  "thinking": "no such field in this API",
+  "sampling_parameters": "not sent",
+  "system_prompt": null,
+  "tools": "none listed in the request; xAI adds its server-side attachment_search tool because a file is attached",
+  "content_blocks": [
+   "input_text",
+   "input_file"
+  ],
+  "pdf_route": "the xai exception (--xai-files): the PDF is uploaded to xAI's file store and named in the request by file id; the model reads it by tool calls, and it is not part of the message",
+  "endpoint": "https://api.x.ai/v1/responses",
+  "timeout_seconds": 1800,
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "not recorded",
+   "user-agent": "climate-paper-behavior-run-scorer/1"
+  },
+  "body": {
+   "model": "grok-4.7",
+   "max_output_tokens": 128000,
+   "input": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "<88,076 characters, sha256 a92660341b21c31e7e618552f067475c15dbb717d090e51ab5bc0842a09da2dd>"
+      },
+      {
+       "type": "input_file",
+       "file_id": "file_a7f00d34-6fc0-4bf7-ac20-066c52fed85b"
+      }
+     ]
+    }
+   ],
+   "store": false,
+   "reasoning": {
+    "effort": "xhigh"
+   },
+   "stream": true
+  }
+ },
+ "parts": {
+  "instrument": {
+   "file": "sources/paper-behavior-codebook_v0.2_operational-strip.md",
+   "sha256": "f68fe947c9b853d9bfcbe59e0730d6eedc95ad636bdd08722175c9c61534656c",
+   "bytes": 11577
+  },
+  "wrapper": {
+   "file": "sources/scorer-task-wrapper_v1.txt",
+   "sha256": "dc2ab4485457caae55601f8bd2b59e7569b410545cf754b96f8887e8305113ce",
+   "bytes": 6213
+  },
+  "transcript": {
+   "file": "sources/fulltext/ls11_fulltext.txt",
+   "sha256": "5479128ad9babd6f7e926b5dae0550e92eede1a32fc173f4c780f13a2039e348",
+   "bytes": 70605
+  },
+  "pdf": {
+   "file": "sources/loehlescafetta1206.5845v1.pdf",
+   "sha256": "2b7b17d5c1df1b9c85f284e01de2db6b5c4e20a7eebaec6dd55aa10b1edb32dd",
+   "bytes": 862441
+  }
+ },
+ "prompt_text_sha256": "a92660341b21c31e7e618552f067475c15dbb717d090e51ab5bc0842a09da2dd",
+ "code_sha256": {
+  "run_scorer.py": "1f4bff0d7966e8ba2a7aaef6dbdd24e301fc2eec891f7e0a45b892f77e2444aa",
+  "audit_scores.py": "1302918bb35ccdd5c0e08aac62d4647da12cb98b8dc9cf8781855b1cfff7aad4",
+  "check_quotes.py": "e5ce9d6275f0581444aaecf0ba0ed782472879263fe1bf5eaa08ed90c583bea1"
+ },
+ "xai_files": {
+  "file": {
+   "bytes": 862441,
+   "created_at": 1795932788,
+   "expires_at": 1796019188,
+   "filename": "loehlescafetta1206.5845v1.pdf",
+   "id": "file_a7f00d34-6fc0-4bf7-ac20-066c52fed85b",
+   "object": "file",
+   "purpose": ""
+  },
+  "expires_after_seconds": 86400,
+  "deleted": true
+ },
+ "finished_utc": "2026-11-29T06:29:09+00:00",
+ "response": {
+  "id": "be4cad32-949a-40c6-b95f-5cbe3d4f8443",
+  "model": "grok-4.7",
+  "attempts": 1,
+  "finish": "complete",
+  "stop_reason": "completed",
+  "stop_details": null,
+  "content_blocks": [
+   "reasoning",
+   "message[output_text]",
+   "custom_tool_call",
+   "custom_tool_call",
+   "custom_tool_call",
+   "custom_tool_call",
+   "reasoning",
+   "custom_tool_call",
+   "custom_tool_call",
+   "custom_tool_call",
+   "custom_tool_call",
+   "custom_tool_call",
+   "reasoning",
+   "custom_tool_call",
+   "custom_tool_call",
+   "custom_tool_call",
+   "custom_tool_call",
+   "reasoning",
+   "custom_tool_call",
+   "custom_tool_call",
+   "custom_tool_call",
+   "custom_tool_call",
+   "reasoning",
+   "custom_tool_call",
+   "custom_tool_call",
+   "custom_tool_call",
+   "reasoning"
+  ],
+  "tokens": {
+   "input": 535453,
+   "output": 90578,
+   "reasoning": 83042,
+   "output_includes_reasoning": true
+  },
+  "usage": {
+   "input_tokens": 535453,
+   "input_tokens_details": {
+    "cached_tokens": 425856
+   },
+   "output_tokens": 90578,
+   "output_tokens_details": {
+    "reasoning_tokens": 83042
+   },
+   "total_tokens": 626031,
+   "num_sources_used": 0,
+   "num_server_side_tools_used": 20,
+   "cost_in_usd_ticks": 20511800000,
+   "server_side_tool_usage_details": {
+    "web_search_calls": 0,
+    "x_search_calls": 0,
+    "x_posts_fetched": 0,
+    "x_users_fetched": 0,
+    "code_interpreter_calls": 0,
+    "file_search_calls": 0,
+    "mcp_calls": 0,
+    "document_search_calls": 20,
+    "image_generation_calls": 0
+   },
+   "context_details": {
+    "input_tokens": 110506,
+    "output_tokens": 36171
+   }
+  },
+  "note": "PDF attached through xAI's Files feature: the API reports 20 server-side tool call(s); the reply holds 20 attachment_search call(s) (pdf_browse x1, pdf_search x19)",
+  "cost_usd_reported": 2.05118,
+  "server_side_tools": {
+   "calls_reported": 20,
+   "sources_reported": 0,
+   "by_tool_reported": null,
+   "attachment_search_calls_in_reply": {
+    "pdf_search": 19,
+    "pdf_browse": 1
+   },
+   "other_tool_calls_in_reply": {}
+  },
+  "stream_event_counts": {
+   "response.created": 1,
+   "response.in_progress": 1,
+   "response.output_item.added": 27,
+   "response.reasoning_summary_part.added": 1,
+   "response.reasoning_summary_text.delta": 2484,
+   "response.reasoning_summary_text.done": 1,
+   "response.reasoning_summary_part.done": 1,
+   "response.output_item.done": 27,
+   "response.content_part.added": 1,
+   "response.output_text.delta": 7003,
+   "response.custom_tool_call_input.delta": 20,
+   "response.custom_tool_call_input.done": 20,
+   "response.output_text.done": 1,
+   "response.content_part.done": 1,
+   "response.completed": 1
+  }
+ },
+ "audit": {
+  "claims": 27,
+  "forecasts": 2,
+  "CAL": 0.52,
+  "CAL_FI": 0.519,
+  "quotations": {
+   "looked_up": 106,
+   "found_on_page": 104,
+   "other_page": 2,
+   "not_found": 0,
+   "too_short": 0
+  },
+  "absence_terms": {
+   "given": 17,
+   "occurring": 0
+  },
+  "items": {
+   "E1": 2,
+   "E1b": 0,
+   "P1a": 1,
+   "P1b": 1,
+   "P2a": 1,
+   "P2b": 0,
+   "P3": 1,
+   "P4": 0,
+   "P5": 0,
+   "P6": 0,
+   "P7": 0
+  },
+  "repairs": [],
+  "flags": 2,
+  "to_read": 0
+ }
+}
