@@ -1,0 +1,87 @@
+{
+ "created_at": 1795988474,
+ "completed_at": 1795988480,
+ "id": "b048eae2-46a1-911e-94b6-4514be349b82",
+ "max_output_tokens": 8000,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_b048eae2-46a1-911e-94b6-4514be349b82",
+   "summary": [
+    {
+     "text": "I will answer using only the text visible in front of me, without calling any tools.\n\nThe document contains 20 code words across 20 pages. I am listing them in order.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "m3NpToJ0yneDfQTqB0XdaUlK0RQz3BtbR/F6N0j0RufZqPAcjnA0yh0ObigbBekWkEEifsobBnc3Mx/5dqyod8OmiWxvya2F31ItrgCDTtnL84wtXeYRuJ380d0IHE4hs7S8ZhIG6D3CDu5oCpvhHtRwuO/z6ODBgi30rgvd5AGkDt0124mOZvnFtVRlK2Ztf93r4T+dPg2NnsCVWr02Hpik/YMLs0HaHOAeeOL77nHnZWdsnsjqqVeOebqYP82qqTicRIOwH6cQ7BWHy2++bj74PHIE0HXbyulNx+Y0jgo9o158I3p0qdZD9ze3LROXbC5oOqmCnh/KhJ0MgZl3TBBi89WW9nFsHIJmRStKDsfNNIimxoq9NnkesXTBeLILuXEOELTxDtFVh0Ky0MSMZdDF4YYqz/DYcGBoxXhaiJSuU76H+SENY7Zzo95S6I9UTIr3gCQwproiZahkBdhCdrTW+H8ot3PNGwj0XDQzUDJ70bZhxjfvbY4a5r8nulcIn+cBfGO67z3uJ0++zxRaoK4I2vnwzwiDS/+x9kN3KRp5ZMK2J/jbgNouI3TMQDE3cetPDY0yRjlvcgoUCwSPG7tSO02up5mkgDMA/b0wbVwHoy2OLAgdC1bVCxpIqMml3akFWbRKFw6xNmfTjSJXyqebZER6aylvJ79nI2d1UcJ+jgNKWDmSbZr2BpI9jmosZ6V6erS75oUHiAt5M7mu7LktfkjPM2dYWqWOglBUuwe9OFAIajmWATL2R1A2Jh9I9goflxxpEfH5PbHZGgXrgbQzAd+w6ulp1rAXMTa9Lw8mUdOhw8dm3iRlShle7TOn+bS0WaiFSFJJDkctvZmCD6HH27WDWDMGJFkiOLQ3MP7994X8irDrQ73rSYU6KFSBlZgVXZiGOYiCW9+8GIjD8NxKJR4OXTxqFPlhm9WXhQJyd4HTkW9ByDVIPC893j2u8120yXEwezTzkgNGTIZDw2cvY4rvYNiRUsb1cXhkpL+DUwyVn0/qx/Xlb5NBrIPy1fZv7loMpztLKDAmAZp9B6awH/6C5q3s/hKgrcypx5geqlyaFFCBQQ"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "TEXT IN VIEW: YES\nCODE WORDS IN VIEW: NXENW336, LNYWT993, UPHWN474, TWHKJ394, PXCTE464, NTWYT739, JHJLU737, TKHHY447, HWKHA434, EHJJK674, TLMPJ346, WEHYM697, WXHTE967, KMXNE644, YLTJU776, WPCTJ439, EKYMM794, KHAYC474, LWYWP363, NYKJY939\nFILE NAME: probe-long.pdf\nPAGES: 20",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_b048eae2-46a1-911e-94b6-4514be349b82",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "text"
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 21370,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 535,
+  "output_tokens_details": {
+   "reasoning_tokens": 412
+  },
+  "total_tokens": 21905,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 442220000,
+  "context_details": {
+   "input_tokens": 21370,
+   "output_tokens": 542
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": false,
+ "metadata": {
+  "system_fingerprint": "fp_d4911ba3a2"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

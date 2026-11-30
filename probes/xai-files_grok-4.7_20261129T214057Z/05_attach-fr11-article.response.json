@@ -1,0 +1,82 @@
+{
+ "created_at": 1795988472,
+ "completed_at": 1795988473,
+ "id": "34eabaa1-2d4b-457e-ad28-97f0166470bb",
+ "max_output_tokens": 8000,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_34eabaa1-2d4b-457e-ad28-97f0166470bb",
+   "summary": [],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "s/+HwQXf3/vHqSxOQq7HpC6oPZ6YsCbocRmxfbJMdpn/f3DcvqrBqCnej46yLYXszzUmEtFWZGq5zCSIJKeUbKQOvqeyDlY8bsdpu72tb86vfUN/cercEV8kIDcCcT4tXZAdYXQBxKk/F8JYfi853k5NFWiLZImIzZfLUxSD2ZHizAMqXM+sGoDdc8l567X/qAJlrTheVPhOLBpHGWWK8ptMrvMRl98wLk51MuIgcR30wOOaxV3e1eNkwKccwrK6lve7FOyoJjZZe5f5CrX9ITUe+iCC2wkh1+VUhG3nPTWHIpdnOubb+2GDP8cdMjA"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "READY",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_34eabaa1-2d4b-457e-ad28-97f0166470bb",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "text"
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 14031,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 36,
+  "output_tokens_details": {
+   "reasoning_tokens": 35
+  },
+  "total_tokens": 14067,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 265500000,
+  "context_details": {
+   "input_tokens": 14031,
+   "output_tokens": 43
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": false,
+ "metadata": {
+  "system_fingerprint": "fp_b507827d1c19f448"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

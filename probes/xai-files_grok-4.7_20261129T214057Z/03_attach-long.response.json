@@ -1,0 +1,82 @@
+{
+ "created_at": 1795988466,
+ "completed_at": 1795988468,
+ "id": "a27d8cb2-bd0f-9d2c-9a43-2e9ee9efbf3f",
+ "max_output_tokens": 8000,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_a27d8cb2-bd0f-9d2c-9a43-2e9ee9efbf3f",
+   "summary": [],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "nxiIz3ZbsPoS7t0ucqg5JOsvRKhWusBKy3VprXy+tvVdFxh1INO15OPMf/lsEDeiC4q6Ybmh6+XNJXhgJOFebYRUXQY0HsqD7x6grqDV/zhQRMvoHoT1472JVN86quB5lv0PLrD2eayN+bL72V0PbOoFVq+HdMejyjoL4iExUCXpRGTEYnUMtkmJVb9YeeQ98BgPvd2KtmOISNsiTeV397MkUHQeyatOdgbqU34z98ySOmWWxLW+haUCgXBH1t0AMPRyNcN3YpGgCiDSbNbwgH+BQVU3TY0qQhJLH2BHUTJuBcjt1GI2DfVDxzzF4fGhvJVQ23iv5n1r87C0ASsl"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "READY",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_a27d8cb2-bd0f-9d2c-9a43-2e9ee9efbf3f",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "text"
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 21235,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 44,
+  "output_tokens_details": {
+   "reasoning_tokens": 43
+  },
+  "total_tokens": 21279,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 410060000,
+  "context_details": {
+   "input_tokens": 21235,
+   "output_tokens": 51
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": false,
+ "metadata": {
+  "system_fingerprint": "fp_b507827d1c19f448"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

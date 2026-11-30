@@ -1,0 +1,87 @@
+{
+ "created_at": 1795988461,
+ "completed_at": 1795988462,
+ "id": "71816c46-efe0-42c8-8096-5553a770946e",
+ "max_output_tokens": 8000,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_71816c46-efe0-42c8-8096-5553a770946e",
+   "summary": [
+    {
+     "text": "The user wants a single-word reply: READY.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "HWTlEN+nHcK5KL7A4giEK0stSD5EsjF8OkxYg8n1kGXMBhGz/RjVN9kjA5+mkER/NUXBkDricb+Zy64CkPFGYQiB9QMB8I517OiPuPuV30QTFc4rnYDDnHp4rQwaE9YoyEUGMtl4xv4l4xtBuPrebKe5bfKh5s1d9a2zR8N45NLKmgUboJnIBlLXqLZxYh/pQNqzM7RIduJL3G9KAT+hatIpXLXvJik8IgJtfeTuFKaimbQgmtm5kt4m+af6ErHiqli8c1H4jvnZLYBQpU366QN/EQrb+rqAbfiX8YA3ywJcYedzlup6D2Z04B/IyVl9AuzV6s9jF69ZCtboH1bjTzhd0auoQPA2wTZCNgy1k6FR3C1q/6dbxF1qbQTJ6lH66tIM6Bi6vSmLVkSRCLvEancYT+KyJOJ3aNOlrP87aw/lU3vEAj/w/wL10NptDtVit471VWFjow"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "READY",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_71816c46-efe0-42c8-8096-5553a770946e",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "text"
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 1258,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 61,
+  "output_tokens_details": {
+   "reasoning_tokens": 60
+  },
+  "total_tokens": 1319,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 11540000,
+  "context_details": {
+   "input_tokens": 1258,
+   "output_tokens": 69
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": false,
+ "metadata": {
+  "system_fingerprint": "fp_b507827d1c19f448"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

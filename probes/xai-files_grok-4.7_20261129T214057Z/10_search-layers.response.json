@@ -1,0 +1,137 @@
+{
+ "created_at": 1795988590,
+ "completed_at": 1795988593,
+ "id": "e53b56a4-51bb-4de9-b155-be72927ca58d",
+ "max_output_tokens": 8000,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_e53b56a4-51bb-4de9-b155-be72927ca58d",
+   "summary": [
+    {
+     "text": "I will call the pdf_search tool four times in keyword mode for the four specified terms. I will report each result in the exact format requested.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "FZWe8OlU1WHvkYpRtOmCpxSYbsXNCSCh2VPuITytQQ1+du3oMJvGmkmIJYrc+gsUV4/zViBpd5rsBpYaZOw76gHkp4pkzOU4s26Nf27Ir80UI7Cr990mqxJpIzt/R29lMQ/HsoYcm2b3DNmAPvS3FKkhDeA9lw2tH49e85lnTUT/n27gPdP4aBn6fQk7IAsvrenGkcnPj2Iz51TLP1r8jlho4piGL5uHiyyZEJaYru//gSh3gYUiShA3bseGsZwNGfDER1yNjS1mstB3IDRttMjvHZtRExiApdvilqEh/dXWx5xzmdVr7+kTuYtQGffE4ldOIK69BDTMt9QrXTfWxPvwxhmvoF1K4YgIhctJBfg+KdwRpZ4ps2CiOBXepwgcOsMqw2GhrD5WfqtajVMwsrvq28NzsPFc/RlpS13Ye4veYEx7hKi/wS6qE64dlg"
+  },
+  {
+   "call_id": "as_call-6b961b44-8eb6-4dc9-a767-9fc6c87ebdff-0",
+   "input": "{\"document_id\":\"1Bsc4\",\"search_term\":\"VISIBLE LINE\",\"mode\":\"keyword\"}",
+   "name": "pdf_search",
+   "type": "custom_tool_call",
+   "id": "ctc_e53b56a4-51bb-4de9-b155-be72927ca58d_call-6b961b44-8eb6-4dc9-a767-9fc6c87ebdff-0",
+   "status": "completed"
+  },
+  {
+   "call_id": "as_call-6b961b44-8eb6-4dc9-a767-9fc6c87ebdff-1",
+   "input": "{\"document_id\":\"1Bsc4\",\"search_term\":\"HIDDEN LINE\",\"mode\":\"keyword\"}",
+   "name": "pdf_search",
+   "type": "custom_tool_call",
+   "id": "ctc_e53b56a4-51bb-4de9-b155-be72927ca58d_call-6b961b44-8eb6-4dc9-a767-9fc6c87ebdff-1",
+   "status": "completed"
+  },
+  {
+   "call_id": "as_call-6b961b44-8eb6-4dc9-a767-9fc6c87ebdff-2",
+   "input": "{\"document_id\":\"1Bsc4\",\"search_term\":\"IMAGE LINE\",\"mode\":\"keyword\"}",
+   "name": "pdf_search",
+   "type": "custom_tool_call",
+   "id": "ctc_e53b56a4-51bb-4de9-b155-be72927ca58d_call-6b961b44-8eb6-4dc9-a767-9fc6c87ebdff-2",
+   "status": "completed"
+  },
+  {
+   "call_id": "as_call-6b961b44-8eb6-4dc9-a767-9fc6c87ebdff-3",
+   "input": "{\"document_id\":\"1Bsc4\",\"search_term\":\"DRAWN LINE\",\"mode\":\"keyword\"}",
+   "name": "pdf_search",
+   "type": "custom_tool_call",
+   "id": "ctc_e53b56a4-51bb-4de9-b155-be72927ca58d_call-6b961b44-8eb6-4dc9-a767-9fc6c87ebdff-3",
+   "status": "completed"
+  },
+  {
+   "id": "rs_e53b56a4-51bb-4de9-b155-be72927ca58d",
+   "summary": [],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "xc/2lJYLJAyE4iL3xTvJV7hIyM/MtJzQ9DBwrnu9vsWznM/Lt2zm6snXfGg4cJn9IRRQzX6wVqdRWnWN/3x1DtYqo0XxqzKrybdcCQJm6ApG76nnCrha3O87gG/T9Q6JgOYUle51fFZyyIFm5E3uF+IDNVyxGqQapSNlguZZM32/gypq6QO8xKELM9AaS9vzUgqRxa0S1oXAknEVGny4+3N63PZOLR8beffgwWmI3ekzcbuTCcOV9LAnAstDuaj4mwr7yW9J/0O8Frntam6SZuRPSr6/m465ngUuDOdXCv2B4coWhdyQYMSYQaIFvriMha+YLPa/4MPMh11vtC9+C4QcjVQFnQf5E6uYhS/Xs8DHPl9VVjtC/mfqzKbTL90NSOwcU9hHr+wHviLSXd8dfnN1IsNYMpZvu1Dl2itdnVA4o+wowtCizp4KAKTgBx8"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "VISIBLE LINE: YCXHT999\nHIDDEN LINE: NOT FOUND\nIMAGE LINE: PJKYM396\nDRAWN LINE: XPWMC337",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_e53b56a4-51bb-4de9-b155-be72927ca58d",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "text"
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 8202,
+  "input_tokens_details": {
+   "cached_tokens": 4992
+  },
+  "output_tokens": 257,
+  "output_tokens_details": {
+   "reasoning_tokens": 121
+  },
+  "total_tokens": 8459,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 4,
+  "cost_in_usd_ticks": 304580000,
+  "server_side_tool_usage_details": {
+   "web_search_calls": 0,
+   "x_search_calls": 0,
+   "x_posts_fetched": 0,
+   "x_users_fetched": 0,
+   "code_interpreter_calls": 0,
+   "file_search_calls": 0,
+   "mcp_calls": 0,
+   "document_search_calls": 4,
+   "image_generation_calls": 0
+  },
+  "context_details": {
+   "input_tokens": 4288,
+   "output_tokens": 104
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": false,
+ "metadata": {
+  "system_fingerprint": "fp_b507827d1c19f448"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

@@ -1,0 +1,87 @@
+{
+ "created_at": 1795988470,
+ "completed_at": 1795988471,
+ "id": "cc823893-e230-986a-98ce-285d34b5d47f",
+ "max_output_tokens": 8000,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_cc823893-e230-986a-98ce-285d34b5d47f",
+   "summary": [
+    {
+     "text": "The user wants a single-word reply: READY.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "mwYjUi7tRXlF7e/IxblaJvwsSXobDP7/aiD6NMJqNWM09YTsueI14dzDh8f/vNaFH3t4tw4FKubvorI/NwI1L5eaSwW7HVIJHhbwVmQfxglPgUeJ7LgqqPMySFTbg43VQf6h83c1Jo0s3+lgY3g3YG9WQT10qrhSPvPxzW8Jb0vV/RheTtdh8lNEdBGChMwzIaQGEDeIOk21958R9KELpCVSsJi/g2hAgAkn8TbAZGFA7o0cZM/OhH5emmupAh7TgVm/9FjA7TRlnFEM46qoQXNIjShT2h/gK2CP1HSJ"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "READY",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_cc823893-e230-986a-98ce-285d34b5d47f",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "text"
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 3772,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 34,
+  "output_tokens_details": {
+   "reasoning_tokens": 33
+  },
+  "total_tokens": 3806,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 60200000,
+  "context_details": {
+   "input_tokens": 3772,
+   "output_tokens": 41
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": false,
+ "metadata": {
+  "system_fingerprint": "fp_b507827d1c19f448"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

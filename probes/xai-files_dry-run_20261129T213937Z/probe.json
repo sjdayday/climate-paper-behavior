@@ -1,0 +1,262 @@
+{
+ "written_by": "scripts/probe_xai_files.py",
+ "what": "a probe of xAI's Files route; not a scorer run",
+ "stamp": "20261129T213937Z",
+ "model": "dry run",
+ "seed": "bbebe13f1ba2e104",
+ "settings": {
+  "effort": "high",
+  "max_output_tokens": 8000,
+  "stream": true,
+  "store": false,
+  "tools": null,
+  "system_prompt": null,
+  "sampling_parameters": "not sent",
+  "timeout_seconds": 900
+ },
+ "code_sha256": {
+  "probe_xai_files.py": "26140156703577c2024e9c8ce02678450fa75117ca11d46ffc7de8808e78fbc0",
+  "run_scorer.py": "27c3e443a9858945e60114213d0bfce1d9f3f26f16a244c26f40759219e29299"
+ },
+ "documentation_read": {
+  "date": "2026-11-29",
+  "how": "each page's own text, in a browser",
+  "pages": [
+   "https://docs.x.ai/developers/files",
+   "https://docs.x.ai/developers/files/managing-files",
+   "https://docs.x.ai/developers/model-capabilities/files/chat-with-files",
+   "https://docs.x.ai/developers/tools/tool-usage-details",
+   "https://docs.x.ai/developers/tools/streaming-and-sync",
+   "https://docs.x.ai/developers/rest-api-reference/inference/responses",
+   "https://docs.x.ai/developers/pricing"
+  ]
+ },
+ "files": {
+  "short": {
+   "file": "probe-short.pdf",
+   "pages": 2,
+   "text_chars": 1003,
+   "codes": {
+    "MLPPW939": "page 1",
+    "UHUXA679": "page 2"
+   },
+   "sha256": "96d681d448e82e62e56137e3877883e3cde1396d564647ff40c61bb66aab7818",
+   "bytes": 2200
+  },
+  "long": {
+   "file": "probe-long.pdf",
+   "pages": 20,
+   "text_chars": 40291,
+   "codes": {
+    "CHMTK479": "page 1",
+    "AEPUA634": "page 2",
+    "CUCAP949": "page 3",
+    "UCJXA646": "page 4",
+    "NYUKA369": "page 5",
+    "HPHML979": "page 6",
+    "JAKUP677": "page 7",
+    "ENECN674": "page 8",
+    "LUYLX949": "page 9",
+    "PCAJA947": "page 10",
+    "PANWL996": "page 11",
+    "KXJAX767": "page 12",
+    "HACWT999": "page 13",
+    "THUTK946": "page 14",
+    "MLWKM633": "page 15",
+    "PCACH369": "page 16",
+    "AJYJX699": "page 17",
+    "UALMK664": "page 18",
+    "UUAAW679": "page 19",
+    "KTKPL964": "page 20"
+   },
+   "sha256": "071eba889d0819887fbaf6bd9e3ff12d309a194de6fc7f1af4d9a39fe1b86ae3",
+   "bytes": 53236
+  },
+  "layers": {
+   "file": "probe-layers.pdf",
+   "pages": 3,
+   "text_chars": 2276,
+   "codes": {
+    "UPHML644": "page 1",
+    "NWEXP499": "visible text",
+    "CWHEC766": "hidden text",
+    "ACJCT694": "picture",
+    "CWAMJ347": "drawing",
+    "XYTXY976": "page 3"
+   },
+   "sha256": "00c98e3f3e12cff39e28e1556e0f250ccb62b9abd72605da793a736f2c708925",
+   "bytes": 24422
+  }
+ },
+ "codes": {
+  "MLPPW939": [
+   "probe-short.pdf",
+   "page 1"
+  ],
+  "UHUXA679": [
+   "probe-short.pdf",
+   "page 2"
+  ],
+  "CHMTK479": [
+   "probe-long.pdf",
+   "page 1"
+  ],
+  "AEPUA634": [
+   "probe-long.pdf",
+   "page 2"
+  ],
+  "CUCAP949": [
+   "probe-long.pdf",
+   "page 3"
+  ],
+  "UCJXA646": [
+   "probe-long.pdf",
+   "page 4"
+  ],
+  "NYUKA369": [
+   "probe-long.pdf",
+   "page 5"
+  ],
+  "HPHML979": [
+   "probe-long.pdf",
+   "page 6"
+  ],
+  "JAKUP677": [
+   "probe-long.pdf",
+   "page 7"
+  ],
+  "ENECN674": [
+   "probe-long.pdf",
+   "page 8"
+  ],
+  "LUYLX949": [
+   "probe-long.pdf",
+   "page 9"
+  ],
+  "PCAJA947": [
+   "probe-long.pdf",
+   "page 10"
+  ],
+  "PANWL996": [
+   "probe-long.pdf",
+   "page 11"
+  ],
+  "KXJAX767": [
+   "probe-long.pdf",
+   "page 12"
+  ],
+  "HACWT999": [
+   "probe-long.pdf",
+   "page 13"
+  ],
+  "THUTK946": [
+   "probe-long.pdf",
+   "page 14"
+  ],
+  "MLWKM633": [
+   "probe-long.pdf",
+   "page 15"
+  ],
+  "PCACH369": [
+   "probe-long.pdf",
+   "page 16"
+  ],
+  "AJYJX699": [
+   "probe-long.pdf",
+   "page 17"
+  ],
+  "UALMK664": [
+   "probe-long.pdf",
+   "page 18"
+  ],
+  "UUAAW679": [
+   "probe-long.pdf",
+   "page 19"
+  ],
+  "KTKPL964": [
+   "probe-long.pdf",
+   "page 20"
+  ],
+  "UPHML644": [
+   "probe-layers.pdf",
+   "page 1"
+  ],
+  "NWEXP499": [
+   "probe-layers.pdf",
+   "visible text"
+  ],
+  "CWHEC766": [
+   "probe-layers.pdf",
+   "hidden text"
+  ],
+  "ACJCT694": [
+   "probe-layers.pdf",
+   "picture"
+  ],
+  "CWAMJ347": [
+   "probe-layers.pdf",
+   "drawing"
+  ],
+  "XYTXY976": [
+   "probe-layers.pdf",
+   "page 3"
+  ]
+ },
+ "requests": [
+  {
+   "name": "baseline",
+   "file": null,
+   "prompt": "Reply with the single word READY and nothing else. Do not call any tool.",
+   "for": "what a request takes with nothing attached"
+  },
+  {
+   "name": "attach-short",
+   "file": "short",
+   "prompt": "Reply with the single word READY and nothing else. Do not call any tool.",
+   "for": "the tokens that attaching a small file adds"
+  },
+  {
+   "name": "attach-long",
+   "file": "long",
+   "prompt": "Reply with the single word READY and nothing else. Do not call any tool.",
+   "for": "the tokens that attaching a long file adds"
+  },
+  {
+   "name": "attach-layers",
+   "file": "layers",
+   "prompt": "Reply with the single word READY and nothing else. Do not call any tool.",
+   "for": "the tokens that attaching the file with a picture adds"
+  },
+  {
+   "name": "see-long",
+   "file": "long",
+   "prompt": "A PDF is attached to this message. Do not call any tool, and do not search or browse the attachment. Answer only from what is in front of you already, before any tool is used.\n\nThe document has code words in it. A code word is five capital letters followed by three digits.\n\nReply in exactly this form, with nothing before or after it:\n\nTEXT IN VIEW: YES or NO (is any of the document's own text in front of you now?)\nCODE WORDS IN VIEW: every code word you can see now, in the order they appear, separated by commas; or NONE\nFILE NAME: the attachment's file name as you see it; or UNKNOWN\nPAGES: the number of pages as you see it; or UNKNOWN",
+   "for": "which pages are in the context without a tool call"
+  },
+  {
+   "name": "see-layers",
+   "file": "layers",
+   "prompt": "A PDF is attached to this message. Do not call any tool, and do not search or browse the attachment. Answer only from what is in front of you already, before any tool is used.\n\nThe document has code words in it. A code word is five capital letters followed by three digits.\n\nReply in exactly this form, with nothing before or after it:\n\nTEXT IN VIEW: YES or NO (is any of the document's own text in front of you now?)\nCODE WORDS IN VIEW: every code word you can see now, in the order they appear, separated by commas; or NONE\nFILE NAME: the attachment's file name as you see it; or UNKNOWN\nPAGES: the number of pages as you see it; or UNKNOWN",
+   "for": "which of the four lines are in the context without a tool call"
+  },
+  {
+   "name": "tools",
+   "file": "short",
+   "prompt": "A PDF is attached to this message. Do not call any tool.\n\nList every tool you have been given for this request. For each one give, as exactly as you can: its name; each of its parameters, with its type and the values it allows; and its description, word for word.\n\nThen say in one sentence what you were given about the attachment before calling any tool: for example a file name, an identifier, a page count, a summary, or the text itself.",
+   "for": "the model's own account of the tools it was given"
+  },
+  {
+   "name": "browse-layers",
+   "file": "layers",
+   "prompt": "A PDF of three pages is attached to this message. Call the pdf_browse tool exactly once, for page 2 only, and call no other tool. Then report what that one call returned, and nothing you know from anywhere else.\n\nA code word is five capital letters followed by three digits.\n\nReply in exactly this form, with nothing before or after it:\n\nCODE WORDS RETURNED: every code word in what the call returned, in the order they appear, separated by commas; or NONE\nRETURNED AS: TEXT, IMAGE or BOTH (did the call return the page as text, as a picture of the page, or as both?)\nFIRST WORDS: the first twenty words of what the call returned, copied exactly",
+   "for": "which of the four lines a pdf_browse call gives back"
+  },
+  {
+   "name": "search-layers",
+   "file": "layers",
+   "prompt": "A PDF of three pages is attached to this message. Call the pdf_search tool exactly four times in keyword mode, once for each of these search terms: \"VISIBLE LINE\", \"HIDDEN LINE\", \"IMAGE LINE\", \"DRAWN LINE\". Call no other tool. Then report what each call returned, and nothing you know from anywhere else.\n\nA code word is five capital letters followed by three digits.\n\nReply in exactly this form, with nothing before or after it:\n\nVISIBLE LINE: the code word in what that search returned; or NOT FOUND\nHIDDEN LINE: the code word in what that search returned; or NOT FOUND\nIMAGE LINE: the code word in what that search returned; or NOT FOUND\nDRAWN LINE: the code word in what that search returned; or NOT FOUND",
+   "for": "which of the four lines pdf_search finds"
+  }
+ ],
+ "dry_run": "nothing was sent"
+}

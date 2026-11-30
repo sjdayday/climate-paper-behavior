@@ -1,0 +1,87 @@
+{
+ "created_at": 1795988481,
+ "completed_at": 1795988487,
+ "id": "704b7b25-4ad7-4423-82dc-01dd6c79aa4f",
+ "max_output_tokens": 8000,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_704b7b25-4ad7-4423-82dc-01dd6c79aa4f",
+   "summary": [
+    {
+     "text": "I will answer using only the text already in front of me, without calling any tools.\n\nThe document contains five code words in order: KWUWU776, YCXHT999, PJKYM396, XPWMC337, and MWHXM336. TEXT IN VIEW is YES.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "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"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "TEXT IN VIEW: YES\nCODE WORDS IN VIEW: KWUWU776, YCXHT999, PJKYM396, XPWMC337, MWHXM336\nFILE NAME: probe-layers.pdf\nPAGES: 3",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_704b7b25-4ad7-4423-82dc-01dd6c79aa4f",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "text"
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 3907,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 599,
+  "output_tokens_details": {
+   "reasoning_tokens": 551
+  },
+  "total_tokens": 4506,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 96800000,
+  "context_details": {
+   "input_tokens": 3907,
+   "output_tokens": 607
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": false,
+ "metadata": {
+  "system_fingerprint": "fp_d4911ba3a2"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}
