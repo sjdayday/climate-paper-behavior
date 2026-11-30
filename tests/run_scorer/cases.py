@@ -2,14 +2,14 @@
 """The test cases for scripts/run_scorer.py: each one runs the runner's main() in this process
 against the local stand-ins and prints what it printed, how it exited and what it recorded.
 
-    usage: cases.py --repo DIR --out DIR --fixtures DIR --suite NAME --anthropic PORT --openai PORT --xai PORT
+    usage: cases.py --repo DIR --out DIR --fixtures DIR --suite NAME --anthropic PORT --openai PORT --xai PORT --google PORT
 
 run_tests.py starts the stand-ins, calls this, and compares what it prints with expected/.
 Run by hand it only prints; nothing here decides pass or fail.
 
 Suites (each needs stand-ins that have served nothing yet, because several stand-in models
 fail on their first call only):
-  providers   the three provider paths and the checks that make no call
+  providers   the provider paths (anthropic, openai, xai, google) and the checks that make no call
   xai_files   --xai-files: upload, the request that names the file, tool calls, deletion
   audit       replies with a comma left before a closing brace or bracket
 
@@ -23,11 +23,11 @@ import argparse, contextlib, io, json, os, pathlib, sys
 
 sys.dont_write_bytecode = True                              # leave no __pycache__ in scripts/
 ap = argparse.ArgumentParser()
-for opt in ("--repo", "--out", "--fixtures", "--suite", "--anthropic", "--openai", "--xai"):
+for opt in ("--repo", "--out", "--fixtures", "--suite", "--anthropic", "--openai", "--xai", "--google"):
     ap.add_argument(opt, required=True)
 args = ap.parse_args()
 build, out, fixtures, which = args.repo, pathlib.Path(args.out), pathlib.Path(args.fixtures), args.suite
-port_a, port_o, port_x = args.anthropic, args.openai, args.xai
+port_a, port_o, port_x, port_g = args.anthropic, args.openai, args.xai, args.google
 sys.path.insert(0, f"{build}/scripts")
 import run_scorer  # noqa: E402
 
@@ -43,6 +43,9 @@ os.environ["OPENAI_BASE_URL"] = f"http://127.0.0.1:{port_o}/v1"
 KEY_X = "xai-" + NOT_A_KEY + "0123456789abcdefXYZ"
 os.environ["XAI_API_KEY"] = KEY_X
 os.environ["XAI_BASE_URL"] = f"http://127.0.0.1:{port_x}/v1"
+KEY_G = "gem-" + NOT_A_KEY + "0123456789abcdefGHI"
+os.environ["GEMINI_API_KEY"] = KEY_G
+os.environ["GEMINI_BASE_URL"] = f"http://127.0.0.1:{port_g}/v1beta"
 FR, LS = f"{build}/sources/fulltext/fr11_fulltext.txt", f"{build}/sources/fulltext/ls11_fulltext.txt"
 results = {}
 
@@ -61,7 +64,18 @@ def interrupted(*a, **k):
     raise KeyboardInterrupt
 
 
-def go(name, *argv, env=None, interrupt=False):
+def stepping(seconds):
+    """A clock that moves on by this many seconds each time it is read: a call then seems to have lasted
+    that long, without the test waiting."""
+    now = [0.0]
+
+    def read():
+        now[0] += seconds
+        return now[0]
+    return read
+
+
+def go(name, *argv, env=None, interrupt=False, clock=None):
     slept.clear()
     target = out / name
     sys.argv = ["run_scorer.py", "--outdir", str(target)] + list(argv)
@@ -73,9 +87,20 @@ def go(name, *argv, env=None, interrupt=False):
             os.environ.pop(k, None)
         else:
             os.environ[k] = v
-    real_call = run_scorer.call_api
-    if interrupt:
+    real_call, real_clock = run_scorer.call_api, run_scorer.time.monotonic
+    if interrupt is True:
         run_scorer.call_api = interrupted
+    elif interrupt:                             # a number: the operator interrupts during that call, not the first
+        made = [0]
+
+        def later(*a, **k):
+            made[0] += 1
+            if made[0] >= interrupt:
+                raise KeyboardInterrupt
+            return real_call(*a, **k)
+        run_scorer.call_api = later
+    if clock:
+        run_scorer.time.monotonic = clock
     try:
         with contextlib.redirect_stdout(so), contextlib.redirect_stderr(se):
             try:
@@ -83,7 +108,7 @@ def go(name, *argv, env=None, interrupt=False):
             except SystemExit as e:
                 code = e.code
     finally:
-        run_scorer.call_api = real_call
+        run_scorer.call_api, run_scorer.time.monotonic = real_call, real_clock
         os.environ.clear()
         os.environ.update(saved)
     folders = sorted(p for p in target.glob("*") if p.is_dir()) if target.exists() else []
@@ -180,7 +205,6 @@ if which == "providers":
     go("x-thinking-on-openai", "--model", "gpt-mock-ok", "--thinking", "adaptive", FR)
     go("x-effort-minimal-anthropic", "--model", "claude-mock-ok", "--effort", "minimal", FR)
     go("x-grok", "--model", "grok-5", FR)
-    go("x-gemini", "--model", "gemini-3-pro", FR)
     go("x-unknown", "--model", "llama-4", FR)
     go("x-no-model", FR)
     go("x-no-openai-key", "--model", "gpt-mock-ok", FR, env={"OPENAI_API_KEY": None})
@@ -220,7 +244,6 @@ if which == "providers":
     go("x-effort-minimal", "--model", "grok-mock-ok", "--no-pdf", "--effort", "minimal", FR)
     go("x-thinking", "--model", "grok-mock-ok", "--no-pdf", "--thinking", "adaptive", FR)
     go("x-no-key", "--model", "grok-mock-ok", "--no-pdf", FR, env={"XAI_API_KEY": None})
-    go("x-gemini", "--model", "gemini-3-pro", "--no-pdf", FR)
     print("\n===== files and records (xai) =====")
     show("x-ok-stream")
     show("x-ok-nostream")
@@ -232,6 +255,145 @@ if which == "providers":
         for f in results[name][1]:
             rec = json.loads((f / "run.json").read_text())
             print(name, f.name[-2:], "files", sorted(q.name for q in f.iterdir()), "| failed:", rec.get("failed", "")[:260].replace("\n", " / "))
+
+if which == "providers":
+    print("\n==================== GOOGLE ====================")
+    go("g-ok-stream-pdf", "--model", "gemini-mock-ok", FR)
+    go("g-ok-nostream-nopdf", "--model", "gemini-mock-ok", "--no-stream", "--no-pdf", "--effort", "default", FR)
+    go("g-ls11-pdf-runs2", "--model", "gemini-mock-ok", "--runs", "2", "--effort", "xhigh", "--max-tokens", "65536", LS)
+    go("g-bad", "--model", "gemini-mock-bad", FR)
+    go("g-carbon", "--model", "gemini-mock-carbon", FR)
+    go("g-carbon-nostream-32k", "--model", "gemini-mock-carbon", "--no-stream", "--max-tokens", "32768", "--effort", "medium", FR)
+    go("g-nothink", "--model", "gemini-mock-nothink", "--effort", "default", FR)
+    go("g-usage", "--model", "gemini-mock-usage", FR)
+    go("g-odd", "--model", "gemini-mock-odd", FR)
+    go("g-odd-nostream", "--model", "gemini-mock-odd", "--no-stream", FR)
+    go("g-provider-flag", "--model", "my-tuned-model", "--provider", "google", "--effort", "low", FR)
+    go("g-timeout-opt", "--model", "gemini-mock-ok", "--timeout", "30", "--no-pdf", FR)
+    go("g-retry-503", "--model", "gemini-mock-503", FR)
+    go("g-retry-429", "--model", "gemini-mock-429", FR)
+    go("g-retry-504", "--model", "gemini-mock-504", "--no-stream", FR)
+    go("g-retry-cut", "--model", "gemini-mock-cut", FR)
+    go("g-retry-stream-error", "--model", "gemini-mock-stream-error", FR)
+    go("g-retry-error200", "--model", "gemini-mock-error200", "--no-stream", FR)
+    go("g-always-503", "--model", "gemini-mock-always-503", "--runs", "2", FR)
+    go("g-quota", "--model", "gemini-mock-quota", "--runs", "2", FR)
+    go("g-402", "--model", "gemini-mock-402", "--runs", "2", FR)
+    go("g-badkey", "--model", "gemini-mock-badkey", FR)
+    go("g-403", "--model", "gemini-mock-403", FR)
+    go("g-404", "--model", "gemini-mock-404", FR)
+    go("g-http-400", "--model", "gemini-mock-400", FR)
+    go("g-stream-odd", "--model", "gemini-mock-stream-odd", "--runs", "2", FR)
+    go("g-max", "--model", "gemini-mock-max", FR)
+    go("g-max-nostream", "--model", "gemini-mock-max", "--no-stream", FR)
+    go("g-max-empty", "--model", "gemini-mock-max-empty", FR)
+    print("\n--- a reply that takes more than one request: a cap above 65,536, and Google's continuation token")
+    go("g-long", "--model", "gemini-mock-long", "--max-tokens", "131072", FR)
+    go("g-long-nostream", "--model", "gemini-mock-long", "--max-tokens", "131072", "--no-stream", "--no-pdf", FR)
+    go("g-long-live", "--model", "gemini-mock-long-live", "--max-tokens", "131072", FR)    # the live LS11 run in two requests, 2026-11-30
+    go("g-long3", "--model", "gemini-mock-long3", "--max-tokens", "262144", FR)
+    go("g-long-at-limit", "--model", "gemini-mock-long", "--max-tokens", "65536", FR)      # the live LS11 run that was cut off, 2026-11-30
+    go("g-long-max", "--model", "gemini-mock-long-max", "--max-tokens", "70000", FR)
+    go("g-long-503", "--model", "gemini-mock-long-503", "--max-tokens", "131072", FR)
+    go("g-long-fail", "--model", "gemini-mock-long-fail", "--max-tokens", "131072", "--runs", "2", FR)
+    go("g-long-refused", "--model", "gemini-mock-long-refused", "--max-tokens", "131072", "--runs", "2", FR)
+    go("g-long-interrupt", "--model", "gemini-mock-long", "--max-tokens", "131072", "--runs", "2", FR, interrupt=2)
+    go("g-long-loop", "--model", "gemini-mock-long-loop", "--max-tokens", "131072", "--no-pdf", FR)
+    go("g-safety", "--model", "gemini-mock-safety", FR)
+    go("g-safety-nostream", "--model", "gemini-mock-safety", "--no-stream", FR)
+    go("g-recitation", "--model", "gemini-mock-recitation", FR)
+    go("g-blocked", "--model", "gemini-mock-blocked", FR)
+    go("g-blocked-nostream", "--model", "gemini-mock-blocked", "--no-stream", FR)
+    go("g-toolcall", "--model", "gemini-mock-toolcall", FR)
+    go("g-slow-stream", "--model", "gemini-mock-slow", "--timeout", "2", "--runs", "2", FR)
+    go("g-slow-nostream", "--model", "gemini-mock-slow", "--timeout", "2", "--no-stream", FR)
+    go("g-html", "--model", "gemini-mock-html", "--no-stream", FR)
+    print("\n--- a reply that ends unfinished is asked for again, unless it ends at the time limit Google documents")
+    go("g-cut-always", "--model", "gemini-mock-cut-always", FR)
+    go("g-cut-late", "--model", "gemini-mock-cut-always", "--runs", "2", FR, clock=stepping(1200))
+    go("g-drop", "--model", "gemini-mock-drop", "--no-stream", FR)
+    go("g-drop-late", "--model", "gemini-mock-drop", "--no-stream", "--runs", "2", FR, clock=stepping(600))
+    go("g-503-late", "--model", "gemini-mock-always-503", "--no-stream", FR, clock=stepping(600))
+    go("g-503-not-late", "--model", "gemini-mock-503-again", "--no-stream", FR, clock=stepping(500))
+    print("\n--- the API refuses the request: the run stops and records what the API said")
+    go("g-effort-minimal", "--model", "gemini-mock-ok", "--effort", "minimal", FR)
+    go("g-carbon-xhigh", "--model", "gemini-mock-carbon", "--effort", "xhigh", "--runs", "2", FR)
+    go("g-carbon-nostream", "--model", "gemini-mock-carbon", "--no-stream", FR)
+    go("g-model-odd", "--model", "gemini-mock ok/2", FR)
+    go("g-model-name", "--provider", "google", "--model", "Hydrogen", FR)     # the first live attempt, 2026-11-30
+    go("g-base-v1", "--model", "gemini-mock-ok", "--no-pdf", FR, env={"GEMINI_BASE_URL": f"http://127.0.0.1:{port_g}/v1/"})
+    print("\n--- no call expected in these")
+    go("g-effort-max", "--model", "gemini-mock-ok", "--effort", "max", FR)
+    go("g-effort-none", "--model", "gemini-mock-ok", "--effort", "none", FR)
+    go("g-thinking", "--model", "gemini-mock-ok", "--thinking", "adaptive", FR)
+    go("g-xai-files", "--model", "gemini-mock-ok", "--xai-files", FR)
+    go("g-no-key", "--model", "gemini-mock-ok", FR, env={"GEMINI_API_KEY": None})
+    print("\n===== files and records (google) =====")
+    show("g-ok-stream-pdf")
+    show("g-ok-nostream-nopdf")
+    for name in ("g-ok-stream-pdf", "g-nothink", "g-max", "g-blocked", "g-toolcall"):
+        folder = results[name][1][0]
+        said = (folder / "stream_events.jsonl").read_text(encoding="utf-8")
+        chunks = [json.loads(line) for line in said.splitlines()]
+        reply = (folder / "reply.txt").read_text(encoding="utf-8")
+        lengths = [int(part["text"].split()[0].lstrip("<").replace(",", "")) for chunk in chunks
+                   for cand in chunk.get("candidates", []) for part in cand.get("content", {}).get("parts", []) if "text" in part]
+        rec = json.loads((folder / "run.json").read_text())
+        print(name, "stream_events.jsonl:", len(chunks), "chunks; counts in run.json:", json.dumps(rec["response"]["stream_event_counts"]),
+              "\n     first:", json.dumps(chunks[0]), "\n     last:", json.dumps(chunks[-1]),
+              "\n     lengths of the text parts add up to the reply:", sum(lengths) == len(reply),
+              "| any 40 characters of the reply in the file:", bool(reply) and any(reply[i:i + 40] in said for i in range(0, len(reply) - 40, 40)),
+              "| strings shown as sha256:", said.count("characters, sha256"))
+    stream_parts = json.loads((results["g-ok-stream-pdf"][1][0] / "response.json").read_text(encoding="utf-8"))["candidates"][0]["content"]["parts"]
+    whole_parts = json.loads((results["g-ok-nostream-nopdf"][1][0] / "response.json").read_text(encoding="utf-8"))["candidates"][0]["content"]["parts"]
+    print("response.json, streamed: parts", [sorted(p) for p in stream_parts], "| unstreamed: parts", [sorted(p) for p in whole_parts],
+          "| same text:", "".join(p["text"] for p in stream_parts) == "".join(p["text"] for p in whole_parts),
+          "| same signature:", stream_parts[-1]["thoughtSignature"] == whole_parts[-1]["thoughtSignature"])
+    good = open(fixtures / "reply_good.txt", encoding="utf-8").read()
+    for name in ("g-long", "g-long-nostream", "g-long-live", "g-long3", "g-long-max", "g-long-503", "g-long-loop"):
+        folder = results[name][1][0]
+        rec = json.loads((folder / "run.json").read_text())
+        resp = rec["response"]
+        print(name, "files", sorted(q.name for q in folder.iterdir()),
+              "\n     response:", json.dumps({k: resp[k] for k in resp if k not in ("usage", "requests", "content_blocks")}),
+              "\n     usage:", json.dumps(resp["usage"]), "| blocks", len(resp["content_blocks"]), sorted(set(resp["content_blocks"])),
+              "\n     reply.txt is the fixture:", (folder / "reply.txt").read_text(encoding="utf-8") == good,
+              "| begins as it:", good.startswith((folder / "reply.txt").read_text(encoding="utf-8")),
+              "| audit", list(rec["audit"])[:2], "| requests recorded:", len(resp.get("requests", [])))
+        for q in resp.get("requests", [])[:3]:
+            print("     request", json.dumps(q))
+    for name in ("g-long-fail", "g-long-refused", "g-long-interrupt"):
+        for f in results[name][1]:
+            rec = json.loads((f / "run.json").read_text())
+            print(name, f.name[-2:], "files", sorted(q.name for q in f.iterdir()),
+                  "\n     failed:", rec.get("failed", "")[:420].replace("\n", " / "),
+                  "\n     response:", json.dumps({k: rec["response"][k] for k in rec["response"] if k != "usage"})[:700],
+                  "| audit", list(rec.get("audit", {}))[:1])
+    second = json.loads((results["g-long"][1][0] / "response_2.json").read_text(encoding="utf-8"))["candidates"][0]
+    chunks2 = [json.loads(line) for line in (results["g-long"][1][0] / "stream_events_2.jsonl").read_text(encoding="utf-8").splitlines()]
+    print("g-long response_2.json: candidate keys", sorted(second), "| chunks of request 2:", len(chunks2), "of which with a token:",
+          sum("continuationToken" in c["candidates"][0] for c in chunks2 if c.get("candidates")))
+    for name in ("g-odd", "g-odd-nostream"):
+        folder = results[name][1][0]
+        parts = json.loads((folder / "response.json").read_text(encoding="utf-8"))["candidates"][-1]["content"]["parts"]
+        print(name, "response.json parts:", [p if not isinstance(p, dict) else {k: (v if not isinstance(v, str) or len(v) < 40 else f"<{len(v)} characters>")
+                                                                              for k, v in p.items()} for p in parts],
+              "| reply.txt == fixture:", (folder / "reply.txt").read_text(encoding="utf-8") == open(fixtures / "reply_good.txt", encoding="utf-8").read())
+    for name in ("g-carbon-nostream-32k", "g-nothink", "g-usage", "g-odd", "g-odd-nostream", "g-provider-flag", "g-timeout-opt", "g-max", "g-max-nostream", "g-max-empty",
+                 "g-long-at-limit", "g-safety", "g-safety-nostream", "g-recitation", "g-blocked", "g-blocked-nostream", "g-toolcall", "g-503-not-late"):
+        folder = results[name][1][0]
+        rec = json.loads((folder / "run.json").read_text())
+        print(name, "files", sorted(q.name for q in folder.iterdir()), "| timeout_seconds", rec["requested"]["timeout_seconds"],
+              "\n     response:", json.dumps({k: rec["response"][k] for k in rec["response"] if k != "usage"}),
+              "\n     usage:", json.dumps(rec["response"]["usage"]),
+              "| reply chars", len((folder / "reply.txt").read_text(encoding="utf-8")), "| audit", list(rec["audit"])[:2])
+    for name in ("g-always-503", "g-quota", "g-402", "g-badkey", "g-403", "g-404", "g-http-400", "g-stream-odd", "g-slow-stream", "g-slow-nostream",
+                 "g-html", "g-cut-always", "g-cut-late", "g-drop", "g-drop-late", "g-503-late", "g-effort-minimal", "g-carbon-xhigh",
+                 "g-carbon-nostream", "g-model-odd", "g-model-name", "g-base-v1"):
+        for f in results[name][1]:
+            rec = json.loads((f / "run.json").read_text())
+            print(name, f.name[-2:], "files", sorted(q.name for q in f.iterdir()), "| endpoint", rec["requested"]["endpoint"],
+                  "\n     failed:", rec.get("failed", "")[:420].replace("\n", " / "))
 
 if which == "xai_files":
     print("\n==================== XAI with --xai-files ====================")
@@ -339,6 +501,7 @@ for code, folders, printed in results.values():
 print("\nAnthropic test key anywhere in saved files or printed output:", KEY_A in blob)
 print("OpenAI test key anywhere in saved files or printed output:   ", KEY_O in blob)
 print("xAI test key anywhere in saved files or printed output:      ", any(k in blob for k in KEYS_X), f"({len(KEYS_X)} key(s) tried)")
+print("Google test key anywhere in saved files or printed output:   ", KEY_G in blob)
 print("'6789' tail of the echoed key anywhere:", "***6789" in blob, "| 'sk-[removed]' present:", "sk-[removed]" in blob)
 print("'fXYZ' tail of the echoed xAI key anywhere:", "***fXYZ" in blob, "| 'xai-[removed]' present:", "xai-[removed]" in blob)
 print("exit codes:", {k: v[0] for k, v in results.items()})

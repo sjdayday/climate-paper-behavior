@@ -22,9 +22,10 @@ is taken from the model id, or given with --provider:
     anthropic   claude-...              ANTHROPIC_API_KEY    POST /v1/messages
     openai      gpt-..., o1/o3/o4...    OPENAI_API_KEY       POST /v1/responses
     xai         grok-...                XAI_API_KEY          POST /v1/responses (the PDF: see below)
+    google      gemini-...              GEMINI_API_KEY       POST /v1beta/models/MODEL:generateContent (see below)
 
 Whatever differs between providers is in the functions named after them
-(anthropic_*, openai_*, xai_*) and in the PROVIDERS table: the request body and
+(anthropic_*, openai_*, xai_*, google_*) and in the PROVIDERS table: the request body and
 headers, how a streamed reply is put together, which errors are worth a second
 try, and where the reply text, stop reason and token counts are found. The
 prompt, the PDF check, the retries, the run folder and the audit are the same
@@ -50,6 +51,22 @@ before any tool call and whether or not one follows. So a reply that holds no
 tool call is not a text-only run. That is one model on one day, and xAI can
 change it.
 
+google. The request goes to the Gemini API's generateContent, which takes the
+PDF in the message itself. The model id is part of the URL, and so is the choice
+of a streamed reply; the body holds neither. Google's documentation calls
+generateContent its legacy API, fully supported, and recommends its Interactions
+API for new work. This script uses generateContent: one request and one reply,
+with nothing kept between them. The cap (--max-tokens) covers thinking and reply
+together, and a single request has a limit of its own, which depends on the
+model and on whether the reply is streamed. Asked for more than that limit
+(--max-tokens above 65,536 for a Gemini 4 model), the API ends the reply there
+and gives a token for a further request. This script then sends the same request
+again with that token and nothing else changed, as Google's guide directs, and
+goes on until the reply ends in some other way. The pieces are joined into one
+reply, and the reply to every request is kept. Google also ends a streamed reply
+after 20 minutes and an unstreamed call after 10. A reply that ends unfinished
+at that point is not asked for again: the same would follow.
+
 TRANSCRIPT is a file written by extract_fulltext.py. Its header names the PDF it
 was extracted from and gives that file's sha256. The PDF is looked for beside
 the transcript and in the folder above it (or is given with --pdf), and the run
@@ -58,7 +75,9 @@ stops if its sha256 differs from the header's.
 Each run gets a folder under --outdir (default: runs/ at the top of the repo):
 
     prompt.txt      the text block exactly as sent
-    response.json   the API's reply object, as returned
+    response.json   the API's reply object, as returned. Where a google reply took
+                    more than one request (above), the replies to the later ones
+                    are response_2.json and so on, and reply.txt is all joined
     reply.txt       the text of the reply
     scores.json     the reply parsed as JSON (absent if it could not be parsed; if a
                     comma left before a closing brace or bracket had to be dropped
@@ -69,13 +88,18 @@ Each run gets a folder under --outdir (default: runs/ at the top of the repo):
                     (the prompt and the PDF shown as length and sha256), sha256
                     of every part sent and of this code, token usage, stop reason
     stream_events.jsonl
-                    --xai-files runs only: the events of the streamed reply other
-                    than text deltas, with long strings as length and sha256
+                    --xai-files runs: the events of the streamed reply other than
+                    text deltas, with long strings as length and sha256.
+                    Streamed google runs: every chunk of the reply as it arrived,
+                    its text shown as a length. For those runs response.json is
+                    the chunks put together. The chunks of a further request are
+                    in stream_events_2.jsonl and so on
 
 Settings. Effort is sent on every call (default high), because the default
 differs between models and between providers. It is each provider's own setting
-(Anthropic output_config.effort, OpenAI and xAI reasoning.effort): the same word
-is not a promise of the same amount of reasoning at two providers. The thinking field
+(Anthropic output_config.effort, OpenAI and xAI reasoning.effort, Google
+thinkingConfig.thinkingLevel): the same word is not a promise of the same amount
+of reasoning at two providers. The thinking field
 is Anthropic's alone and is not sent unless --thinking is given: current models
 think adaptively by default and several reject any other setting. Sampling
 parameters are never sent: current models reject them. If the API refuses a
@@ -634,6 +658,272 @@ def xai_file_result(response, aside):
     return xai_result(response, aside, attached=True)
 
 
+# Google: the Gemini API's generateContent. POST /v1beta/models/MODEL:generateContent, or
+# :streamGenerateContent?alt=sse for a streamed reply. Shapes from Google's documentation as read on
+# 2026-11-29 (the generateContent and streamGenerateContent reference, document processing, thinking,
+# thought signatures, long decode, token counting, API errors, troubleshooting, rate limits, billing, logs,
+# safety settings, API versions, the model pages).
+# - Which API. That documentation calls generateContent Google's legacy API, "fully supported", and
+#   recommends the Interactions API (POST /v1beta/interactions) for new work. This script uses
+#   generateContent: one request and one reply, nothing kept between them, the PDF in the message.
+# - Which version. v1beta, the one in the REST examples of Google's guides. Google calls v1 the stable
+#   version, and the v1 reference lists every field used here: GEMINI_BASE_URL can name it instead.
+# - The model id and the choice of a streamed reply are in the URL. The reference also lists "model" as a
+#   field of the body; Google's REST examples leave it out, and so does this script.
+# - The key goes in the x-goog-api-key header. Some of Google's examples give it in the URL (?key=). This
+#   script never does, so the key is never part of an address that is printed or recorded.
+# - The PDF comes before the text, both in one message, as in the example in Google's guide to documents.
+#   (The example in its guide to file input methods has the text first, in a message of its own.) The
+#   part's keys are spelled as in the reference: inlineData and mimeType.
+# - Not sent: systemInstruction, tools, safetySettings, sampling parameters, candidateCount, a media
+#   resolution, a request for thought summaries, a display name for the PDF. "store": false asks Google
+#   not to log the request, whatever the project's own logging setting is.
+# - Effort is generationConfig.thinkingConfig.thinkingLevel. The values a model takes differ by model
+#   (the Gemini 4 models take no "minimal", and two of them no "xhigh"); the API refuses the others.
+# - maxOutputTokens caps thinking and reply together. One request also has a limit of its own: 65,536
+#   tokens on the Gemini 4 models, and 32,768 on two of them when the reply is not streamed (a higher cap
+#   on such a request is refused). With a cap above 65,536, a reply that reaches the limit ends there with
+#   finishReason CONTINUATION and a token for a further request.
+# - The further request (Google's "long decode"). Steve decided on 2026-11-29, Pacific time, that the script
+#   sends it, after a reply for LS11 ended at 65,536 tokens with the scores unfinished. It follows the rules
+#   of Google's long-decode guide as read that day, and the loop in Google's own SDK (google-genai 2.30.1),
+#   which the guide gives as the reference: the same request with the latest token added and nothing else
+#   changed; none of the reply so far put into the message; on while the finishReason is CONTINUATION and
+#   no further on any other; the parts joined in order. Each request reports its own counts, and a later
+#   request counts the prompt and all that was generated before it again as its input. The record of the
+#   whole reply adds the requests' counts, which is what is billed, and gives the first request's
+#   promptTokenCount as the prompt's own size. One rule of the guide is not followed. A stream may carry a
+#   token before its end (a checkpoint), from which a stream that drops could be taken up. Here a request
+#   whose stream drops is sent again whole, as any request is, and a checkpoint's token is not used.
+# - candidatesTokenCount does not include thinking: totalTokenCount is documented as prompt + tool-use
+#   prompt + thoughts + candidates. google_result checks that each reply adds up so, and says if not.
+# - The documentation does not describe the bytes of a streamed reply, what ends one, or an error inside
+#   one. They are read here as follows. Each "data:" line is one GenerateContentResponse carrying the next
+#   piece. The reply is complete once a candidate has a finishReason (the reference: "If empty, the model
+#   has not stopped generating tokens") or the prompt is reported blocked. An error is the error object
+#   of an HTTP error. Every chunk is kept for the record, because only a live run shows the rest.
+# - Time. The long-decode guide says the server closes a streamed reply after 20 minutes and an unstreamed
+#   call after 10. A reply that ends unfinished at that point is not asked for again (call_api). The script
+#   also waits 21 minutes for a silent stream before giving up, where for the other providers it waits 15:
+#   the guide to gemini-4-carbon asks for client timeouts of "at least 20 minutes per call".
+
+GOOGLE_RETRY_HTTP = (408, 429, 500, 502, 503, 504)      # documented: retry "transient errors (like 429, 408, or 5xx)"
+GOOGLE_NO_CREDIT = "The account's prepaid credit is used up, so nothing was retried."       # HTTP 402, as documented
+GOOGLE_CLOSES_AFTER = {True: 1200, False: 600}          # seconds: a streamed reply, an unstreamed call
+GOOGLE_TIMEOUT = 1260                                   # seconds of silence before this script gives up (--timeout)
+# finishReason values with which the API stops or withholds a reply over its content, or over the account's
+# standing under Google's Prohibited Use Policy. They are recorded as a refusal, as a blocked prompt is.
+GOOGLE_BLOCKED = ("SAFETY", "RECITATION", "LANGUAGE", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII", "ESCALATION",
+                  "PUP_LIMITED_DISABLED")
+
+
+def google_url(base, model, stream):
+    return (base + "/models/" + urllib.parse.quote(model, safe="")
+            + (":streamGenerateContent?alt=sse" if stream else ":generateContent"))
+
+
+def google_headers(key):
+    return {"content-type": "application/json", "x-goog-api-key": key, "user-agent": USER_AGENT}
+
+
+def google_body(model, prompt, pdf, pdf_name, effort, thinking, max_tokens, stream):
+    parts = []
+    if pdf is not None:                         # the PDF, then the text (see above)
+        parts.append({"inlineData": {"mimeType": "application/pdf",
+                                     "data": base64.b64encode(pdf).decode("ascii")}})
+    parts.append({"text": prompt})
+    config = {"maxOutputTokens": max_tokens}
+    if effort != "default":
+        config["thinkingConfig"] = {"thinkingLevel": effort}
+    return {"contents": [{"role": "user", "parts": parts}], "generationConfig": config, "store": False}
+
+
+def google_problem(err, where):
+    """The exception for an error object found in a reply or in a stream. As documented for the body of
+    an HTTP error, error.code is the HTTP status."""
+    if isinstance(err, dict):
+        code, text = err.get("code"), f"{err.get('status') or err.get('code')}: {err.get('message')}"
+    else:
+        code, text = None, json.dumps(err, ensure_ascii=False)[:800]
+    if code == 402:
+        return Failed(GOOGLE_NO_CREDIT + "\n" + text, stop=True)
+    if code in GOOGLE_RETRY_HTTP:
+        return Retryable(text)
+    return Failed(f"API error {where}. Nothing was retried or changed.\n{text}", stop=True)
+
+
+def google_no_retry(status, detail):
+    """Why an HTTP error should not be tried again. 402: the account is out of prepaid credit."""
+    return GOOGLE_NO_CREDIT if status == 402 else None
+
+
+def google_parts(candidate):
+    """The parts of a candidate's content, in order (those that are objects); none if it has no content."""
+    content = candidate.get("content") if isinstance(candidate, dict) else None
+    parts = content.get("parts") if isinstance(content, dict) else None
+    return [part for part in parts if isinstance(part, dict)] if isinstance(parts, list) else []
+
+
+def google_chunk_record(ev):
+    """A chunk of a streamed reply for stream_events.jsonl: as it arrived, with the text of each part
+    shown as a character count (the text is in response.json) and any other long string as its length
+    and sha256."""
+    ev = json.loads(json.dumps(ev))             # a copy to change
+    candidates = ev.get("candidates")
+    for candidate in candidates if isinstance(candidates, list) else []:
+        for part in google_parts(candidate):
+            if isinstance(part.get("text"), str):
+                part["text"] = f"<{len(part['text']):,} characters>"
+    return outline(ev, 1000)
+
+
+def google_stream(events):
+    """One reply object from the chunks of a streamed reply. Each chunk is a GenerateContentResponse that
+    carries the next piece. Text parts that follow one another are joined; a part with anything else in
+    it (a thought signature, say) is kept as it came; for every other field the latest chunk's value
+    stands. Also kept, for the record: every chunk, and the number of chunks each field arrived in."""
+    reply, found, counts, kept = {}, {}, {"chunks": 0}, []
+    for ev in events:
+        if "error" in ev:                       # not documented for a stream; read as the error object of an HTTP error
+            raise google_problem(ev["error"], "in the stream")
+        counts["chunks"] += 1
+        kept.append(google_chunk_record(ev))
+        for key, value in ev.items():
+            counts[key] = counts.get(key, 0) + 1
+            if key != "candidates":
+                reply[key] = value
+        candidates = ev.get("candidates")
+        for candidate in candidates if isinstance(candidates, list) else []:
+            if not isinstance(candidate, dict):
+                continue
+            index = candidate.get("index")
+            mine = found.setdefault(index if isinstance(index, int) else 0, {})
+            mine.update({key: value for key, value in candidate.items() if key != "content"})
+            if candidate.get("finishReason") and "continuationToken" not in candidate:
+                mine.pop("continuationToken", None)     # a token from earlier in the stream (a checkpoint) is not the ending's
+            content = candidate.get("content")
+            if not isinstance(content, dict):
+                continue
+            whole = mine.setdefault("content", {})
+            whole.update({key: value for key, value in content.items() if key != "parts"})
+            if not isinstance(content.get("parts"), list):
+                continue
+            joined = whole.setdefault("parts", [])
+            for part in content["parts"]:
+                last = joined[-1] if joined else None
+                if (isinstance(part, dict) and isinstance(last, dict) and set(part) == set(last)
+                        and set(part) <= {"text", "thought"} and part.get("thought") == last.get("thought")
+                        and isinstance(part.get("text"), str) and isinstance(last.get("text"), str)):
+                    last["text"] += part["text"]
+                else:
+                    joined.append(dict(part) if isinstance(part, dict) else part)
+    if found:
+        reply["candidates"] = [found[index] for index in sorted(found)]
+    feedback = reply.get("promptFeedback")
+    if not (any(candidate.get("finishReason") for candidate in found.values())
+            or (isinstance(feedback, dict) and feedback.get("blockReason"))):
+        raise Retryable("the stream ended before the reply was complete")
+    return reply, {"events": kept, "event_counts": counts}
+
+
+def google_check(reply):
+    if "error" in reply:                        # not documented under HTTP 200; an error object is one all the same
+        raise google_problem(reply["error"], "in the reply")
+
+
+def google_result(reply, aside):
+    candidates = reply.get("candidates")
+    first = next((c for c in candidates if isinstance(c, dict)), {}) if isinstance(candidates, list) else {}
+    parts = google_parts(first)
+    feedback = reply.get("promptFeedback") if isinstance(reply.get("promptFeedback"), dict) else {}
+    block, reason = feedback.get("blockReason"), first.get("finishReason")
+    notes = []
+    if first:
+        finish = ("complete" if reason == "STOP" else "max_tokens" if reason == "MAX_TOKENS"
+                  else "refusal" if reason in GOOGLE_BLOCKED else "other")
+        stop = reason                           # CONTINUATION: main() sends the further request (google_further)
+    elif block:                                 # documented: the prompt was blocked and no candidates are returned
+        finish, stop = "refusal", f"prompt blocked: {block}"
+    else:
+        finish, stop = "other", None
+        notes.append("the reply holds no candidate and gives no reason for that")
+    details = {} if finish == "complete" else {key: first[key] for key in ("finishMessage", "safetyRatings",
+                                                                             "citationMetadata") if key in first}
+    if isinstance(first.get("continuationToken"), str):
+        details["continuationToken"] = f"<{len(first['continuationToken']):,} characters, kept in the response file>"
+    if feedback and (block or finish != "complete"):
+        details["promptFeedback"] = feedback
+    usage = reply.get("usageMetadata") if isinstance(reply.get("usageMetadata"), dict) else {}
+
+    def count(key):
+        value = usage.get(key)
+        return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+    t_in, t_out, thought, total = map(count, ("promptTokenCount", "candidatesTokenCount", "thoughtsTokenCount",
+                                               "totalTokenCount"))
+    inside = False                              # as documented: thinking is counted beside the candidates, not in them
+    if None not in (t_in, t_out, thought, total) and thought > 0:
+        rest = t_in + (count("toolUsePromptTokenCount") or 0) + t_out
+        if total != rest + thought:
+            inside = True if total == rest and thought <= t_out else None
+            notes.append(f"the token counts do not add up as documented: totalTokenCount is {total}, and prompt, "
+                         f"tool-use prompt, thinking and output come to {rest + thought}")
+    return {"id": reply.get("responseId"), "model": reply.get("modelVersion"),
+            "text": "".join(part["text"] for part in parts
+                            if isinstance(part.get("text"), str) and not part.get("thought")),
+            "note": "; ".join(notes) or None, "finish": finish, "stop_reason": stop, "stop_details": details or None,
+            "content_blocks": ["thought" if part.get("thought") else "+".join(part) or "empty" for part in parts],
+            "usage": usage,
+            "tokens": {"input": t_in, "output": t_out, "reasoning": thought, "output_includes_reasoning": inside}}
+
+
+def google_further(body, reply):
+    """The body of the next request, when a reply ended at Google's limit for one request with tokens left
+    under the cap (finishReason CONTINUATION, with a continuation token): the same body with that token
+    added. None when the reply calls for no further request, whatever else it holds."""
+    candidates = reply.get("candidates")
+    first = next((c for c in candidates if isinstance(c, dict)), {}) if isinstance(candidates, list) else {}
+    token = first.get("continuationToken")
+    if first.get("finishReason") == "CONTINUATION" and isinstance(token, str) and token:
+        return dict(body, continuationToken=token)
+    return None
+
+
+def google_request_limit(max_tokens):
+    """The most requests sent for one reply under this cap. The API calls for a further request only when a
+    request has reached its own limit, which is 32,768 tokens at the least, so a reply cannot rightly take
+    more requests than the cap holds of those. One more is allowed for."""
+    return -(-max_tokens // 32768) + 1
+
+
+def google_whole(results):
+    """One result for a reply that took several requests, from the result of each in order: the text joined,
+    the counts added, the ending of the last. tokens.prompt is the prompt's own size, the first request's
+    input. tokens.input is the input of all the requests, in which the prompt is counted once for each."""
+    last = results[-1]
+
+    def added(key):
+        values = [r["tokens"][key] for r in results]
+        return sum(v or 0 for v in values) if any(isinstance(v, int) for v in values) else None
+
+    usage = {}
+    for r in results:
+        for key, value in r["usage"].items():
+            if isinstance(value, int) and not isinstance(value, bool):
+                usage[key] = usage.get(key, 0) + value
+    inside = [r["tokens"]["output_includes_reasoning"] for r in results]
+    notes = [f"request {n}: {r['note']}" for n, r in enumerate(results, 1) if r.get("note")]
+    return {"id": results[0]["id"], "model": last["model"], "text": "".join(r["text"] for r in results),
+            "note": "; ".join(notes) or None, "finish": last["finish"], "stop_reason": last["stop_reason"],
+            "stop_details": last["stop_details"],
+            "content_blocks": [block for r in results for block in r["content_blocks"]],
+            "usage": usage,
+            "tokens": {"input": added("input"), "output": added("output"), "reasoning": added("reasoning"),
+                       "output_includes_reasoning": (False if all(v is False for v in inside)
+                                                     else True if any(v is True for v in inside) else None),
+                       "prompt": results[0]["tokens"]["input"], "requests": len(results)}}
+
+
 PROVIDERS = {
     "anthropic": {
         "models": ("claude-",),
@@ -645,6 +935,7 @@ PROVIDERS = {
         "retry_http": (408, 429, 500, 502, 503, 504, 529), "no_retry": lambda status, detail: None,
         "thought": "thinking", "thought_in_cap": "counts", "reasoning_in_output": True, "no_pdf": None,
         "record": {"api_version": ANTHROPIC_VERSION}, "files": None,
+        "keep_stream": False, "timeout": TIMEOUT, "closes_after": None, "further": None,
     },
     "openai": {
         "models": ("gpt-", "chatgpt-", "o1", "o3", "o4"),
@@ -656,6 +947,7 @@ PROVIDERS = {
         "retry_http": (408, 409, 429, 500, 502, 503, 504), "no_retry": openai_no_retry,
         "thought": "reasoning", "thought_in_cap": "counts", "reasoning_in_output": True, "no_pdf": None,
         "record": {}, "files": None,
+        "keep_stream": False, "timeout": TIMEOUT, "closes_after": None, "further": None,
     },
     "xai": {
         "models": ("grok-",),
@@ -669,9 +961,30 @@ PROVIDERS = {
         "record": {},
         "files": {"upload": xai_upload, "attach": xai_attach, "delete": xai_delete, "result": xai_file_result,
                   "record": XAI_FILES_RECORD, "ttl": XAI_FILE_TTL, "lost": XAI_FILE_LOST},
+        "keep_stream": False, "timeout": TIMEOUT, "closes_after": None, "further": None,     # --xai-files keeps the stream's events
+    },
+    "google": {
+        "models": ("gemini-",),
+        "key_env": "GEMINI_API_KEY", "base_env": "GEMINI_BASE_URL",
+        "base": "https://generativelanguage.googleapis.com/v1beta",
+        "url": google_url, "headers": google_headers, "body": google_body,
+        "stream": google_stream, "check": google_check, "result": google_result,
+        "content": lambda body: [{"type": next(iter(part))} for part in body["contents"][0]["parts"]],
+        "efforts": ("minimal", "low", "medium", "high", "xhigh"), "thinking_field": False,
+        "retry_http": GOOGLE_RETRY_HTTP, "no_retry": google_no_retry,
+        "thought": "thinking", "thought_in_cap": "counts", "reasoning_in_output": False, "no_pdf": None,
+        "record": {}, "files": None,
+        "keep_stream": True, "timeout": GOOGLE_TIMEOUT, "closes_after": GOOGLE_CLOSES_AFTER,
+        "further": {"next": google_further, "whole": google_whole, "limit": google_request_limit},
     },
 }
-NOT_YET = {"google": ("gemini-",)}                           # asked for; not written yet
+# The last four keys of a row. keep_stream: keep the pieces of a streamed reply in the run folder. timeout:
+# the seconds of silence after which the script gives up, unless --timeout says otherwise. closes_after: the
+# seconds after which, by its documentation, the API itself ends a streamed reply (True) and an unstreamed
+# call (False); None where the documentation gives no such limit. further: for an API that can end a reply
+# with a call for a further request, the body of that request (next), one result from the results of all
+# the requests (whole) and the most requests sent for one reply under a cap (limit); None where a reply is
+# always one request's.
 
 
 def provider_for(model, given):
@@ -680,10 +993,6 @@ def provider_for(model, given):
     for name, p in PROVIDERS.items():
         if model.startswith(p["models"]):
             return name
-    for name, prefixes in NOT_YET.items():
-        if model.startswith(prefixes):
-            sys.exit(f"\"{model}\" looks like a model of the {name} API, which this script cannot call yet "
-                     f"(it can call: {', '.join(PROVIDERS)}).")
     sys.exit(f"Cannot tell from the model id \"{model}\" which API serves it. "
              f"Say which with --provider ({', '.join(PROVIDERS)}).")
 
@@ -744,9 +1053,11 @@ def outline(value, limit=200):
 def call_api(p, url, key, body, stream, timeout):
     """Return (reply object, aside, attempts). Retries only what is worth retrying, unchanged."""
     payload = json.dumps(body).encode("utf-8")
+    limit = (p["closes_after"] or {}).get(stream)       # seconds after which the API itself ends such a request
     for attempt in range(1, ATTEMPTS + 1):
         req = urllib.request.Request(url, data=payload, method="POST", headers=p["headers"](key))
         wait, said = 15 * attempt, ""           # said: what the API said, when the problem was an HTTP error
+        began = time.monotonic()
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 reply, aside = p["stream"](sse_events(resp)) if stream else (json.load(resp), {})
@@ -774,6 +1085,13 @@ def call_api(p, url, key, body, stream, timeout):
                          f"the same wait would follow. Allow longer with --timeout, or lower --effort.", stop=True)
         except (OSError, http.client.HTTPException) as err:      # refused or reset connections, cut-off streams
             why = f"connection problem ({err.__class__.__name__}: {err})"
+        lasted = time.monotonic() - began
+        if limit and lasted >= limit - 60:      # the API's own limit on time, not a passing fault
+            raise Failed(f"{scrub(why, key)}, {lasted / 60:.0f} minutes after the request was sent. The API's "
+                         f"documentation says it ends {'a streamed reply' if stream else 'an unstreamed call'} after "
+                         f"{limit // 60} minutes, so nothing was retried: the same would follow. The request may be "
+                         f"billed. Lower --effort" + ("." if stream else ", or leave out --no-stream.")
+                         + (f"\n{said}" if said else ""), stop=True)
         if attempt == ATTEMPTS:
             raise Failed(f"gave up after {ATTEMPTS} attempts; last problem: {scrub(why, key)}"
                          + (f"\n{said}" if said else ""))
@@ -792,7 +1110,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  epilog="See the top of this file for what is sent and what is kept.")
     ap.add_argument("transcript", help="transcript written by extract_fulltext.py")
-    ap.add_argument("--model", help="API model id, e.g. claude-fable-5-2, gpt-6.2-astra or grok-4.7 (no default)")
+    ap.add_argument("--model", help="API model id, e.g. claude-fable-5-2, gpt-6.2-astra, grok-4.7 or "
+                                    "gemini-4-carbon (no default)")
     ap.add_argument("--provider", choices=sorted(PROVIDERS),
                     help="whose API to call (default: told from the model id)")
     ap.add_argument("--pdf", help="the PDF the transcript was extracted from (default: found from its header)")
@@ -807,16 +1126,19 @@ def main():
     ap.add_argument("--label", help="paper label shown to the scorer (default: from the transcript's file name)")
     ap.add_argument("--effort", default="high", choices=efforts + ["default"],
                     help="the provider's effort setting (Anthropic output_config.effort, OpenAI and "
-                         "xAI reasoning.effort); 'default' sends none (default: high)")
+                         "xAI reasoning.effort, Google thinkingConfig.thinkingLevel); 'default' sends none "
+                         "(default: high)")
     ap.add_argument("--thinking", default="default", choices=["default", "adaptive", "disabled"],
                     help="Anthropic only: thinking.type; 'default' sends no thinking field (default)")
     ap.add_argument("--max-tokens", type=int, default=64000,
-                    help="cap on thinking or reasoning plus reply (default: 64000)")
+                    help="cap on thinking or reasoning plus reply (default: 64000). For google, above 65536 "
+                         "a reply may take more than one request")
     ap.add_argument("--runs", type=int, default=1, help="independent runs of the same prompt (default: 1)")
     ap.add_argument("--outdir", default=str(REPO / "runs"))
     ap.add_argument("--no-stream", action="store_true", help="ask for the reply in one piece")
-    ap.add_argument("--timeout", type=int, default=TIMEOUT,
-                    help=f"seconds to wait while the API sends nothing (default: {TIMEOUT})")
+    ap.add_argument("--timeout", type=int,
+                    help=f"seconds to wait while the API sends nothing (default: {TIMEOUT}; for google "
+                         f"{GOOGLE_TIMEOUT}, because its API ends a streamed reply only after 20 minutes)")
     ap.add_argument("--dry-run", action="store_true", help="write the prompt, call nothing")
     a = ap.parse_args()
     if a.xai_files and a.no_pdf:
@@ -863,6 +1185,8 @@ def main():
         sys.exit("--model is required (or use --dry-run).")
     pname = provider_for(a.model, a.provider)
     p = PROVIDERS[pname]
+    if a.timeout is None:
+        a.timeout = p["timeout"]
     if a.effort != "default" and a.effort not in p["efforts"]:
         sys.exit(f"--effort {a.effort} is not a setting of the {pname} API (it has: {', '.join(p['efforts'])}).")
     if a.thinking != "default" and not p["thinking_field"]:
@@ -957,12 +1281,43 @@ def main():
                 continue
             write(folder / "response.json", json.dumps(reply_object, indent=1, ensure_ascii=False) + "\n")
             r = (files["result"] if files else p["result"])(reply_object, aside)
+            steps = [{"result": r, "aside": aside, "attempts": attempts, "added": None}]
+            more, unfinished = (None if files else p["further"]), None
+            while more:                         # an API that hands a reply over in more than one request
+                body_n = more["next"](body, reply_object)
+                if body_n is None:
+                    break
+                n = len(steps) + 1
+                if n > more["limit"](a.max_tokens):
+                    unfinished = (None, f"the reply called for a further request after {n - 1}, the most this script "
+                                        f"sends for one reply under this cap, so it is incomplete")
+                    break
+                print(f"[run {i}/{a.runs}] the reply goes on in a further request ({n}) ...", file=sys.stderr)
+                try:
+                    reply_object, aside_n, attempts_n = call_api(p, url, key, body_n, stream, a.timeout)
+                except KeyboardInterrupt:
+                    unfinished = (130, f"Interrupted by the operator while waiting for request {n} of this reply. The "
+                                       f"requests may be billed. What the {n - 1} before it returned is kept.")
+                    break
+                except Failed as err:
+                    unfinished = (err, f"Request {n} of this reply failed, so the reply is incomplete. What the "
+                                       f"{n - 1} before it returned is kept.\n{err}")
+                    break
+                write(folder / f"response_{n}.json", json.dumps(reply_object, indent=1, ensure_ascii=False) + "\n")
+                steps.append({"result": p["result"](reply_object, aside_n), "aside": aside_n, "attempts": attempts_n,
+                              "added": outline({k: v for k, v in body_n.items() if k not in body})})
+            if len(steps) > 1:
+                r = more["whole"]([s["result"] for s in steps])
+            if unfinished and unfinished[0] is None:
+                r = dict(r, note=f"{r['note']}; {unfinished[1]}" if r.get("note") else unfinished[1])
+            elif unfinished:
+                record["failed"] = unfinished[1]
             reply, tokens = r["text"], dict(r["tokens"])
             tokens.setdefault("output_includes_reasoning", p["reasoning_in_output"])
             write(folder / "reply.txt", reply)
             record["finished_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
             record["response"] = {
-                "id": r["id"], "model": r["model"], "attempts": attempts, "finish": r["finish"],
+                "id": r["id"], "model": r["model"], "attempts": sum(s["attempts"] for s in steps), "finish": r["finish"],
                 "stop_reason": r["stop_reason"], "stop_details": r["stop_details"],
                 "content_blocks": r["content_blocks"], "tokens": tokens, "usage": r["usage"]}
             if r.get("note"):
@@ -971,12 +1326,24 @@ def main():
                 record["response"]["cost_usd_reported"] = round(r["cost_usd"], 6)
             if r.get("server_tools") is not None:
                 record["response"]["server_side_tools"] = r["server_tools"]
-            if files and aside.get("events") is not None:
-                write(folder / "stream_events.jsonl",
-                      "".join(json.dumps(ev, ensure_ascii=False) + "\n" for ev in aside["events"]))
+            kept_events = [bool(files or p["keep_stream"]) and s["aside"].get("events") is not None for s in steps]
+            for n, s in enumerate(steps, 1):
+                if kept_events[n - 1]:
+                    write(folder / ("stream_events.jsonl" if n == 1 else f"stream_events_{n}.jsonl"),
+                          "".join(json.dumps(ev, ensure_ascii=False) + "\n" for ev in s["aside"]["events"]))
+            if len(steps) == 1 and kept_events[0]:
                 record["response"]["stream_event_counts"] = aside["event_counts"]
+            if len(steps) > 1:                  # what each request sent beyond the first one's body, and what it got back
+                record["response"]["requests"] = [
+                    dict({"request": n, "added_to_the_body": s["added"], "id": s["result"]["id"],
+                          "attempts": s["attempts"], "stop_reason": s["result"]["stop_reason"],
+                          "content_blocks": s["result"]["content_blocks"], "tokens": s["result"]["tokens"],
+                          "usage": s["result"]["usage"]},
+                         **({"stream_event_counts": s["aside"]["event_counts"]} if kept_events[n - 1] else {}))
+                    for n, s in enumerate(steps, 1)]
             inside = tokens["output_includes_reasoning"]
-            line = (f"[run {i}/{a.runs}] stop: {r['stop_reason']}; "
+            line = (f"[run {i}/{a.runs}] stop: {r['stop_reason']}"
+                    + (f" after {len(steps)} requests" if len(steps) > 1 else "") + "; "
                     + ("token counts not reported" if tokens["input"] is None and tokens["output"] is None
                        else f"tokens in {tokens['input']}, out {tokens['output']}")
                     + ("" if tokens["reasoning"] is None
@@ -986,6 +1353,9 @@ def main():
                     + (f"; cost ${r['cost_usd']:.4f} by the API's count" if r.get("cost_usd") is not None else ""))
             if r.get("note"):
                 line += f"\n  Note: {r['note']}"
+            if len(steps) > 1:
+                line += (f"\n  The reply took {len(steps)} requests. The prompt is {tokens['prompt']} tokens. \"tokens in\" adds "
+                         f"up every request's input, and each later request counts the prompt and all before it again.")
             if r["finish"] == "max_tokens":
                 line += (f"\n  The reply was cut off at the token cap ({p['thought']} {p['thought_in_cap']} toward it): "
                          f"raise --max-tokens or lower --effort.")
@@ -1011,8 +1381,15 @@ def main():
                 record["audit"] = {"unreadable": str(err)}
                 line += f"\n  The reply could not be read as JSON ({err}); see reply.txt."
                 worst = 2
+            if record.get("failed"):
+                line += f"\n  FAILED: {record['failed']}"
+                worst = 2
             write(folder / "run.json", json.dumps(record, indent=1, ensure_ascii=False) + "\n")
             print(line + f"\n  -> {folder}")
+            if unfinished and unfinished[0] == 130:
+                sys.exit(130)
+            if unfinished and isinstance(unfinished[0], Failed) and unfinished[0].stop:
+                break
     finally:
         if stored is not None:
             print(f"deleting the upload {stored['id']} ...", file=sys.stderr)

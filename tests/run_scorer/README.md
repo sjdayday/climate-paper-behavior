@@ -15,15 +15,15 @@ It takes about 20 seconds and ends with `RESULT: all as expected`, or with a dif
 | File | What it is |
 |---|---|
 | `run_tests.py` | The one command. Starts the stand-ins, runs the cases, compares with `expected/`, runs the unit checks. |
-| `cases.py` | The cases: 85 for the three provider paths and the checks that make no call, 39 for `--xai-files`, 6 for replies with a stray comma. Each case is one `go(name, arguments…)` line. |
-| `standin_anthropic.py`, `standin_openai.py`, `standin_xai.py` | Local stand-ins for the three APIs. The model name in a request chooses the behaviour: a normal reply, an overload, a cut stream, a refusal, a reply that goes silent, and so on. Each file's header lists them. |
+| `cases.py` | The cases: 149 for the four provider paths and the checks that make no call (66 of them for Google), 39 for `--xai-files`, 6 for replies with a stray comma. Each case is one `go(name, arguments…)` line. |
+| `standin_anthropic.py`, `standin_openai.py`, `standin_xai.py`, `standin_google.py` | Local stand-ins for the four APIs. The model name in a request chooses the behaviour: a normal reply, an overload, a cut stream, a refusal, a reply that goes silent, and so on. Each file's header lists them. |
 | `make_fixtures.py` | Writes the six replies the stand-ins send back: one that audits clean, one with 18 planted errors, one cut short, three with stray commas. |
 | `unit_parse_reply.py` | 34 checks of the rule for a comma left before a closing brace or bracket. |
 | `expected/` | What the cases printed and what each stand-in received, as last recorded. |
 
 ## What a pass shows, and what it does not
 
-Each stand-in was written from the provider's own documentation, as read on the date in its header. Where the documentation is silent the shapes are guesses, and the header says which.
+Each stand-in was written from the provider's own documentation, as read on the date in its header. Where the documentation is silent the shapes are guesses, and the header says which. The Google stand-in's header also says what the live replies showed, and the stand-in follows them.
 
 A pass shows two things. The runner sends what that documentation asks for and reads what it shows. And nothing the tests cover has changed since the expectations were recorded.
 
@@ -41,7 +41,7 @@ Those hashes also change when the instrument, the wrapper, a transcript or a PDF
 
 ## Adding a provider
 
-The OpenAI and xAI paths were added this way.
+The OpenAI, xAI and Google paths were added this way.
 
 1. Read the provider's API documentation. Record the pages and the date in the stand-in's header and in the strip NOTES under "Settings". Advice from another model about an API is a starting point to check against the documentation.
 2. Write `standin_PROVIDER.py`. It should refuse what the documentation says the API refuses (a missing header, an unknown field, a setting the model does not take) and reply in the documented shapes, including the failures: overload, rate limit, out of credit, a cut stream, a refusal, a reply cut off at the token cap.

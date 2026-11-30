@@ -107,6 +107,7 @@ c-broken r1 ['prompt.txt', 'reply.txt', 'response.json', 'run.json']
 Anthropic test key anywhere in saved files or printed output: False
 OpenAI test key anywhere in saved files or printed output:    False
 xAI test key anywhere in saved files or printed output:       False (1 key(s) tried)
+Google test key anywhere in saved files or printed output:    False
 '6789' tail of the echoed key anywhere: False | 'sk-[removed]' present: False
 'fXYZ' tail of the echoed xAI key anywhere: False | 'xai-[removed]' present: False
 exit codes: {'c-clean': 0, 'c-comma': 1, 'c-comma-nostream': 1, 'c-comma2': 1, 'c-comma-files': 1, 'c-broken': 2}

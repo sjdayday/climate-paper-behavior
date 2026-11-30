@@ -8,7 +8,7 @@ Nothing here calls a real API or needs a key, and nothing is written into the re
 
 What a run does, for each suite of cases.py (providers, xai_files, audit):
   1. writes the reply fixtures to a temporary folder (make_fixtures.py);
-  2. starts the three stand-in servers on free local ports;
+  2. starts the stand-in servers, one for each provider, on free local ports;
   3. runs the suite's cases against them with this Python;
   4. compares, with what is recorded in expected/:
        SUITE.txt                      everything the cases printed: the runner's own output
@@ -48,7 +48,8 @@ sys.path.insert(0, str(HERE))
 import make_fixtures  # noqa: E402
 
 SUITES = ("providers", "xai_files", "audit")
-STANDINS = (("anthropic", "standin_anthropic.py"), ("openai", "standin_openai.py"), ("xai", "standin_xai.py"))
+STANDINS = (("anthropic", "standin_anthropic.py"), ("openai", "standin_openai.py"), ("xai", "standin_xai.py"),
+            ("google", "standin_google.py"))
 
 
 def free_port():
@@ -93,7 +94,8 @@ def run_suite(suite, repo, work):
         done = subprocess.run(
             [sys.executable, "-B", str(HERE / "cases.py"), "--repo", str(repo), "--out", str(out / "runs"),
              "--fixtures", str(work / "fixtures"), "--suite", suite,
-             "--anthropic", str(ports["anthropic"]), "--openai", str(ports["openai"]), "--xai", str(ports["xai"])],
+             "--anthropic", str(ports["anthropic"]), "--openai", str(ports["openai"]), "--xai", str(ports["xai"]),
+             "--google", str(ports["google"])],
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env, cwd=str(repo))
     finally:
         for s in servers:
