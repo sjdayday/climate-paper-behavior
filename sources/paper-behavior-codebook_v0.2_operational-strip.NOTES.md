@@ -15,6 +15,8 @@ Provenance and audit notes for `paper-behavior-codebook_v0.2_operational-strip.m
 
 A citation of "Running a scorer" with no paragraph title may be to either of the two files. What the first OpenAI runs showed about the record of a run, for one, is in the entry of 2026-11-28 in the log.
 
+*Note, 2026-11-30: files this file names.* `paper-behavior-codebook_v0.1.md`, `paper-behavior-codebook_v0.2.md` and the two candidate-amendments files went to `history/` on the same day, under those names. Every candidate is in `paper-behavior-codebook_amendment-register.md`.
+
 ## What the strip is
 
 A self-contained, hypothesis-blind scoring instrument: the operational scoring sections (§3–§8) plus the Scope paragraph and the pinned-instrument stubs those sections require. It is the instrument part of a scorer prompt.

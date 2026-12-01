@@ -11,7 +11,7 @@
 
 ## The two parts
 
-**Part I, the instrument:** the Scope paragraph, §3 to §8 and the pinned-instrument stubs C.1 to C.3. It is the file `paper-behavior-codebook_v0.2_operational-strip.md` (sha256 `f68fe947c9b853d9bfcbe59e0730d6eedc95ad636bdd08722175c9c61534656c`, 11,577 bytes), and that file is the text of those sections. They are not restated here. Part I is self-contained and states no hypothesis. It is the instrument part of a scorer prompt, sent as it stands, and it is byte for byte what every standalone scorer run on record was sent. The other two parts of a prompt are the paper (a mechanical transcript and its PDF) and the task wrapper; the strip NOTES define them under "What a scorer prompt contains".
+**Part I, the instrument:** the Scope paragraph, §3 to §8 and the pinned-instrument stubs C.1 to C.3. It is the file `paper-behavior-codebook_v0.2_operational-strip.md` (sha256 `f68fe947c9b853d9bfcbe59e0730d6eedc95ad636bdd08722175c9c61534656c`, 11,577 bytes), and that file is the text of those sections. They are not restated here. Part I is self-contained and states no hypothesis. It is the instrument part of a scorer prompt, sent as it stands, and it is byte for byte what every standalone scorer run on record was sent. The other two parts of a prompt are the paper (a mechanical transcript and its PDF) and the task wrapper; `running-a-scorer.md` defines them under "What a scorer prompt contains".
 
 **Part II, this file:** §1, §2 and §9 to §16, Appendices A and B, and a record of the consolidation (Appendix D).
 
@@ -182,6 +182,7 @@ Versions: v0.1, the first pilot draft, under which Pilot Exhibits 1 and 2 were s
 - Where v0.1 and v0.2 do not agree, or the text no longer describes what is done, the point is noted and left as it is (D.5).
 - Pending items and candidates are kept in `paper-behavior-codebook_amendment-register.md` from this date. This changelog records what is enacted.
 - Sign-off, 2026-11-30: v0.3 is the codebook of record, and Part I is the text of §3 to §8. r32 is not enacted by this; it is to be decided with r34 and r35. A rule for the names and numbers of the two parts was adopted with it ("Names and numbers", above).
+- After sign-off, the same day: two pointers in this file follow the reorganization of the repository. "The two parts" names `running-a-scorer.md`, to which the definition of a scorer prompt was moved from the strip NOTES, and D.1 says that v0.1 is in `history/`, where v0.1 and v0.2 now are. No rule, section or score is touched.
 
 **v0.2-r31 (2026-11-14).** *(Numbering: r17–r18 are candidates registered from Scoring Exhibit 3; r19–r30 are candidate amendments under review in their own file; r31 is the next free number.)*
 - **r31 enacted (§1.1):** design-rationale section added — derivation principle, admission filters F1–F5, excluded-family register, precedent bibliography with verification classes. **Documentation-only: no scoring rule changed.** *(Drafted as "r19" before reconciliation with the candidate-amendments series; renumbered r31 same day, no content change.)*
@@ -282,7 +283,7 @@ C.1 (lexicons), C.2 (the benchmark attribution corpus for E4) and C.3 (search-te
 4. For §3 to §8 and C.1 to C.3 the text is Part I's. Part I was built from v0.1 and v0.2 in November 2026 (strip NOTES, "Provenance"), and D.2 sets it beside them.
 5. Nothing that was open is settled. A conflict is noted where it stands and listed in D.5.
 
-Checked by script on the day. Every line of v0.2 outside §3 and §4 is in the body of this file or in D.4. Every line of v0.1 outside §3 to §8 and Appendix C is in the body or in D.3, apart from the two sentences changed in §10 and §15. The rest is the ground Part I covers: each sentence of v0.2's §3 and §4, and of v0.1's §5 to §8 and Appendix C, is in Part I word for word or is quoted in D.2. The wording of v0.1's §3 and §4 that v0.2 amended is not carried. It is in v0.1, which is kept, and D.2 quotes it where Part I differs from it.
+Checked by script on the day. Every line of v0.2 outside §3 and §4 is in the body of this file or in D.4. Every line of v0.1 outside §3 to §8 and Appendix C is in the body or in D.3, apart from the two sentences changed in §10 and §15. The rest is the ground Part I covers: each sentence of v0.2's §3 and §4, and of v0.1's §5 to §8 and Appendix C, is in Part I word for word or is quoted in D.2. The wording of v0.1's §3 and §4 that v0.2 amended is not carried. It is in v0.1, which is kept (in `history/`), and D.2 quotes it where Part I differs from it.
 
 ### D.2 Part I beside v0.1 and v0.2
 

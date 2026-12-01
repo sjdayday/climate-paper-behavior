@@ -2,6 +2,8 @@
 
 *Draft 1. This document expands an earlier, denser design summary for readers who are new to the project. It covers the reasoning behind the study, defines the technical vocabulary as it arises, and walks through what the first pilot exercise found. The formal scoring rulebook itself — the codebook, v0.1 — is a separate document; this is the guide to it.*
 
+*Note, 2026-11-30.* This explainer describes the design as it stood at codebook v0.1 and has not been revised since. The codebook of record is now v0.3 (`paper-behavior-codebook_v0.3.md`, with the scorer's instrument as its Part I), and v0.1 is in `history/`. `HISTORY.md` says what has changed in how the study works, and `GLOSSARY.md` has the terms.
+
 ---
 
 ## 1. The question this study asks

@@ -11,7 +11,7 @@ Dated accounts of what was built, tested and run: the runner and the audit as th
 | "the documentation above"; "Settings"; "What the audit does"; "Google runs"; "A reply in more than one request" | `running-a-scorer.md` |
 | a candidate by its number (r28, r35) | the amendment register (`paper-behavior-codebook_amendment-register.md`, Parts C and D) |
 
-A new entry goes at the end, under a title of the same form.
+A new entry goes at the end, under a title of the same form. The table of runs, a row a folder, is in `runs/README.md`.
 
 ---
 

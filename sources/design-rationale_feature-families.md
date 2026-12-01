@@ -79,7 +79,7 @@ Common limitation of the climate precedents [13–15, 22]: the unit is the asses
 
 *Registration note.* r33 lives in this document rather than the codebook changelog, which keeps the codebook unchanged since commit `fe29d32`. The pending queue spans five places: the codebook changelog (r17, r18), the two candidate-amendments files (r19–r30; r36–r44), this document (r33 and the §2.7 proposals), and the operational-strip notes, `paper-behavior-codebook_v0.2_operational-strip.NOTES.md` (r32, r34, r35). Consolidate into one register at freeze. *(Sentence brought up to date 2026-11-28.)*
 
-*Note, 2026-11-30.* That register now exists: `paper-behavior-codebook_amendment-register.md`. The §2.7 proposals, r33 included, are carried there word for word (Part D), and their status is kept there from that date.
+*Note, 2026-11-30.* That register now exists: `paper-behavior-codebook_amendment-register.md`. The §2.7 proposals, r33 included, are carried there word for word (Part D), and their status is kept there from that date. The two candidate files went to `history/` the same day, with codebooks v0.1 and v0.2. The codebook of record is v0.3, which keeps §1.1 and every section number.
 
 ## 3. Bibliography
 

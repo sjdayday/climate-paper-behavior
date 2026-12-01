@@ -2,6 +2,8 @@
 
 *Draft 1, 2026-11-13. A companion to "Papers as Behavior: The Study Design, Explained" (draft 1) and to the candidate amendments r19–r30. The first explainer describes the design as it stood at codebook v0.1. This one asks a narrower question: given what has been learned since 2023 about using AI language models to code text for social science, where is the design sound and where is it exposed? Nothing proposed here is enacted. One disclosure first: the scorer in this study is me, Claude, and I wrote this review of the scorer. I have argued against my own instrument where the evidence points that way, but a reader should weigh the authorship.*
 
+*Note, 2026-11-30.* The candidate amendments r19 to r30 are now in the amendment register, `paper-behavior-codebook_amendment-register.md` (Part C), which is their place of record. The file they were written in is in `history/`, with codebooks v0.1 and v0.2. The codebook of record is v0.3, which changes no rule.
+
 ---
 
 ## 1. The short version

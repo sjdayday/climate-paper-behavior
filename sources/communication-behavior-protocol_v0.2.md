@@ -4,6 +4,8 @@
 **Companion to:** `paper-behavior-codebook_v0.2.md` (Stage 1). Section references of the form "codebook §x" point there.
 **Status:** DRAFT, not frozen. v0.2 records decisions D2, D3, D4 and D6 (2026-09-26) and lessons from the second pilot round (Exhibit 4 Addendum 1; Exhibit 5, Connolly et al. 2021). D1, D5 and D7 remain open. Pilot materials: `pilot/communications/` (LS11, FR11) and `pilot/connolly-2021/communications/` (CN21). Rule-ID cross-references are in Appendix A.
 
+*Note, 2026-11-30.* The Stage 1 codebook of record is now v0.3: `paper-behavior-codebook_v0.3.md`, with the instrument, `paper-behavior-codebook_v0.2_operational-strip.md`, as its Part I. It changes no rule and keeps every section number, so "codebook §x" holds for it. `paper-behavior-codebook_v0.2.md` and protocol v0.1 are in `history/`. The pending amendments this protocol names, r9 and r10, are in `paper-behavior-codebook_amendment-register.md`.
+
 ---
 
 ## 1. Purpose and construct

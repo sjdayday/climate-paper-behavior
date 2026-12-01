@@ -14,7 +14,7 @@
 
 The carry-over was checked by script on the day: every line of the two candidate files, of the candidates section of the strip NOTES and of §2.7 of the design rationale is in this file, changed only as 1 and 2 say.
 
-**The files it was built from.** From 2026-11-30 this register is the place of record for every pending item and candidate. `sources/paper-behavior-codebook_candidate-amendments_r19-r30.md` and `sources/paper-behavior-codebook_candidate-amendments_r36-r43.md` are kept as they stood, each with a note at its head that points here, and are not updated. The strip NOTES and the design-rationale document keep their text, with a note of the same kind. The changelogs of codebook v0.1 and v0.2 are unchanged.
+**The files it was built from.** From 2026-11-30 this register is the place of record for every pending item and candidate. `paper-behavior-codebook_candidate-amendments_r19-r30.md` and `paper-behavior-codebook_candidate-amendments_r36-r43.md` are kept as they stood, each with a note at its head that points here, and are not updated. They were in `sources/` when this register was made, and they went to `history/` later the same day, with codebooks v0.1 and v0.2. The strip NOTES and the design-rationale document keep their text, with a note of the same kind. The changelogs of codebook v0.1 and v0.2 are unchanged.
 
 **"The codebook" in the entries.** The entries were written against codebook v0.2 read with v0.1, and they quote the instrument from the operational strip. Codebook v0.3, a consolidation made and signed off on the day this register was made, keeps every section number and takes the strip as its Part I, so the section references and the quotations hold for it.
 
@@ -289,7 +289,7 @@ Scoring Exhibit 3, §7, item 2:
 
 ## Part C — Candidates r19 to r30
 
-*Note at consolidation, 2026-11-30.* Carried from `sources/paper-behavior-codebook_candidate-amendments_r19-r30.md`, whose title was "Paper-Behavior Codebook — Candidate Amendments r19–r30". Section numbers are that file's own. Its companion, `sources/scorer-validity-explainer_draft1.md`, gives the reasoning at length.
+*Note at consolidation, 2026-11-30.* Carried from `paper-behavior-codebook_candidate-amendments_r19-r30.md` (then in `sources/`, now in `history/`), whose title was "Paper-Behavior Codebook — Candidate Amendments r19–r30". Section numbers are that file's own. Its companion, `sources/scorer-validity-explainer_draft1.md`, gives the reasoning at length.
 
 **Applies to:** `paper-behavior-codebook_v0.2.md` (pilot draft, not frozen).  
 **Status:** CANDIDATES. Nothing here is enacted and the codebook files are unchanged. Each item awaits study collaborators' sign-off (table in §8).  
@@ -792,7 +792,7 @@ Two things worked as intended. The scorers recorded the readings they had to cho
 
 ## Part E — Candidates r36 to r51
 
-*Note at consolidation, 2026-11-30.* Carried from `sources/paper-behavior-codebook_candidate-amendments_r36-r43.md`, which kept that name after it grew past r43; its title was "Paper-Behavior Codebook — Candidate Amendments r36–r51". Section numbers are that file's own, 4A and 4B included. The notes dated 2026-11-28 to 2026-11-30 inside the entries were in the file and are part of what is carried.
+*Note at consolidation, 2026-11-30.* Carried from `paper-behavior-codebook_candidate-amendments_r36-r43.md` (then in `sources/`, now in `history/`), which kept that name after it grew past r43; its title was "Paper-Behavior Codebook — Candidate Amendments r36–r51". Section numbers are that file's own, 4A and 4B included. The notes dated 2026-11-28 to 2026-11-30 inside the entries were in the file and are part of what is carried.
 
 **Applies to:** `paper-behavior-codebook_v0.2.md` and its payload build, `paper-behavior-codebook_v0.2_operational-strip.md` (pilot draft, not frozen).  
 **Status:** CANDIDATES. Nothing here is enacted. The codebook, the strip, the exhibits and the harness reference are unchanged. Each item awaits study collaborators' sign-off (table in §7).  

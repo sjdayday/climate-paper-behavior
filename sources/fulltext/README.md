@@ -40,7 +40,7 @@ Quotations are checked with `scripts/check_quotes.py`, which reports the page ea
 - the input modality belongs in the configuration record (candidate r28), and text-only against text-plus-PDF is a natural configuration arm (candidate r29);
 - cost rises: a PDF page is sent as an image of up to about 1,570 tokens plus its own text, so LS11 adds roughly 90K input tokens per run to a transcript of about 18K.
 
-r34 defines the paper part of the payload, candidate r32 the instrument part and candidate r35 the task wrapper. All three are recorded in `../paper-behavior-codebook_v0.2_operational-strip.NOTES.md`.
+r34 defines the paper part of the payload, candidate r32 the instrument part and candidate r35 the task wrapper. All three are recorded in `../paper-behavior-codebook_v0.2_operational-strip.NOTES.md` and, since 2026-11-30, in the amendment register (`../paper-behavior-codebook_amendment-register.md`, Part D), which is their place of record.
 
 ## Why both renderings
 
@@ -72,7 +72,7 @@ The transcript stays the authority because quotations have to be checkable by ma
 What follows from the FR11 finding:
 
 - The August probe's Opus runs scored the harness copy. What the other side of that comparison read is not established. The Fable baseline is Pilot Exhibit 2, which gives its source as the published article as fetched in its session and whose page anchors agree with the published pages; yet every paper quotation in it also occurs in the harness copy. The fourteen FR11 claims are verbatim in the harness copy, so the comparison of levels does not depend on the answer. The comparison of FR11 tiers and of its E and P items does. LS11 is not in doubt in this way: its harness copy is a faithful extraction. *(Corrected 2026-11-28. As first written, this said the probe compared two models on identical inputs. That was an assumption the repo does not establish. Only the crossed re-test, which has not been run, puts both models through one payload.)*
-- The original pilot exhibit for FR11 (`pilot/pilot-exhibit-2_FR11.md`) is not affected: its quotations and page anchors agree with the published article.
+- The original pilot exhibit for FR11 (`history/pilot-exhibit-2_FR11.md`, which was in `pilot/` until 2026-11-30) is not affected: its quotations and page anchors agree with the published article.
 - The tier-basis edition of that exhibit drew nine supporting phrases from the harness copy. They were replaced from this folder's transcript on 2026-11-27 (see its erratum).
 - The crossed re-test should be run on this folder's transcripts. That changes the harness payload and its manifest, so it is a decision to take with r32 and r34, not one made here.
 

@@ -41,12 +41,12 @@ Stage 1 scores papers. Stage 2 scores how authors present their papers in public
 
 **28 to 30 November 2026: scorers from four developers.**
 
-- The runner was given paths for OpenAI's, xAI's and Google's models. Thirteen run folders are on record: ten complete scoring runs, two that were cut off at a token cap, and one request that was refused. `HANDOFF.md`, section 2, lists them.
+- The runner was given paths for OpenAI's, xAI's and Google's models. Thirteen run folders are on record: ten complete scoring runs, two that were cut off at a token cap, and one request that was refused. `runs/README.md` lists them.
 - Eight comparison documents set the runs against the exhibits and each other. Eight more candidates came of them (r44 to r51).
 - A probe of xAI's file route overturned a conclusion that had been written into two comparisons and the handoff. Each was corrected by a dated note that says what stood there before.
 - Offline tests were written for the runner and the audit (`tests/`).
 
-**30 November 2026: consolidation.** The amendments were brought into one register, codebooks v0.1 and v0.2 were put together as v0.3, which was signed off the same day with no rule changed, and a reorganization of the repository was proposed and accepted (`REORGANIZATION-PROPOSAL.md`).
+**30 November 2026: consolidation.** The amendments were brought into one register, codebooks v0.1 and v0.2 were put together as v0.3, which was signed off the same day with no rule changed, and a reorganization of the repository was proposed, accepted and carried out (`history/REORGANIZATION-PROPOSAL.md`). Ten superseded files went to `history/`. The operator's manual and the log of runs were taken out of the strip NOTES into files of their own. `README.md`, `GLOSSARY.md` and a README for each main folder were written.
 
 ## What changed in how the study works
 
@@ -75,3 +75,5 @@ Stage 1 scores papers. Stage 2 scores how authors present their papers in public
 | Pilot Exhibit 1, LS11 | as issued 2026-08-23; with the erratum of 2026-08-28 (the file named `_v0.2`); tier-basis edition of 2026-11-21 | tier-basis |
 | Pilot Exhibit 2, FR11 | as issued 2026-08-23; tier-basis edition of 2026-11-21, with an erratum of 2026-11-27 | tier-basis |
 | Equivalence harness | v1, the August probe, run; v2, the crossed re-test, not run | neither: standalone runs use `scripts/run_scorer.py` |
+
+Superseded versions are in `history/`, each under the name it always had. `history/README.md` has the table of old and new paths.

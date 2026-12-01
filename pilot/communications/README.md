@@ -1,6 +1,6 @@
 # Pilot: public communications (Stage 2 pilot)
 
-This folder holds the pilot work behind `sources/communication-behavior-protocol_v0.2.md` (v0.1 kept for history), run on the two pilot papers (LS11, FR11). Both are excluded from the confirmatory sample.
+This folder holds the pilot work behind `sources/communication-behavior-protocol_v0.2.md` (v0.1 is in `history/`), run on the two pilot papers (LS11, FR11). Both are excluded from the confirmatory sample.
 
 | File | What it is |
 |---|---|
