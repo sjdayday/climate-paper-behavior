@@ -208,7 +208,7 @@ Four cautions.
 19. Whether the chunks of a streamed Google reply (`stream_events.jsonl`) are kept at the size of the confirmatory sample, or only until a live run has shown the shape of the stream. The first live run has shown it: 295 chunks in the shape the stand-in had guessed, in a file of 152,052 bytes. With a cap above 65,536 the stream came in a few large chunks instead: two and five for the two requests of the LS11 run, in files of 1,098 and 3,111 bytes.
 20. The files the Google path shares with the changes of 2026-11-29. The runner's wording on xAI's file route, the NOTES and the repo map were changed that day (the end of section 2), in files that also hold the Google session's uncommitted work: `scripts/run_scorer.py`, the strip NOTES, `CLAUDE.md`, and `expected/providers.txt` and `expected/xai_files.txt` under `tests/run_scorer/`. Steve said to leave the Google path uncommitted. So each of the five was committed as the last commit's version with that day's changes alone, and the working tree's version of each differs from the commit by the Google path alone. The committed tree was checked by itself: exported to a folder outside the repo, it passes `tests/run_scorer/` and `tests/probe_xai_files/`. Committing the Google path later needs nothing special, because the working tree holds both. It was committed on 2026-11-30 (item 15), which settles this item.
 21. Google runs not yet made: FR11 with the cap LS11's second run had (section 5A), repeated runs, and text-only runs (`--no-pdf`), which are open for Claude and astra as well (item 11). A text-only Google run would also show whether Google's count of text tokens includes the text it takes from the PDF (`sources/running-a-scorer.md`, "Google runs").
-22. The Project's copies of the strip NOTES and of the candidate file are behind the repo (section 8). A session could not replace them on 2026-11-30, because each is too long for it to read in one call. A study collaborator can replace the two in the Project by hand. Otherwise a session has to send each file's text inline, which is some 19,000 tokens for each. The notes that the FR11 Gemini comparison adds to the candidate file, and its one sentence in the NOTES, widen the gap.
+22. The Project's copies (section 8). Settled in part on 2026-11-30 (Pacific time), after the reorganization: the copy of the strip NOTES was replaced, and so were two others, and six documents were added. Still open, and for a study collaborator: adding the amendment register to the Project by hand, and saying whether the two superseded copies there are deleted, of codebook v0.2 and of the second candidate file. The candidate file's copy is still behind the repo. It was not replaced, because the register has taken that file's place. Before that: earlier on 2026-11-30 a session could not replace the copies of the strip NOTES and of the candidate file, because each was too long for it to read in one call.
 23. A weaker claim in one sentence with a stronger one. §4.1 scores one claim to a sentence, the strongest. FR11's F9 holds a second statement in a parenthesis, that the warming is "most likely" of anthropogenic origin (p. 6). All five API runs note it and score the main clause, so the paper's one statement of attribution in its scored sections is not scored. As a sentence of its own it would be L2, with O = 1 at T0 and O = 0 at T1. No reading differs, so it is not registered as a candidate. Whether the rule is meant to work so is for study collaborators (the FR11 Gemini comparison, sections 6 and 10; a note under r39).
 24. The FR11 Gemini comparison and what goes with it. Settled on 2026-11-29 (Pacific time): Steve asked for the comparison, and when it was written he said to commit its four files. They went in on 2026-11-30 (UTC), in one commit: `pilot/run-comparison_FR11_gemini-4-neon_2026-11-30_vs_exhibit-2.md` (new), the candidate file (notes and a table), the strip NOTES (one sentence of the status paragraph of 2026-11-30) and this note. The Project's copy of this note was replaced with the committed version (section 8). Still to say: whether the comparison goes into the Project, as for the other three that are not there.
 25. The consolidation of 2026-11-30 and the reorganization proposed with it (section 9). Settled on 2026-11-30: study collaborators accepted every recommendation of the proposal's section 8 and adopted a rule for naming the scorer's file, and the reorganization was carried out and committed the same day. The commits are not pushed: pushing is for study collaborators. Still open from it: r32, which is to be decided with r34 and r35; and the two PDFs whose cover sheets name an IP address, on which nothing was asked for.
@@ -245,19 +245,28 @@ The Project holds these under `claude/`. After a commit that changes one, replac
 
 | Project document | File here |
 |---|---|
-| `HANDOFF.md` | `HANDOFF.md` |
-| `paper-behavior-codebook_v0.2.md` | `history/paper-behavior-codebook_v0.2.md` |
+| `HANDOFF.md`, `README.md`, `HISTORY.md`, `GLOSSARY.md` | the same names at the top of the repo |
+| `paper-behavior-codebook_v0.3.md` | `sources/paper-behavior-codebook_v0.3.md` |
 | `paper-behavior-codebook_v0.2_operational-strip.md`, `….NOTES.md` | the same names in `sources/` |
+| `running-a-scorer.md`, `scorer-runs-log.md` | the same names in `sources/` |
 | `scorer-task-wrapper_v1.txt` | `sources/scorer-task-wrapper_v1.txt` |
 | `paper-inputs-README.md` | `sources/fulltext/README.md` |
 | `design-rationale_feature-families.md` | `sources/design-rationale_feature-families.md` |
-| `paper-behavior-codebook_candidate-amendments_r36-r43.md` | the same name in `history/` |
 | `pilot-exhibit-1_LS11_tier-basis.md`, `pilot-exhibit-2_FR11_tier-basis.md` | the same names in `pilot/` |
-| the four `run-comparison_…` documents | the same names in `pilot/` |
+| the four `run-comparison_…` documents of the Claude and astra runs | the same names in `pilot/` |
+| `paper-behavior-codebook_v0.2.md`, superseded | `history/paper-behavior-codebook_v0.2.md` |
+| `paper-behavior-codebook_candidate-amendments_r36-r43.md`, superseded and behind | the same name in `history/` |
 
-Not in the Project: `CLAUDE.md`, the candidates r19 to r30, the scripts, the tests and the run folders. A session that needs them has to be able to reach this repo. Not yet in the Project either: the two grok comparisons of 2026-11-29 and the two Gemini comparisons of 2026-11-30. The Project's copies of this note, of the candidate file and of the strip NOTES were replaced on 2026-11-29 with the versions committed that day. The copy of this note was replaced again on 2026-11-30, after the Google path and the Gemini comparison of LS11 were committed, and once more later that day, with the version committed with the FR11 Gemini comparison. The copies of the strip NOTES and of the candidate file were not, and they are behind the repo: the NOTES by everything about the Google runs that was written after 2026-11-29, and the candidate file by r51 and the notes of 2026-11-30. The tool that writes a Project document from a file takes the file only when the session has read it whole in one call. One call returned about 57,000 characters at the most, and each of the two files is longer (section 6, item 22).
+**As they stand after the reorganization of 2026-11-30 (Pacific time).** Replaced that day with the committed versions: the strip NOTES, the design rationale and `paper-inputs-README.md`. Added that day: `README.md`, `HISTORY.md`, `GLOSSARY.md`, codebook v0.3, `running-a-scorer.md` and `scorer-runs-log.md`. For each of the nine the Project gives the file's own sha256 as the document's version. The reorganization did not change the strip, the wrapper, the two exhibits or the four comparisons, so their copies are as they were. Whether each of those eight is byte for byte the committed file was not checked that day. The copy of this note is replaced after each commit that changes it, this one included. A copy that lacks this paragraph is behind.
 
-The work of 2026-11-30 that section 9 describes changes this note, the strip NOTES and the design rationale, and adds documents the Project does not have. The copies are brought into line once that day's commits are made, and section 9 says which were.
+**Not in line, and for a study collaborator.**
+
+- *The amendment register is not in the Project.* It is 164 KB, and the session of 2026-11-30 did not spend the context it would take to read it whole and send it. It can be added by hand from `sources/paper-behavior-codebook_amendment-register.md`. Until it is there, the Project has no current text of the candidates.
+- *Two superseded copies are still in the Project.* `paper-behavior-codebook_v0.2.md` is the file now in `history/`, and codebook v0.3 has taken its place. `paper-behavior-codebook_candidate-amendments_r36-r43.md` is behind the repo by r51 and the notes of 2026-11-30, has no note saying that the register has taken its place, and was not replaced. A session does not delete a Project document without a collaborator's word. The second should stay until the register is there.
+
+Not in the Project: `CLAUDE.md`, the scripts, the tests, the run folders, the files in `history/`, the folders' READMEs, the two grok comparisons of 2026-11-29 and the two Gemini comparisons of 2026-11-30. A session that needs them has to be able to reach this repo.
+
+How a copy is replaced: the tool takes a file only when the session has read it whole, and before it replaces a document it shows the session that document's present text. Both use context: to replace a copy, a session takes in the whole of the new text and the whole of the old.
 
 ## 9. The consolidation and the reorganization of 2026-11-30
 
@@ -273,7 +282,8 @@ A session on how the repository is organized, asked for by a study collaborator 
 | `a3fcca5` | The sign-offs: v0.3 as the codebook of record, the register as the place of record, and the rule for the names and numbers of the codebook's two parts. |
 | `de1c743` | The moves and nothing else: ten superseded files into `history/` by `git mv`, with no change of content. |
 | `4646741` | The strip NOTES split in three, word for word. |
-| the commit that holds this table | The signposts, and the references in the living documents. |
+| `1c305e3` | The signposts, and the references in the living documents. |
+| the commit that holds this row | This note alone: the id of the fifth commit, and the Project's copies as they stand (section 8). |
 
 **New files.**
 
@@ -307,6 +317,6 @@ A session on how the repository is organized, asked for by a study collaborator 
 - `sources/connolly-et-al-2021.pdf` has a publisher's cover sheet whose first page names an IP address, as the FR11 download does. `CLAUDE.md` named only the second, and now names both. Both files are in the public history (proposal, section 8, point 8). Whether they stay in the tree is for study collaborators, and nothing was asked for on it.
 - No file in the repository, at any commit, holds the text of r9 to r13. The codebook has their labels and no more (register, Part B).
 - The strip's wording differs from that of v0.2 read with v0.1 in more places than its provenance note lists. v0.3's Appendix D.2 has all of them. None changes a level, a tier, the permitted map or what an E or P item asks; four add an instruction to the scorer.
-- The four commits made before this one are stamped 2026-12-01 in UTC, though the work was done on 30 November, Pacific time. The documents give the date as 2026-11-30.
+- The session's commits are stamped 2026-12-01 in UTC, though the work was done on 30 November, Pacific time. The documents give the date as 2026-11-30.
 
-**Next.** Pushing, which is for study collaborators. The Project's copies (section 8). After that the work goes on from sections 5 and 6 as before.
+**Next.** Pushing, which is for study collaborators. In the Project, the register and the two superseded copies (section 8). The stash of leftover git lock files held 94 files after the fifth commit, and above 100 a cleanup is to be offered (`CLAUDE.md`). After that the work goes on from sections 5 and 6 as before.
