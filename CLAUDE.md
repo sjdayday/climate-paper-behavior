@@ -33,7 +33,7 @@ Start with `HANDOFF.md`: where the work stands, what is waiting on study collabo
 
 **Provider APIs.** Check request and reply shapes against the provider's own documentation on the day, and record the pages and the date in the strip NOTES. What another model says about an API is a lead to check. A change to the runner or the audit is tested with `tests/run_scorer/` (see its README) before it is offered for commit.
 
-**Amendments.** Nothing changes the codebook, the strip or the task wrapper without study collaborators' sign-off. A proposed rule is written up as a numbered candidate in the amendment register, with its options and its effect on the pilot scores. The register and `HANDOFF.md` give the next free number.
+**Amendments.** Nothing changes the codebook, the strip or the task wrapper without study collaborators' sign-off. A proposed rule is written up as a numbered candidate in the amendment register, with its options and its effect on the pilot scores. The register and `HANDOFF.md` give the next free number. The strip itself is never edited: a change to its text is made as a new file, named and numbered by the rule in codebook v0.3 ("Names and numbers").
 
 **The claude.ai Project** holds copies of some of these files under `claude/`. After a commit that changes one of them, bring the copy into line. `HANDOFF.md` lists them.
 
@@ -63,7 +63,7 @@ the next git command fail.
 - `HISTORY.md`: how the project got here, for a reader new to it. It states the hypothesis and never goes into a scorer prompt.
 - `REORGANIZATION-PROPOSAL.md`: a layout proposed on 2026-11-30 and the decisions it waits on. `HANDOFF-reorganization.md` is the brief it answers. Nothing has been moved.
 - `sources/paper-behavior-codebook_v0.2.md`: Stage 1 instrument (papers). v0.1 kept for history. v0.2 is written as changes to v0.1, so it is not self-contained.
-- `sources/paper-behavior-codebook_v0.3.md`: the two put together as one codebook, with no rule changed. Drafted 2026-11-30 and awaiting sign-off; until then v0.2 read with v0.1 is the codebook of record. It is in two parts: Part I is the strip, which it takes as the text of §3–§8, and Part II is the v0.3 file itself, which states the hypothesis and never goes into a scorer prompt.
+- `sources/paper-behavior-codebook_v0.3.md`: the two put together as one codebook, with no rule changed. Signed off on 2026-11-30 as the codebook of record. It is in two parts: Part I is the strip, which it takes as the text of §3–§8, and Part II is the v0.3 file itself, which states the hypothesis and never goes into a scorer prompt.
 - `sources/paper-behavior-codebook_v0.2_operational-strip.md`: the scorer payload's instrument part (§3–§8, self-contained, states no hypothesis). Its `.NOTES.md` companion names the hypothesis and must never go into a scorer prompt; it also says how to run a scorer.
 - `sources/scorer-task-wrapper_v1.txt`: the scorer payload's task part: which items to score and the form of the reply. The whole file is sent, so it holds nothing but what the scorer reads.
 - `sources/paper-behavior-codebook_amendment-register.md`: every amendment, r1 to r51, in one file: enacted, pending and candidate, each with a note of the later entries that bear on it. It is the place of record for candidates since 2026-11-30. `sources/paper-behavior-codebook_candidate-amendments_r19-r30.md` and `_r36-r43.md` are the files it was built from, kept as they stood and not updated.

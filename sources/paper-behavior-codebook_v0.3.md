@@ -1,7 +1,7 @@
 # Paper-Behavior Codebook — v0.3 (pilot draft, consolidated)
 
 **Study:** Behavioral signatures distinguishing contrarian and mainstream climate-attribution papers  
-**Status:** DRAFT — not frozen. v0.3 puts v0.1 and v0.2 together as one codebook, so that neither has to be read beside the other. It changes no rule and no score. Drafted 2026-11-30 and awaiting study collaborators' sign-off; until that is given, the codebook of record is v0.2 read with v0.1 (D.5).  
+**Status:** DRAFT — not frozen. v0.3 puts v0.1 and v0.2 together as one codebook, so that neither has to be read beside the other. It changes no rule and no score. Signed off by study collaborators on 2026-11-30 as the codebook of record, in place of v0.2 read with v0.1 (D.5).  
 **Enacted to date:** r1–r4 (v0.1); r5, r6, r14, r15 and r16a–e (v0.2, 2026-08-28); r31 (2026-11-14, documentation only). Nothing since. Pending items and candidates, r7 to r51, are in `paper-behavior-codebook_amendment-register.md`. The next free number is r52.  
 **Pilot papers:** LS11, FR11 — **excluded from the confirmatory sample** (§2.4).
 
@@ -16,6 +16,8 @@
 **Part II, this file:** §1, §2 and §9 to §16, Appendices A and B, and a record of the consolidation (Appendix D).
 
 **One text, one place.** A rule of §3 to §8 is changed in Part I and nowhere else. The change is made as a new file, with a new version in its name and in its heading, and the old file is kept. It is entered in §16 here. A change of that file is a change of payload, and runs made before and after it are not comparable (register, r32 and E §5).
+
+**Names and numbers.** Adopted on 2026-11-30. From the next change to Part I's text, the two parts carry one stem and one number: `paper-behavior-codebook-scorer_vX.Y.md` for Part I, beside `paper-behavior-codebook_vX.Y.md` for Part II. The number goes up when Part I's text changes, and Part I's heading takes the new number in the same step, so that its name, its heading and its sha256 always change together and a new number always means a new payload. The file it replaces goes to `history/` under its own name, which is the name the run records cite. A change to Part II alone is logged in §16 under the current number, as r31 was under v0.2. The present pair is the one exception: v0.3 changed nothing a scorer is sent, so its Part I is still the file named and headed v0.2.
 
 **Section numbers** are those of v0.1 and v0.2. A reference to "codebook §x" in an exhibit, a run comparison, a candidate or the Stage 2 protocol holds here.
 
@@ -173,12 +175,13 @@ Versions: v0.1, the first pilot draft, under which Pilot Exhibits 1 and 2 were s
 
 *The v0.3 entry is new. The rest is from v0.2 §16 and, for r1 to r4, from v0.1 §16.*
 
-**v0.3 (2026-11-30).** Consolidation of v0.1 and v0.2. No rule changed and no score changed. Drafted, and awaiting sign-off.
+**v0.3 (2026-11-30).** Consolidation of v0.1 and v0.2. No rule changed and no score changed. Signed off by study collaborators the same day.
 - The codebook is in two parts. Part I is the operational strip as it stood (sha256 `f68fe947…`). It is now the text of §3 to §8 and of C.1 to C.3, where it had been a build made from them. Part II is this file.
 - §1, §9 and §13.1 are v0.2's text. §2, §10 to §15 and Appendices A and B are v0.1's, with what v0.2 added. Every source is marked.
 - One name in §10 now reads "study collaborators", and the first sentence of §15 is replaced by a list of versions.
 - Where v0.1 and v0.2 do not agree, or the text no longer describes what is done, the point is noted and left as it is (D.5).
 - Pending items and candidates are kept in `paper-behavior-codebook_amendment-register.md` from this date. This changelog records what is enacted.
+- Sign-off, 2026-11-30: v0.3 is the codebook of record, and Part I is the text of §3 to §8. r32 is not enacted by this; it is to be decided with r34 and r35. A rule for the names and numbers of the two parts was adopted with it ("Names and numbers", above).
 
 **v0.2-r31 (2026-11-14).** *(Numbering: r17–r18 are candidates registered from Scoring Exhibit 3; r19–r30 are candidate amendments under review in their own file; r31 is the next free number.)*
 - **r31 enacted (§1.1):** design-rationale section added — derivation principle, admission filters F1–F5, excluded-family register, precedent bibliography with verification classes. **Documentation-only: no scoring rule changed.** *(Drafted as "r19" before reconciliation with the candidate-amendments series; renumbered r31 same day, no content change.)*
@@ -406,6 +409,8 @@ Word for word, so that nothing in v0.2 has to be looked up there.
 > As v0.1 (worked examples; Benestad coverage map; pinned-instrument stubs), with one note on A.6: under v0.2, FR11's closing forward-looking clause is handled by Index F rather than Index C. Worked examples predate v0.2 rules; where a v0.2 rule speaks, the rule governs.
 
 ### D.5 For sign-off
+
+*Outcome, 2026-11-30.* Study collaborators accepted the points as set out. v0.3 is the codebook of record (point 1). Part I is the text of §3 to §8 and is changed directly, under the rule in "Names and numbers"; r32 is not enacted with it and is to be decided with r34 and r35 (point 2). Part I's heading stays (point 3), and the differences of D.2 stand (point 4). Points 5 to 8 say what is open, and each is left open.
 
 1. **v0.3 as the codebook of record.** Whether this file with Part I takes the place of v0.2 read with v0.1. If it does, the status line changes and v0.1 and v0.2 become history.
 2. **Part I as the text of §3 to §8.** The strip NOTES say "The strip is derived, not canonical. Regenerate it whenever `paper-behavior-codebook_v0.1.md` or `_v0.2.md` changes." v0.3 turns that round: Part I is the text, and it is changed directly, as a new versioned file ("One text, one place", above). That is the layout candidate r32 proposes. It does not by itself enact r32, which is a rule about what a scorer is sent and stands in §10 as it did. Whether to enact r32 with v0.3 is a separate decision.

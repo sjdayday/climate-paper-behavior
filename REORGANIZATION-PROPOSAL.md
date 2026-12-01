@@ -2,6 +2,8 @@
 
 Written 2026-11-30, at commit `bc589d6` with that day's uncommitted work on top, in answer to `HANDOFF-reorganization.md`. **Nothing has been moved or renamed, and nothing is committed.** Where this note and a file disagree, the file is right.
 
+> **Accepted, 2026-11-30.** Study collaborators accepted every recommendation of section 8 and adopted a rule for naming the scorer's file (codebook v0.3, "Names and numbers"). Point 8 had no recommendation, and nothing was asked for on it. The work was carried out the same day in the order of section 6, with the NOTES step before the signposts. Apart from this paragraph the note is as it was written. `HANDOFF.md`, section 9, says what was done.
+
 Sections 1 to 3 say what is in the repo and what makes it hard to read. Section 4 is the layout proposed. Sections 5 and 6 are the checks and the order of work. Section 7 answers whether any pilot run should be made again. Section 8 lists the decisions, each with a recommendation.
 
 ## 1. In short

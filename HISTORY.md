@@ -46,7 +46,7 @@ Stage 1 scores papers. Stage 2 scores how authors present their papers in public
 - A probe of xAI's file route overturned a conclusion that had been written into two comparisons and the handoff. Each was corrected by a dated note that says what stood there before.
 - Offline tests were written for the runner and the audit (`tests/`).
 
-**30 November 2026: consolidation.** The amendments were brought into one register, codebooks v0.1 and v0.2 were put together as v0.3 (awaiting sign-off), and a reorganization of the repository was proposed (`REORGANIZATION-PROPOSAL.md`).
+**30 November 2026: consolidation.** The amendments were brought into one register, codebooks v0.1 and v0.2 were put together as v0.3, which was signed off the same day with no rule changed, and a reorganization of the repository was proposed and accepted (`REORGANIZATION-PROPOSAL.md`).
 
 ## What changed in how the study works
 
@@ -68,8 +68,8 @@ Stage 1 scores papers. Stage 2 scores how authors present their papers in public
 
 | What | Versions, oldest first | In use |
 |---|---|---|
-| Stage 1 codebook | v0.1 (August 2026); v0.2 (2026-08-28, with r31 on 2026-11-14); v0.3 (2026-11-30, a consolidation awaiting sign-off) | v0.2 read with v0.1, until v0.3 is signed off |
-| The instrument a scorer is sent | the operational strip, one version (sha256 `f68fe947…`) | that one |
+| Stage 1 codebook | v0.1 (August 2026); v0.2 (2026-08-28, with r31 on 2026-11-14); v0.3 (2026-11-30, a consolidation with no rule changed) | v0.3 |
+| The instrument a scorer is sent | the operational strip, one version (sha256 `f68fe947…`) | that one, as Part I of codebook v0.3 |
 | Task wrapper | v1 | v1 |
 | Stage 2 protocol | v0.1 (2026-09-25); v0.2 (2026-09-26) | v0.2 |
 | Pilot Exhibit 1, LS11 | as issued 2026-08-23; with the erratum of 2026-08-28 (the file named `_v0.2`); tier-basis edition of 2026-11-21 | tier-basis |

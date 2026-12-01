@@ -2,7 +2,7 @@
 
 **What this is.** Every amendment to the paper-behavior codebook in one file: those enacted, those pending and the candidates awaiting sign-off. Until 2026-11-30 they were in five places: the codebook's changelog, two candidate files, the strip NOTES and the design-rationale document. Some began in the judgment logs of the pilot exhibits.
 
-**Status.** Nothing has been enacted since r31. Every candidate here awaits study collaborators' sign-off. The next free number is **r52**.
+**Status.** Nothing has been enacted since r31. Every candidate here awaits study collaborators' sign-off. The next free number is **r52**. Study collaborators accepted this register as the place of record on 2026-11-30.
 
 **Not for a scorer prompt.** This file names the hypothesis, quotes pilot scores and sets readings of pilot claims side by side. Like the NOTES, the exhibits and the run folders, it never goes into a scorer prompt.
 
@@ -16,7 +16,7 @@ The carry-over was checked by script on the day: every line of the two candidate
 
 **The files it was built from.** From 2026-11-30 this register is the place of record for every pending item and candidate. `sources/paper-behavior-codebook_candidate-amendments_r19-r30.md` and `sources/paper-behavior-codebook_candidate-amendments_r36-r43.md` are kept as they stood, each with a note at its head that points here, and are not updated. The strip NOTES and the design-rationale document keep their text, with a note of the same kind. The changelogs of codebook v0.1 and v0.2 are unchanged.
 
-**"The codebook" in the entries.** The entries were written against codebook v0.2 read with v0.1, and they quote the instrument from the operational strip. Codebook v0.3, a consolidation drafted on the day this register was made, keeps every section number and takes the strip as its Part I, so the section references and the quotations hold for it.
+**"The codebook" in the entries.** The entries were written against codebook v0.2 read with v0.1, and they quote the instrument from the operational strip. Codebook v0.3, a consolidation made and signed off on the day this register was made, keeps every section number and takes the strip as its Part I, so the section references and the quotations hold for it.
 
 **Adding to it.** A new candidate takes the next free number and gets a row in the index. One raised by a scorer run goes on as before: a new group after E §4B, with its rows in E §1, E §5 and E §7 and its table in E §6. Any other goes in a new part at the end. A new entry that bears on an earlier one gets a line under the earlier one, dated.
 
@@ -123,7 +123,7 @@ The candidates have two sign-off tables of their own: C §8 for r19 to r30, and 
 | r13 | | close, or restate: |
 | r17 | | P5 in PRAC for a paper from 2015 on: |
 | r18 | | |
-| r32 | | |
+| r32 | | to be decided with r34 and r35 (sign-off of v0.3, 2026-11-30) |
 | r33 | | part 1: ; part 2: ; part 3: ; (ii): ; (iii): |
 | r34 | | runs made with `--xai-files`: |
 | r35 | | choices 1 to 9: ; a reply that needed mending: |
@@ -721,7 +721,7 @@ Full references and reading limits are in `scorer-validity-explainer_draft1.md` 
 
 #### r32 — Payload scope: the instrument part
 
-*Note at consolidation, 2026-11-30.* *Later entries that bear on this one:* r34 and r35 define the other two parts of the payload, and the three are to be read together. Text adopted under r36 to r51 changes the strip, which r43, item 1, says of itself: a new payload (E §5). Codebook v0.3, drafted on the day of this consolidation, sets the instrument out as a part of its own, which is the layout this entry proposes. It records r32 as not enacted.
+*Note at consolidation, 2026-11-30.* *Later entries that bear on this one:* r34 and r35 define the other two parts of the payload, and the three are to be read together. Text adopted under r36 to r51 changes the strip, which r43, item 1, says of itself: a new payload (E §5). Codebook v0.3, signed off on the day of this consolidation, sets the instrument out as a part of its own, which is the layout this entry proposes. r32 itself was left a candidate at that sign-off, to be decided with r34 and r35.
 
 **r32 — payload scope (the instrument part).** Define the scoring payload by section instead of as the whole codebook file: the scorer receives the operational sections §3–§8 (this strip) and does not see the hypothesis (§1, §9), the sampling frame (§2) or §10–§16. Interacts with r22 (counterfactual stance tests), r23 (recognition probe), r28 (configuration record) and r30 (single-pass versus item-isolated scoring). Any change of payload means re-running the incumbent baseline under the new payload.
 

@@ -230,6 +230,8 @@ The stand-in still adds `-001` to the model id in its reply, as the OpenAI and x
 
 The full codebook states the directional hypothesis (§1, §9 H1–H3), names the sampling frame (§2: Petersen CCC/CCS lists, NIPCC robustness frame, pilot pair), and carries the analysis plan, threats, and changelog (§10–§16) — all priming for a scorer that should judge each paper on its own evidence. Candidate amendment **r32** (recorded below, not enacted) proposes defining the payload as exactly these operational sections and scoring hypothesis-blind. This strip is that payload, produced ahead of the r32 decision. It does **not** supersede the codebook.
 
+*Note, 2026-11-30.* Codebook v0.3 was signed off on this date, and the strip is its Part I: it is part of the codebook now, and the text of §3 to §8. r32 is still a candidate, to be decided with r34 and r35.
+
 ## Excluded from the strip, with reason
 
 | Excluded | Reason |
@@ -312,5 +314,7 @@ The pending queue spans five places: the codebook changelog (r17, r18), the two 
 ## Keeping it in sync
 
 *Note, 2026-11-30.* Codebook v0.3 has been drafted (`paper-behavior-codebook_v0.3.md`) and awaits sign-off. It takes the strip as its Part I: the text of §3 to §8, changed directly as a new versioned file, and no longer built from v0.1 and v0.2. If v0.3 is signed off, the first three sentences below no longer hold. Until then they do.
+
+*Note, later on 2026-11-30.* v0.3 was signed off. The first three sentences below no longer hold. A change to the strip's text is made as a new file, named and numbered by the rule in v0.3 ("Names and numbers").
 
 The strip is derived, not canonical. Regenerate it whenever `paper-behavior-codebook_v0.1.md` or `_v0.2.md` changes. The canonical instrument remains the codebook; this is a payload build of it. The transcripts are likewise derived from the PDFs and are rebuilt with the commands in `sources/fulltext/README.md`. The wrapper names items by their codes and cites §4.1 to §4.6, §5 and §6, so it is checked against the strip whenever an item is renamed or a section renumbered.
