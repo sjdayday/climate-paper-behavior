@@ -1,5 +1,7 @@
 # Paper-Behavior Codebook — Candidate Amendments r36–r51
 
+> **Superseded, 2026-11-30.** This file is kept as it stood at commit `bc589d6` and is not updated. Its text is carried word for word as Part E of `paper-behavior-codebook_amendment-register.md`, which holds every amendment in one file and is the place of record from that date.
+
 **Applies to:** `paper-behavior-codebook_v0.2.md` and its payload build, `paper-behavior-codebook_v0.2_operational-strip.md` (pilot draft, not frozen).  
 **Status:** CANDIDATES. Nothing here is enacted. The codebook, the strip, the exhibits and the harness reference are unchanged. Each item awaits Steve's sign-off (table in §7).  
 **Drafted:** 2026-11-28, by Claude, from the first two standalone scorer runs (FR11 and LS11, `claude-fable-5-2`, task wrapper v1) set against Pilot Exhibits 1 and 2 and the August Opus runs.  

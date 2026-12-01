@@ -165,7 +165,7 @@ The pilot showed that level-setting words do not map one-to-one across languages
 
 ## 10. Human audit
 
-Steve spot-audits a pre-set random 10 % of judgment items against their anchors, plus **all PC-8 fidelity errors** and **all PC-6 promotions**. These are the most consequential flags and the easiest to check. Adversarial audit is invited on the full archive. Non-English items follow §8.4.
+Study collaborators spot-audit a pre-set random 10 % of judgment items against their anchors, plus **all PC-8 fidelity errors** and **all PC-6 promotions**. These are the most consequential flags and the easiest to check. Adversarial audit is invited on the full archive. Non-English items follow §8.4.
 
 ## 11. Threats and limitations
 

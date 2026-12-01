@@ -28,8 +28,8 @@ Three parts.
    after a failure or an interrupt. The stand-in's replies are scorer fixtures and hold
    no code words, so this part says nothing about what a live model will answer.
 
-A pass does not show how xAI's API behaves. Only a live run shows that, and Steve makes
-those.
+A pass does not show how xAI's API behaves. Only a live run shows that, and study
+collaborators make those.
 
 After changing the PDF builder on purpose: run this, look at the three files (--keep DIR
 leaves them), and put the new sha256 values in GOLDEN.

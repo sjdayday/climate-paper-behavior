@@ -1,5 +1,7 @@
 # Paper-Behavior Codebook — Candidate Amendments r19–r30
 
+> **Superseded, 2026-11-30.** This file is kept as it stood at commit `bc589d6` and is not updated. Its text is carried word for word as Part C of `paper-behavior-codebook_amendment-register.md`, which holds every amendment in one file and is the place of record from that date.
+
 **Applies to:** `paper-behavior-codebook_v0.2.md` (pilot draft, not frozen).  
 **Status:** CANDIDATES. Nothing here is enacted and the codebook files are unchanged. Each item awaits Steve's sign-off (table in §8).  
 **Drafted:** 2026-11-13, by Claude, from a review of the research on AI text coding against codebook v0.2, Pilot Exhibits 1–3 and the equivalence harness.  

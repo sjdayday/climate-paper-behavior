@@ -27,7 +27,7 @@ Each stand-in was written from the provider's own documentation, as read on the 
 
 A pass shows two things. The runner sends what that documentation asks for and reads what it shows. And nothing the tests cover has changed since the expectations were recorded.
 
-A pass does not show that a live API behaves as its stand-in does. Only a live run shows that, and Steve makes those.
+A pass does not show that a live API behaves as its stand-in does. Only a live run shows that, and study collaborators make those.
 
 ## After changing the runner or the audit
 

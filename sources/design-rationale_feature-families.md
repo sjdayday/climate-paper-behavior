@@ -79,6 +79,8 @@ Common limitation of the climate precedents [13–15, 22]: the unit is the asses
 
 *Registration note.* r33 lives in this document rather than the codebook changelog, which keeps the codebook unchanged since commit `fe29d32`. The pending queue spans five places: the codebook changelog (r17, r18), the two candidate-amendments files (r19–r30; r36–r44), this document (r33 and the §2.7 proposals), and the operational-strip notes, `paper-behavior-codebook_v0.2_operational-strip.NOTES.md` (r32, r34, r35). Consolidate into one register at freeze. *(Sentence brought up to date 2026-11-28.)*
 
+*Note, 2026-11-30.* That register now exists: `paper-behavior-codebook_amendment-register.md`. The §2.7 proposals, r33 included, are carried there word for word (Part D), and their status is kept there from that date.
+
 ## 3. Bibliography
 
 Verification classes: **[p]** = source document held in the project; **[v]** = identifiers machine-verified against Crossref or another external record (passes of 2026-11-14 and 2026-11-15; verification scripts archived at `scripts/cite_verify.py` and `scripts/cite_verify_hyland.py`). Page fields follow the verified record. Entries [4], [31] and [37] are a monograph and a technical report for which no machine-verifiable record of the cited edition was located; their identifiers (author/title/publisher/year) stand as cited. Entries [33] and [34] are verified against the ACL Anthology rather than Crossref.

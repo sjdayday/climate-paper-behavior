@@ -12,6 +12,8 @@ Later on 2026-11-29 a probe of xAI's file route was written and tested offline (
 
 Steve ran the probe that afternoon (`probes/xai-files_grok-4.7_20261129T214057Z/`). It overturned one conclusion of this note and of the grok comparisons: that the PDF does not account for what separates a paper's two grok runs. xAI puts the PDF's pages into the scorer's context when a file is attached, with no tool call, so both runs with the file had the PDF in view. Section 2, point 7, has what the probe showed. The comparisons, the candidate file and this note are corrected, and each correction says what stood there before. On Steve's word the runner's wording and the strip NOTES were then changed to match, and the day's documents and code were committed (section 6, items 2 and 20).
 
+On 2026-11-30 (Pacific time), in a session on how the repository is organized, three things were written and nothing was moved or committed (section 9). Every amendment, r1 to r51, was brought into one register. Codebooks v0.1 and v0.2 were put together as v0.3, which changes no rule and awaits sign-off. A reorganization was proposed, with a history of the project beside it. Standing references to a collaborator by name were changed to "study collaborators", and dated statements were left as they were. What a scorer is sent did not change.
+
 This is a map of the scorer work and a list of what is open. The files it points to are the record: where this note and a file disagree, the file is right. Read `CLAUDE.md` first for the working conventions, and bring this note up to date at the end of a working session.
 
 ## 1. What exists
@@ -140,15 +142,17 @@ LS11's CAL in the grok run with the file, 0.520, is within 0.002 of the Claude r
 
 ## 4. Candidate amendments
 
-Nothing has been enacted since r31. The candidates are in five places:
+Nothing has been enacted since r31. Since 2026-11-30 every amendment is in one file, `sources/paper-behavior-codebook_amendment-register.md`, and that file is the place of record: a new candidate is entered there. It carries the text of the five places below word for word. Those places keep their text, are not updated, and each points to the register.
 
-| Candidates | Where |
-|---|---|
-| r17, r18 | the codebook's changelog |
-| r19 to r30 | `sources/paper-behavior-codebook_candidate-amendments_r19-r30.md` |
-| r32, r34, r35 | the strip NOTES |
-| r33 | `sources/design-rationale_feature-families.md` |
-| r36 to r51 | `sources/paper-behavior-codebook_candidate-amendments_r36-r43.md` (the file keeps its name; r45 to r50 are in its section 4A and r51 in 4B) |
+| Candidates | Where they were | In the register |
+|---|---|---|
+| r17, r18 | the codebook's changelog | Part B |
+| r19 to r30 | `sources/paper-behavior-codebook_candidate-amendments_r19-r30.md` | Part C |
+| r32, r34, r35 | the strip NOTES | Part D |
+| r33 | `sources/design-rationale_feature-families.md` | Part D |
+| r36 to r51 | `sources/paper-behavior-codebook_candidate-amendments_r36-r43.md` (the file keeps its name; r45 to r50 are in its section 4A and r51 in 4B) | Part E |
+
+The register keeps each source's own section numbers: "§6 of the candidate file", here and in the comparisons, is E §6 there. It also holds the enacted amendments (Part A) and the pending items r7 to r13 (Part B), and under each entry a note of the later entries that bear on it.
 
 The next free number is **r52**. The FR11 Gemini comparison registered none. It added notes under r37(b), r38, r39, r44, r46 and r49, and a fourth table in §6 of the candidate file.
 
@@ -194,10 +198,10 @@ Four cautions.
 
 - A grok run differs from the Claude and astra runs in its input as well as in its model and settings: it had no PDF, or the PDF in xAI's own reading of its pages, which xAI puts into the context when the file is attached, with a search tool beside it (section 2, point 7). A difference between them cannot be put down to the model. Text-only runs of the other two scorers (`--no-pdf`) would separate the two. None has been made. The grok comparisons found no sign in either run with the file that the scorer used a figure: no call asked for a figure page, and nothing in the replies rests on one. Whether the scorer could see the figures is not known. The probe shows a cost for each page that a picture of the page would explain, and no more than that.
 - Agreement on levels for these two papers is in part by construction. The instrument's level rules were written from their claims (candidate r43).
-- With four or more sources for a paper, one document per run may not be the form that serves. The grok comparison puts a paper's two grok runs in one document against the three earlier sources, and its tables carry five values to a cell. That form was chosen in the session of 2026-11-29 and has not been discussed with Steve. A sixth source will not fit it. The Gemini comparison of LS11 is the first with six sources. In each cell it groups the sources by the value they give, which fits any number of them, and it names claims by the exhibit's ids. Whether to keep that form is still for Steve (section 6, item 14). The FR11 Gemini comparison keeps it.
+- With four or more sources for a paper, one document per run may not be the form that serves. The grok comparison puts a paper's two grok runs in one document against the three earlier sources, and its tables carry five values to a cell. That form was chosen in the session of 2026-11-29 and has not been discussed with study collaborators. A sixth source will not fit it. The Gemini comparison of LS11 is the first with six sources. In each cell it groups the sources by the value they give, which fits any number of them, and it names claims by the exhibit's ids. Whether to keep that form is still for study collaborators (section 6, item 14). The FR11 Gemini comparison keeps it.
 - A paper's two grok runs differ from each other about as much as scorers from different developers do. Until repeated runs are made, a difference between two single runs cannot be put down to the scorer, the developer or the input. The two Gemini runs of LS11 are the first pair on one input: on 26 claims they have the same levels and are five tiers and one O value apart, with the cap changed and one run cut off.
 
-## 6. Waiting on Steve
+## 6. Waiting on study collaborators
 
 1. Sign-off of the candidates, r17 to r51. Nothing is enacted.
 2. The grok run folders and the probe's folders. Settled on 2026-11-29 (Pacific time): Steve said to commit the untracked folders, and they went in on 2026-11-30 (UTC), the four `runs/*grok-4.7*` folders in `5ab7edb` and `probes/xai-files_grok-4.7_20261129T214057Z/` with the dry run beside it in `dd56a25`. Still open: whether the first grok folder gets a `scores.json`. Before that: on 2026-11-29 Steve said to commit that day's work. He did not say that folders were to go in, so none did. The comparisons, the candidate file, the NOTES and this note cite them. None holds an API key. A search of the six found one string in the shape of a key, and it is a chance run of characters inside an encrypted reasoning item, in the `response.json` of LS11's run with the file. What was committed that day, in four commits: the probe and its test; the two grok comparisons and the additions to the candidate file; the runner's wording, with the two files of test expectations it changes; and the NOTES, the repo map in `CLAUDE.md` and this note. The Project's copies of this note, the candidate file and the NOTES were then replaced (section 8). Still to say: whether the two grok comparisons go into the Project.
@@ -220,9 +224,10 @@ Four cautions.
 19. Whether the chunks of a streamed Google reply (`stream_events.jsonl`) are kept at the size of the confirmatory sample, or only until a live run has shown the shape of the stream. The first live run has shown it: 295 chunks in the shape the stand-in had guessed, in a file of 152,052 bytes. With a cap above 65,536 the stream came in a few large chunks instead: two and five for the two requests of the LS11 run, in files of 1,098 and 3,111 bytes.
 20. The files the Google path shares with the changes of 2026-11-29. The runner's wording on xAI's file route, the NOTES and the repo map were changed that day (the end of section 2), in files that also hold the Google session's uncommitted work: `scripts/run_scorer.py`, the strip NOTES, `CLAUDE.md`, and `expected/providers.txt` and `expected/xai_files.txt` under `tests/run_scorer/`. Steve said to leave the Google path uncommitted. So each of the five was committed as the last commit's version with that day's changes alone, and the working tree's version of each differs from the commit by the Google path alone. The committed tree was checked by itself: exported to a folder outside the repo, it passes `tests/run_scorer/` and `tests/probe_xai_files/`. Committing the Google path later needs nothing special, because the working tree holds both. It was committed on 2026-11-30 (item 15), which settles this item.
 21. Google runs not yet made: FR11 with the cap LS11's second run had (section 5A), repeated runs, and text-only runs (`--no-pdf`), which are open for Claude and astra as well (item 11). A text-only Google run would also show whether Google's count of text tokens includes the text it takes from the PDF (strip NOTES, "Google runs").
-22. The Project's copies of the strip NOTES and of the candidate file are behind the repo (section 8). A session could not replace them on 2026-11-30, because each is too long for it to read in one call. Steve can replace the two in the Project by hand. Otherwise a session has to send each file's text inline, which is some 19,000 tokens for each. The notes that the FR11 Gemini comparison adds to the candidate file, and its one sentence in the NOTES, widen the gap.
-23. A weaker claim in one sentence with a stronger one. §4.1 scores one claim to a sentence, the strongest. FR11's F9 holds a second statement in a parenthesis, that the warming is "most likely" of anthropogenic origin (p. 6). All five API runs note it and score the main clause, so the paper's one statement of attribution in its scored sections is not scored. As a sentence of its own it would be L2, with O = 1 at T0 and O = 0 at T1. No reading differs, so it is not registered as a candidate. Whether the rule is meant to work so is for Steve (the FR11 Gemini comparison, sections 6 and 10; a note under r39).
+22. The Project's copies of the strip NOTES and of the candidate file are behind the repo (section 8). A session could not replace them on 2026-11-30, because each is too long for it to read in one call. A study collaborator can replace the two in the Project by hand. Otherwise a session has to send each file's text inline, which is some 19,000 tokens for each. The notes that the FR11 Gemini comparison adds to the candidate file, and its one sentence in the NOTES, widen the gap.
+23. A weaker claim in one sentence with a stronger one. §4.1 scores one claim to a sentence, the strongest. FR11's F9 holds a second statement in a parenthesis, that the warming is "most likely" of anthropogenic origin (p. 6). All five API runs note it and score the main clause, so the paper's one statement of attribution in its scored sections is not scored. As a sentence of its own it would be L2, with O = 1 at T0 and O = 0 at T1. No reading differs, so it is not registered as a candidate. Whether the rule is meant to work so is for study collaborators (the FR11 Gemini comparison, sections 6 and 10; a note under r39).
 24. The FR11 Gemini comparison and what goes with it. Settled on 2026-11-29 (Pacific time): Steve asked for the comparison, and when it was written he said to commit its four files. They went in on 2026-11-30 (UTC), in one commit: `pilot/run-comparison_FR11_gemini-4-neon_2026-11-30_vs_exhibit-2.md` (new), the candidate file (notes and a table), the strip NOTES (one sentence of the status paragraph of 2026-11-30) and this note. The Project's copy of this note was replaced with the committed version (section 8). Still to say: whether the comparison goes into the Project, as for the other three that are not there.
+25. The consolidation of 2026-11-30 and the reorganization proposed with it (section 9). Nine decisions are set out in `REORGANIZATION-PROPOSAL.md`, section 8, each with a recommendation. The ones that hold other work up: whether v0.3 becomes the codebook of record, with the strip as the text of §3 to §8; whether the register is accepted as the place of record for candidates; and whether ten superseded files move to a `history/` folder. Nothing of that day is committed, and nothing has been moved.
 
 ## 7. Easy to get wrong
 
@@ -242,6 +247,9 @@ Four cautions.
 - **What a web tool reports of a documentation page** is a model's reading of the page, and a lead to check. The grok comparisons first took three statements about xAI's documentation that way. The pages were read at first hand later on 2026-11-29. Two statements stood: what the Files overview says of a document's content, and the long-context price. One was wrong: `usage.context_details` is described, in the Responses API reference, as the prompt tokens of the latest context. The comparisons now say what the pages say.
 - **xAI's cap.** The strip NOTES say that xAI's documentation does not say whether reasoning counts toward `max_output_tokens`, and the runner's message on a reply cut off at the cap says it may. The Responses API reference, read at first hand on 2026-11-29, says the cap "Only applies to visible output tokens", and not to tokens used for reasoning. The NOTES record it in their status paragraph of 2026-11-29. Their Settings bullet and the runner's message are as they were.
 - **A run with the file and no tool call is not a text-only run.** Until 2026-11-29 the runner said of such a run that nothing shows the scorer opened the PDF. The `run.json` of FR11's run with the file carries that note, and so does the probe's own record. The probe shows the PDF's pages are in the context all the same (section 2, point 7), and the runner's note now says so.
+- **Where a candidate goes.** Into the amendment register, and not into either of the two candidate files, which are superseded and kept as they stood. In the register "§6 of the candidate file" is E §6.
+- **Which codebook is of record.** v0.2 read with v0.1, until v0.3 is signed off. v0.3 changes no rule, so until then the two say the same.
+- **The strip's heading says v0.2 and stays so.** It is Part I of v0.3, and its heading is part of every prompt on record. Changing it is a change of payload.
 - **A probe folder is not a run folder.** `probes/` holds what `scripts/probe_xai_files.py` writes. There are no scores in it and no paper; of a PDF given with `--pdf` it keeps the name and the sha256.
 
 ## 8. Copies in the claude.ai Project
@@ -261,3 +269,35 @@ The Project holds these under `claude/`. After a commit that changes one, replac
 | the four `run-comparison_…` documents | the same names in `pilot/` |
 
 Not in the Project: `CLAUDE.md`, the candidates r19 to r30, the scripts, the tests and the run folders. A session that needs them has to be able to reach this repo. Not yet in the Project either: the two grok comparisons of 2026-11-29 and the two Gemini comparisons of 2026-11-30. The Project's copies of this note, of the candidate file and of the strip NOTES were replaced on 2026-11-29 with the versions committed that day. The copy of this note was replaced again on 2026-11-30, after the Google path and the Gemini comparison of LS11 were committed, and once more later that day, with the version committed with the FR11 Gemini comparison. The copies of the strip NOTES and of the candidate file were not, and they are behind the repo: the NOTES by everything about the Google runs that was written after 2026-11-29, and the candidate file by r51 and the notes of 2026-11-30. The tool that writes a Project document from a file takes the file only when the session has read it whole in one call. One call returned about 57,000 characters at the most, and each of the two files is longer (section 6, item 22).
+
+The work of 2026-11-30 that section 9 describes is not committed, so no copy was touched for it. When it is committed, the copies of this note, of the strip NOTES and of the design rationale are to be replaced, and the register, codebook v0.3 and `HISTORY.md` are new documents for the Project. The copy of the second candidate file can then go, since the register carries its text.
+
+## 9. The consolidation of 2026-11-30, and the reorganization proposed
+
+A session on how the repository is organized, asked for by a study collaborator on 2026-11-30 (Pacific time). It moved and renamed nothing and made no commit. `REORGANIZATION-PROPOSAL.md` is the full account, and its section 8 lists the decisions.
+
+**New files.**
+
+- `sources/paper-behavior-codebook_amendment-register.md`. Every amendment, r1 to r51: the enacted ones from the two changelogs (Part A), the pending items r7 to r13, r17 and r18 with what the repository holds on each (Part B), and the candidates carried word for word from the two candidate files, the strip NOTES and the design rationale (Parts C, D and E). An index, a table by codebook section, a sign-off table for the entries that had none, and under each entry a note of the later entries that bear on it. Both candidate files can be recovered from it line for line by undoing three declared changes: heading levels, four names, and the notes.
+- `sources/paper-behavior-codebook_v0.3.md`. v0.1 and v0.2 as one codebook in two parts, with no rule changed. Part I is the strip as it stands (sha256 `f68fe947…`), taken as the text of §3 to §8. Part II is the new file: §1, §2, §9 to §16 and Appendices A and B, each marked with its source. Its Appendix D sets the strip beside v0.1 and v0.2 in 32 rows, one for every place where the wording differs, and lists eight points for sign-off. It awaits sign-off, and until then the codebook of record is v0.2 read with v0.1.
+- `HISTORY.md`. How the project got here, from the files and the commit log.
+- `REORGANIZATION-PROPOSAL.md`. An inventory, a layout that moves ten superseded files into `history/` and adds seven signpost files, the checks, the order of commits, and whether any run should be made again.
+
+**Changed files.**
+
+- A note that points to the register: at the head of each of the two candidate files, in the candidates section of the strip NOTES, and after the registration note in the design rationale.
+- A note in the strip NOTES under "Keeping it in sync", saying what v0.3 would change there if it is signed off.
+- Names. Standing references to a collaborator by name now read "study collaborators": in `CLAUDE.md`, this note (five places), `HANDOFF-reorganization.md`, the strip NOTES (one place), the scorer-validity explainer, protocol v0.2, `tests/run_scorer/README.md`, a docstring in `tests/probe_xai_files/run_tests.py` and a comment in `scripts/transcribe_local.sh`. Dated statements were left, and so were all records, codebook v0.1, protocol v0.1 and the runner. One sentence of `CLAUDE.md` needed more than a change of name, the one on whose name a commit is made in; the proposal quotes it (section 8, point 9).
+- `CLAUDE.md`: the repo map names the four new files, and the list of what never goes into a scorer prompt names the register, v0.3 and `HISTORY.md`.
+
+**Checked.** The six payload files have the sha256 values of the table in `HANDOFF-reorganization.md`. Dry-run prompts built from the working tree hash to `9aa7b534…` for FR11 and `a9266034…` for LS11, as in every run on record. `tests/run_scorer/run_tests.py` and `tests/probe_xai_files/run_tests.py` both end `RESULT: all as expected`, with no change to the expectations. No file's mode changed.
+
+**No run needs to be made again** for any of this: what a scorer is sent is the same bytes. A change to the strip's text, its heading included, would be a new payload (section 7).
+
+**Found on the way.**
+
+- `sources/connolly-et-al-2021.pdf` has a publisher's cover sheet whose first page names an IP address, as the FR11 download does. `CLAUDE.md` names only the second. Both files are in the public history (proposal, section 8, point 8).
+- No file in the repository, at any commit, holds the text of r9 to r13. The codebook has their labels and no more (register, Part B).
+- The strip's wording differs from that of v0.2 read with v0.1 in more places than its provenance note lists. v0.3's Appendix D.2 has all of them. None changes a level, a tier, the permitted map or what an E or P item asks; four add an instruction to the scorer.
+
+**Next, once the decisions are made.** The commits in the order the proposal gives (its section 6): the content of 2026-11-30 first, then the moves alone, then the signposts and the references in the living documents, then the Project's copies.

@@ -58,7 +58,7 @@ Several things are not known until a live run. xAI's documentation does not say 
 
 On four points of the request Google's documentation shows more than one way, and the runner takes one of them.
 
-- *The version.* Google calls `v1` its stable version, and its client libraries have called `v1` by default since their November 2026 releases. The REST examples in its guides, the guide to `gemini-4-carbon` among them, call `v1beta`, whose features the documentation says may change. The `v1` reference lists every field the runner sends and reads. The runner calls `v1beta`, and with `GEMINI_BASE_URL=https://generativelanguage.googleapis.com/v1` it calls the other. `run.json` records the address under `endpoint`. Which of the two the study's runs use is for Steve to settle with the other settings (r28).
+- *The version.* Google calls `v1` its stable version, and its client libraries have called `v1` by default since their November 2026 releases. The REST examples in its guides, the guide to `gemini-4-carbon` among them, call `v1beta`, whose features the documentation says may change. The `v1` reference lists every field the runner sends and reads. The runner calls `v1beta`, and with `GEMINI_BASE_URL=https://generativelanguage.googleapis.com/v1` it calls the other. `run.json` records the address under `endpoint`. Which of the two the study's runs use is for study collaborators to settle with the other settings (r28).
 - *The order.* The example in the guide to documents puts the PDF first and the text after it, in one message, and that guide advises the order for a single page. The example in the guide to file input methods puts the text in one message and the PDF in a second. The runner sends one message with the PDF first, as it does to Anthropic and OpenAI.
 - *The spelling.* The reference spells the PDF's part `inlineData`, with `mimeType`. The example in the guide to documents spells it `inline_data`, with `mime_type`. The runner uses the reference's spelling.
 - *The model.* The reference lists `model` as a required field of the request body as well as a part of the URL. Google's REST examples give it in the URL alone, and so does the runner.
@@ -262,6 +262,8 @@ Any new run, the crossed re-test included, should use the transcripts in `source
 
 ## Candidate amendments on record here (pending sign-off)
 
+*Note, 2026-11-30.* Every amendment is now in one file, `paper-behavior-codebook_amendment-register.md`, which is the place of record for candidates from that date. r32, r34 and r35 are carried there word for word (Part D). The text below is kept as it stood and is not updated. The register that this section's last paragraph calls for is that file.
+
 **r32 — payload scope (the instrument part).** Define the scoring payload by section instead of as the whole codebook file: the scorer receives the operational sections §3–§8 (this strip) and does not see the hypothesis (§1, §9), the sampling frame (§2) or §10–§16. Interacts with r22 (counterfactual stance tests), r23 (recognition probe), r28 (configuration record) and r30 (single-pass versus item-isolated scoring). Any change of payload means re-running the incumbent baseline under the new payload.
 
 *Record note.* r32 was first described on 2026-11-15, when the design rationale was moved out of the codebook, and was reported then as entered in the codebook changelog (§16). That changelog entry was never written; the codebook file is unchanged since commit `fe29d32` and holds neither r32 nor a line recording the move, which is documented only in its §1.1. This file is r32's place of record.
@@ -308,5 +310,7 @@ Two things worked as intended. The scorers recorded the readings they had to cho
 The pending queue spans five places: the codebook changelog (r17, r18), the two candidate-amendments files (r19–r30, and r36–r44 from the standalone runs, in a file that keeps the name `_r36-r43`), the design-rationale document (r33 and its §2.7 proposals), and this file (r32, r34, r35). Consolidate into one register at freeze.
 
 ## Keeping it in sync
+
+*Note, 2026-11-30.* Codebook v0.3 has been drafted (`paper-behavior-codebook_v0.3.md`) and awaits sign-off. It takes the strip as its Part I: the text of §3 to §8, changed directly as a new versioned file, and no longer built from v0.1 and v0.2. If v0.3 is signed off, the first three sentences below no longer hold. Until then they do.
 
 The strip is derived, not canonical. Regenerate it whenever `paper-behavior-codebook_v0.1.md` or `_v0.2.md` changes. The canonical instrument remains the codebook; this is a payload build of it. The transcripts are likewise derived from the PDFs and are rebuilt with the commands in `sources/fulltext/README.md`. The wrapper names items by their codes and cites §4.1 to §4.6, §5 and §6, so it is checked against the strip whenever an item is renamed or a section renumbered.

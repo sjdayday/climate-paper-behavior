@@ -8,8 +8,8 @@ It is a file of its own because two other conversations were working in the repo
 
 ## 1. Before anything is moved
 
-- **Wait for the other two conversations.** They hold file paths in their context, and their work may sit uncommitted in the working tree. Move or rename nothing until Steve says they are done.
-- **Propose first.** Start with an inventory and a proposed layout. Move nothing until Steve has approved a plan.
+- **Wait for the other two conversations.** They hold file paths in their context, and their work may sit uncommitted in the working tree. Move or rename nothing until study collaborators say they are done.
+- **Propose first.** Start with an inventory and a proposed layout. Move nothing until study collaborators have approved a plan.
 - **Do not rewrite history.** No rebase, squash or filter. Documents cite commit ids (`HANDOFF.md`, the strip NOTES, the design rationale). Each run folder records the sha256 of the scripts that made it, and those versions are found through the commits. `origin/main` is public.
 - **Move and rewrite in separate commits.** Use `git mv`, with no change of content in the same commit, so that `git log --follow` still traces each file. Much of the record of how the project evolved is the commit history, and its messages are detailed.
 - **Keep a table of old and new paths** in the repo. Run records and commit messages will go on citing the old ones.
@@ -41,7 +41,7 @@ Six files are what scorers have been sent. The nine runs on record were made fro
 - Each transcript's header names its PDF by file name and gives the PDF's sha256. The header is part of the prompt, so it cannot be brought into line with a renamed file.
 - The runner looks a PDF up by the name in that header, beside the transcript or in the folder above it, and nowhere else unless told with `--pdf`. LS11's PDF is found by the second rule. So the two PDFs keep their names, and each stays beside its transcript or one folder above, unless the runner's rule is changed with them.
 - The name a scorer is given for the PDF, at OpenAI and at xAI, is the one in the header. It does not come from the file on disk.
-- `sources/Foster_2011_Environ._Res._Lett._6_044022.pdf` is not `sources/fulltext/fr11_article.pdf`. The first is the publisher's download. The second was made from it and is the one given to scorers; `sources/fulltext/README.md` says how. Whether the download itself needs to stay in the repo is a question for Steve.
+- `sources/Foster_2011_Environ._Res._Lett._6_044022.pdf` is not `sources/fulltext/fr11_article.pdf`. The first is the publisher's download. The second was made from it and is the one given to scorers; `sources/fulltext/README.md` says how. Whether the download itself needs to stay in the repo is a question for study collaborators.
 
 ### Paths built into the tools
 

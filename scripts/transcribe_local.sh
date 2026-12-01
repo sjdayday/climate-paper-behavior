@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Local transcription for protocol v0.2 D4 (recordings without a usable caption track).
-# Runs on Steve's Mac. One-time setup:
+# Runs on a study collaborator's Mac. One-time setup:
 #   brew install ffmpeg whisper-cpp yt-dlp
 # The model is downloaded once to ~/.cache/whisper (about 1.6 GB).
 #
