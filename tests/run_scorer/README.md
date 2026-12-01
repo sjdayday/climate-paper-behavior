@@ -43,7 +43,7 @@ Those hashes also change when the instrument, the wrapper, a transcript or a PDF
 
 The OpenAI, xAI and Google paths were added this way.
 
-1. Read the provider's API documentation. Record the pages and the date in the stand-in's header and in the strip NOTES under "Settings". Advice from another model about an API is a starting point to check against the documentation.
+1. Read the provider's API documentation. Record the pages and the date in the stand-in's header and in `sources/running-a-scorer.md` under "Settings". Advice from another model about an API is a starting point to check against the documentation.
 2. Write `standin_PROVIDER.py`. It should refuse what the documentation says the API refuses (a missing header, an unknown field, a setting the model does not take) and reply in the documented shapes, including the failures: overload, rate limit, out of credit, a cut stream, a refusal, a reply cut off at the token cap.
 3. Add it to `STANDINS` in `run_tests.py` and give `cases.py` its port.
 4. Add its block of cases to the `providers` suite in `cases.py`. The existing blocks are the pattern.
